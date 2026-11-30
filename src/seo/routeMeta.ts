@@ -717,6 +717,17 @@ export const routeMeta: RouteMeta[] = [
     ],
   },
   {
+    // Kept out of search until the Zapier directory approves the app; the
+    // directory reviewer still needs this page public. Remove noindex (and
+    // add Zapier to /integrations/) once the listing is live.
+    path: '/integrations/zapier',
+    title: 'Spark Inventory and Zapier: Triggers, Actions and Setup',
+    description:
+      'Connect Spark Inventory to Zapier: triggers for new sales orders, status changes, received purchase orders and reorder alerts, plus actions and searches.',
+    lastModified: '2026-11-30',
+    noindex: true,
+  },
+  {
     path: '/kitting-inventory',
     title: 'Kitting Inventory Software: Track Kits and Components | Spark',
     description:

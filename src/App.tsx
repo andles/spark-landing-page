@@ -54,6 +54,7 @@ const SafetyStockCalculatorPage = lazy(() => R.SafetyStockCalculatorPage().then(
 const SellThroughRateCalculatorPage = lazy(() => R.SellThroughRateCalculatorPage().then((m) => ({ default: m.SellThroughRateCalculatorPage })));
 const WeeksOfSupplyCalculatorPage = lazy(() => R.WeeksOfSupplyCalculatorPage().then((m) => ({ default: m.WeeksOfSupplyCalculatorPage })));
 const MarkupCalculatorPage = lazy(() => R.MarkupCalculatorPage().then((m) => ({ default: m.MarkupCalculatorPage })));
+const ZapierIntegrationPage = lazy(() => R.ZapierIntegrationPage().then((m) => ({ default: m.ZapierIntegrationPage })));
 const PurchaseOrderTemplatePage = lazy(() => R.PurchaseOrderTemplatePage().then((m) => ({ default: m.PurchaseOrderTemplatePage })));
 const KittingInventoryPage = lazy(() => R.KittingInventoryPage().then((m) => ({ default: m.KittingInventoryPage })));
 const StockoutStudyPage = lazy(() => R.StockoutStudyPage().then((m) => ({ default: m.StockoutStudyPage })));
@@ -148,6 +149,7 @@ function App() {
             <Route path="/weeks-of-supply-calculator" element={<WeeksOfSupplyCalculatorPage />} />
             <Route path="/markup-calculator" element={<MarkupCalculatorPage />} />
             <Route path="/purchase-order-template" element={<PurchaseOrderTemplatePage />} />
+            <Route path="/integrations/zapier" element={<ZapierIntegrationPage />} />
             <Route path="/kitting-inventory" element={<KittingInventoryPage />} />
             <Route path="/research/stockouts-hidden-demand" element={<StockoutStudyPage />} />
             <Route path="/inventory-reorder-walkthrough" element={<InventoryReorderWalkthroughPage />} />
