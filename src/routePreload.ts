@@ -44,6 +44,7 @@ export const routeImports = {
   SellThroughRateCalculatorPage: () => import('./pages/SellThroughRateCalculatorPage'),
   WeeksOfSupplyCalculatorPage: () => import('./pages/WeeksOfSupplyCalculatorPage'),
   KittingInventoryPage: () => import('./pages/KittingInventoryPage'),
+  StockoutStudyPage: () => import('./pages/StockoutStudyPage'),
   InventoryReorderWalkthroughPage: () => import('./pages/InventoryReorderWalkthroughPage'),
   PartnersPage: () => import('./pages/PartnersPage'),
   PrivacyPolicyPage: () => import('./pages/PrivacyPolicyPage'),

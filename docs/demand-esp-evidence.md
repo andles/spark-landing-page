@@ -4,17 +4,19 @@ Approved by the site owner in the landing-page review on 2026-09-14, including t
 
 ## Engine version disclosure
 
-Both the 19% and 12% figures come from one run of build `9e710d402` (product base `9e2e1b8ca`), measured on 2026-09-14. The forecasting engine has changed since that build, so the "How we measured it" disclosure says the figures were "measured in September 2026 on an earlier version of our forecasting engine" (Revision 2.1 review, 2026-10-06). The figures stay as published until a re-measure on the current engine is reviewed; a re-measure replaces both the numbers and this note.
+Both the 30% and 17% figures come from one run measured on 2026-11-25 on product tree `aa8d17dd2` (`develop` on 2026-11-20, released to production in `main`), server tree `f2554561`, run `IOWA-FINAL-modeA-remeasure-202611-v1`. The site owner approved replacing the September figures on 2026-11-30. The "How we measured it" disclosure says the figures were "measured in November 2026 on the version of our forecasting engine released that month". The rule that picks these two numbers was fixed before the run (monorepo `benchmarks/demandiq/docs/28-freshretailnet-lt-and-iowa-remeasure.md`, Part C) and the claim ledger rows are A5 and A8 in `docs/05-claim-ledger.md` there.
 
-## 19% lower forecast error
+History: the 19% and 12% figures published from 2026-09-14 to this change came from build `9e710d402` (product base `9e2e1b8ca`), run `IOWA-FINAL-modeA-postfix-v1`: Spark WAPE 0.2202 vs Naive 0.2710 (18.7%), and $4.116M vs $4.671M on hand (11.9%).
 
-Source: Spark benchmark program, branch `claude/spark-demandiq-benchmark-4f5de7`, `benchmarks/demandiq/results/IOWA-FINAL-modeA-postfix-v1/analysis/tables.json`, `by_horizon["6"]`.
+## 30% lower forecast error
 
-Retrospective public Iowa wholesale-invoice cohort: 799 items, six-month forecast horizon, one eligible forecast origin. Product base commit `9e2e1b8ca`, server tree `97f8da3631e5b5ded0050fbfdfe2b4f45fcfec6b`. Spark pooled WAPE: 0.2202457649600182. Last-month (Naive) WAPE: 0.2710141357486641. Relative reduction: `(1 - Spark / Naive) * 100 = 18.732739%`, rounded to 19%. Not a 19-percentage-point reduction. No confidence interval at this horizon and no claim of superiority over all methods.
+Source: Spark benchmark program, monorepo branch `claude/project-thread-2aq1mv` (commit `9f23daf3a`), `benchmarks/demandiq/results/IOWA-FINAL-modeA-remeasure-202611-v1/analysis/tables.json`, `by_horizon["6"]`.
 
-## 12% less inventory
+Retrospective public Iowa wholesale-invoice cohort: the same 799 items and holdout as September (the prepared series file is byte-identical, sha256 `3aee6632...696c`), six-month forecast horizon, one eligible forecast origin. Spark pooled WAPE: 0.1886. Last-month (Naive) WAPE: 0.2710. Relative reduction: `(1 - Spark / Naive) * 100 = 30.4%`, rounded to 30%. Not a 30-percentage-point reduction. Spark is below Naive at every horizon from 1 to 6. No confidence interval at h=6 (one origin). At h=1..3 the item-cluster bootstrap shows Spark better than naive, seasonal naive, moving averages and Croston, and tied with SES, ETS, Theta, TSB and the ensemble, so the page makes no claim of superiority over all methods.
 
-Source: the same run's `sim/matched_service_0.98.md`. 400 public-data items, matched interpolated 98% fill rate, same order-up-to policy, 14-day lead time, lost sales, uniform $12 unit cost. Average on-hand cost approximately $4.11604M for Spark versus $4.67146M for last-month forecasting, about 11.89% lower. ETS and Theta required less inventory than Spark. No confidence interval. This measures a simulation, not realized customer savings; the on-page footnote and disclosure retain this distinction.
+## 17% less inventory
+
+Source: the same run's `sim/matched_service_0.98.md`. 400 public-data items, matched interpolated 98% fill rate, same order-up-to policy and safety stock for every method, 14-day lead time, lost sales, uniform $12 unit cost. Average on-hand cost approximately $3.870M for Spark versus $4.671M for last-month forecasting, 17.2% lower (with a 4-day lead-time sigma, 15.4%). Seasonal naive ($3.60M), MA6 ($3.84M) and TSB ($3.87M) needed slightly less inventory than Spark, so the claim names last-month forecasting only. No confidence interval. This measures a simulation, not realized customer savings; the on-page footnote and disclosure retain this distinction.
 
 ## Under one hour to forecast
 

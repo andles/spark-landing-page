@@ -54,6 +54,7 @@ const SafetyStockCalculatorPage = lazy(() => R.SafetyStockCalculatorPage().then(
 const SellThroughRateCalculatorPage = lazy(() => R.SellThroughRateCalculatorPage().then((m) => ({ default: m.SellThroughRateCalculatorPage })));
 const WeeksOfSupplyCalculatorPage = lazy(() => R.WeeksOfSupplyCalculatorPage().then((m) => ({ default: m.WeeksOfSupplyCalculatorPage })));
 const KittingInventoryPage = lazy(() => R.KittingInventoryPage().then((m) => ({ default: m.KittingInventoryPage })));
+const StockoutStudyPage = lazy(() => R.StockoutStudyPage().then((m) => ({ default: m.StockoutStudyPage })));
 const InventoryReorderWalkthroughPage = lazy(R.InventoryReorderWalkthroughPage);
 const PartnersPage = lazy(() => R.PartnersPage().then((m) => ({ default: m.PartnersPage })));
 const PrivacyPolicyPage = lazy(() => R.PrivacyPolicyPage().then((m) => ({ default: m.PrivacyPolicyPage })));
@@ -144,6 +145,7 @@ function App() {
             <Route path="/sell-through-rate-calculator" element={<SellThroughRateCalculatorPage />} />
             <Route path="/weeks-of-supply-calculator" element={<WeeksOfSupplyCalculatorPage />} />
             <Route path="/kitting-inventory" element={<KittingInventoryPage />} />
+            <Route path="/research/stockouts-hidden-demand" element={<StockoutStudyPage />} />
             <Route path="/inventory-reorder-walkthrough" element={<InventoryReorderWalkthroughPage />} />
             <Route path="/partners" element={<PartnersPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

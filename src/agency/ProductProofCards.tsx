@@ -6,7 +6,7 @@ const capabilities = [
   {
     icon: ChartNoAxesCombined,
     label: "Plan further ahead",
-    headline: "19% lower",
+    headline: "30% lower",
     accent: "forecast error",
     title: "See six months ahead.",
     description: "Lower error than using last month’s sales to forecast six months ahead.",
@@ -14,7 +14,7 @@ const capabilities = [
   {
     icon: Boxes,
     label: "Put inventory to work",
-    headline: "12% less",
+    headline: "17% less",
     accent: "stock held",
     title: "Hold less. Keep orders moving.",
     description: "Less inventory than last-month forecasting, at the same 98% fill rate.",
@@ -85,14 +85,17 @@ export default function ProductProofCards({ showReorderLink = false, showMethodL
         </div>
       )}
       <p className="mt-5 text-xs leading-5 text-[#a3adbd] text-center">
-        Forecast and inventory results from public-data testing.
+        Forecast and inventory results from public-data testing.{" "}
+        <Link to="/research/stockouts-hidden-demand/" className="underline underline-offset-4 decoration-white/25 hover:text-white">
+          Read our stockout research
+        </Link>
       </p>
       <details className="mt-1 text-sm text-[#b8bfcc] group">
         <summary className="mx-auto w-fit cursor-pointer px-2 py-2 text-center text-[#b8bfcc] hover:text-white underline underline-offset-4 decoration-white/25 focus-visible:outline-2 focus-visible:outline-cyan-400 rounded">
           How we measured it
         </summary>
         <p className="mt-4 border-t border-white/[0.08] pt-5 text-xs leading-6">
-          The 19% and 12% figures were measured in September 2026 on an earlier version of our forecasting engine.
+          The 30% and 17% figures were measured in November 2026 on the version of our forecasting engine released that month.
         </p>
         <div className="mt-4 grid gap-5 md:grid-cols-2 text-xs leading-6">
           <section>
@@ -100,12 +103,12 @@ export default function ProductProofCards({ showReorderLink = false, showMethodL
             <p>Demand ESP selects statistical methods for steady, trending, seasonal, and intermittent demand, using the available sales history and fallbacks for limited data.</p>
           </section>
           <section>
-            <h3 className="font-semibold text-white text-sm">What the 12% measures</h3>
-            <p>In an inventory simulation using 400 Iowa public-data items, average on-hand inventory cost was approximately $4.12M for Spark Inventory versus $4.67M for last-month forecasting at an interpolated 98% fill rate. Both used the same order-up-to policy, a 14-day lead time, lost sales, and a uniform $12 unit cost.</p>
+            <h3 className="font-semibold text-white text-sm">What the 17% measures</h3>
+            <p>In an inventory simulation using 400 Iowa public-data items, average on-hand inventory cost was approximately $3.87M for Spark Inventory versus $4.67M for last-month forecasting at an interpolated 98% fill rate. Both used the same order-up-to policy, a 14-day lead time, lost sales, and a uniform $12 unit cost.</p>
           </section>
           <section>
-            <h3 className="font-semibold text-white text-sm">What the 19% measures</h3>
-            <p>Retrospective testing on 799 Iowa items found six-month pooled weighted absolute percentage error (WAPE) of 22.0% for Spark Inventory versus 27.1% for last-month forecasting, a relative reduction of approximately 19%.</p>
+            <h3 className="font-semibold text-white text-sm">What the 30% measures</h3>
+            <p>Retrospective testing on 799 Iowa items found six-month pooled weighted absolute percentage error (WAPE) of 18.9% for Spark Inventory versus 27.1% for last-month forecasting, a relative reduction of approximately 30%. Spark Inventory’s error was also lower than last-month forecasting at every horizon from one to six months.</p>
           </section>
           <section>
             <h3 className="font-semibold text-white text-sm">What onboarding time measures</h3>
