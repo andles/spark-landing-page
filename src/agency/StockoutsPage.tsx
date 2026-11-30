@@ -3,6 +3,7 @@
 // components. Everything else, including sections, CTAs, and footer, is unchanged.
 import AgencyHeader from "./AgencyHeader";
 import AgencyHeroStockouts from "./AgencyHeroStockouts";
+import StockoutCorrectionProof from "./StockoutCorrectionProof";
 import AgencyTrustBar from "./AgencyTrustBar";
 import AgencyStatsStockouts from "./AgencyStatsStockouts";
 import CampaignWorkflowSection from "./CampaignWorkflowSection";
@@ -24,6 +25,7 @@ export default function StockoutsPage() {
       <AgencyHeader />
       <main>
         <AgencyHeroStockouts />
+        <StockoutCorrectionProof />
         <AgencyTrustBar />
         <AgencyStatsStockouts />
         <CampaignWorkflowSection kind="stockouts" />

@@ -20,8 +20,19 @@ Source: the same run's `sim/matched_service_0.98.md`. 400 public-data items, mat
 
 ## Under one hour to forecast
 
+Removed from the proof cards on 2026-11-30 (site owner's decision) in favour of the hidden-demand card below. The attestation stays on record if the claim is used elsewhere.
+
+
 Source: site owner's explicit attestation on 2026-09-14 of a completed onboarding flow using real customer data, from export files to a working forecast. Owner authorized the claim and removal of the internal-test qualifier. No customer identity or data is published. Timing logs and dataset details were not supplied in this review; no universal timing guarantee or purchasing-completion claim is made.
 
 ## Branding and media
 
 Source copy, Fishbowl video narration, metadata, visible transcript, and captions use Demand ESP. The approved September 14 media refresh replaces the old homepage inside the original hero video’s laptop shot with a fitted current-brand layout, preserving the original soundtrack and runtime. The outgoing swipe moves the laptop and replacement display together. The Fishbowl video uses fresh synthetic Northstar demo charts and continuous ESP pronunciation. Final media is referenced through new filenames to avoid stale cached playback. Intermediate review drafts are not deployed.
+
+## 8x more lost sales recovered
+
+Approved by the site owner on 2026-11-30 as the first proof card, replacing "Under 1 hour".
+
+Source: spark-monorepo `benchmarks/demandiq/results/FRNLT-hidden-v1/summary.json`, `A2_replication` (protocol `docs/28-freshretailnet-lt-and-iowa-remeasure.md`, Part A, pre-registered 2026-11-21). 20,989 fully in-stock 30-day windows from FreshRetailNet-LT (CC BY 4.0). In M1, about 20.2% of demand was removed with another product's real stockout hours. The hour-of-day profile correction (E3) recovered 97.1% of the removed demand and the day rule (E1) recovered 12.2%: 7.92 times as much, shown as 8x. In M2 (calibrated sell-out, 20.1% removed), E3 recovered 64.1% and E1 0.0%. The disclosure gives both. Across all 239,924 natural 30-day blocks, stockouts hid an estimated 21.8% (E3) to 24.7% (E2) of demand.
+
+E3 is the method the product ships as SPA-2307 `InStockDayEquivalents`. It applies only when the tenant's hour profile passes `InStockHourProfilePolicy`: at least 200 sale events in the last 28 days, with no single hour holding more than half of demand. Batch-stamped imports keep the day rule. The disclosure says so. It is a controlled test on public data, not a customer result, and it makes no claim about other vendors' tools. The bar-chart version (`StockoutCorrectionProof`, still missing: 20%, 18-20%, 1-7%, the absolute M1/M2 biases) is on the reduce-stockouts page.
