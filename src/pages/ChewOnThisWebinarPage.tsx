@@ -4,6 +4,7 @@ import { captureCta, captureSignupFailed } from '../analytics';
 import {
   CHEW_WEBINAR_CAMPAIGN_KEY,
   EMPTY_WEBINAR_REGISTRATION,
+  MIN_PASSWORD_LENGTH,
   missingWebinarFields,
   registerForWebinar,
   signInUrl,
@@ -158,11 +159,13 @@ function RegistrationForm() {
             autoComplete={field.autoComplete}
             placeholder={field.placeholder}
             required={field.required}
+            minLength={field.key === 'password' ? MIN_PASSWORD_LENGTH : undefined}
+            aria-describedby={field.key === 'password' ? 'webinar-password-hint' : undefined}
             value={fields[field.key]}
             onChange={updateText(field.key)}
           />
           {field.key === 'password' && (
-            <span className="mt-1.5 block text-xs text-[#8B95A8]">This is your Spark login, so your account is ready the moment you register.</span>
+            <span id="webinar-password-hint" className="mt-1.5 block text-xs text-[#8B95A8]">At least {MIN_PASSWORD_LENGTH} characters. This is your Spark login, so your account is ready the moment you register.</span>
           )}
         </div>
       ))}
