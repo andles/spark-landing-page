@@ -1,0 +1,4 @@
+SKU,Item name,Category,Location / bin,Qty on hand,Unit,Unit cost,Reorder point,Reorder qty,Supplier,Lead time (days),Notes
+MUG-12,"Ceramic mug, 12 oz",Kitchen,A-01,84,each,3.4,60,120,Example Supplier A,21,Example row
+BOX-S,"Gift box, small",Packaging,B-04,35,each,0.85,80,250,Example Supplier B,10,Example row
+TEA-EB,"Loose tea, English breakfast 100 g",Grocery,C-12,140,each,4.1,50,100,Example Supplier C,14,Example row

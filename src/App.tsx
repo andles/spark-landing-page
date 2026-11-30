@@ -53,6 +53,12 @@ const InventoryTurnoverCalculatorPage = lazy(() => R.InventoryTurnoverCalculator
 const SafetyStockCalculatorPage = lazy(() => R.SafetyStockCalculatorPage().then((m) => ({ default: m.SafetyStockCalculatorPage })));
 const SellThroughRateCalculatorPage = lazy(() => R.SellThroughRateCalculatorPage().then((m) => ({ default: m.SellThroughRateCalculatorPage })));
 const WeeksOfSupplyCalculatorPage = lazy(() => R.WeeksOfSupplyCalculatorPage().then((m) => ({ default: m.WeeksOfSupplyCalculatorPage })));
+const MarkupCalculatorPage = lazy(() => R.MarkupCalculatorPage().then((m) => ({ default: m.MarkupCalculatorPage })));
+const ZapierIntegrationPage = lazy(() => R.ZapierIntegrationPage().then((m) => ({ default: m.ZapierIntegrationPage })));
+const EndingInventoryCalculatorPage = lazy(() => R.EndingInventoryCalculatorPage().then((m) => ({ default: m.EndingInventoryCalculatorPage })));
+const CycleCountingPage = lazy(() => R.CycleCountingPage().then((m) => ({ default: m.CycleCountingPage })));
+const InventoryTemplatePage = lazy(() => R.InventoryTemplatePage().then((m) => ({ default: m.InventoryTemplatePage })));
+const PurchaseOrderTemplatePage = lazy(() => R.PurchaseOrderTemplatePage().then((m) => ({ default: m.PurchaseOrderTemplatePage })));
 const KittingInventoryPage = lazy(() => R.KittingInventoryPage().then((m) => ({ default: m.KittingInventoryPage })));
 const StockoutStudyPage = lazy(() => R.StockoutStudyPage().then((m) => ({ default: m.StockoutStudyPage })));
 const InventoryReorderWalkthroughPage = lazy(R.InventoryReorderWalkthroughPage);
@@ -144,6 +150,12 @@ function App() {
             <Route path="/safety-stock-calculator" element={<SafetyStockCalculatorPage />} />
             <Route path="/sell-through-rate-calculator" element={<SellThroughRateCalculatorPage />} />
             <Route path="/weeks-of-supply-calculator" element={<WeeksOfSupplyCalculatorPage />} />
+            <Route path="/markup-calculator" element={<MarkupCalculatorPage />} />
+            <Route path="/purchase-order-template" element={<PurchaseOrderTemplatePage />} />
+            <Route path="/inventory-template" element={<InventoryTemplatePage />} />
+            <Route path="/cycle-counting" element={<CycleCountingPage />} />
+            <Route path="/ending-inventory-calculator" element={<EndingInventoryCalculatorPage />} />
+            <Route path="/integrations/zapier" element={<ZapierIntegrationPage />} />
             <Route path="/kitting-inventory" element={<KittingInventoryPage />} />
             <Route path="/research/stockouts-hidden-demand" element={<StockoutStudyPage />} />
             <Route path="/inventory-reorder-walkthrough" element={<InventoryReorderWalkthroughPage />} />

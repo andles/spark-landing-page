@@ -16,6 +16,11 @@ import { reorderPointFaqs } from '../content/reorderPoint';
 import { safetyStockFaqs } from '../content/safetyStock';
 import { sellThroughFaqs } from '../content/sellThrough';
 import { weeksOfSupplyFaqs } from '../content/weeksOfSupply';
+import { markupFaqs } from '../content/markup';
+import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
+import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
+import { endingInventoryFaqs } from '../content/endingInventory';
+import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
@@ -673,6 +678,118 @@ export const routeMeta: RouteMeta[] = [
       },
       buildFaqPageSchema(`${SITE_URL}/weeks-of-supply-calculator/#faq`, weeksOfSupplyFaqs),
     ],
+  },
+  {
+    path: '/markup-calculator',
+    title: 'Markup Calculator: Price, Margin and Formula | Spark Inventory',
+    description:
+      'Free markup calculator: enter cost and markup to get the selling price, or cost and price to get markup and margin. Price to a target margin, with the formula.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/markup-calculator/#calculator`,
+        name: 'Markup Calculator',
+        url: `${SITE_URL}/markup-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/markup-calculator/#faq`, markupFaqs),
+    ],
+  },
+  {
+    path: '/purchase-order-template',
+    title: 'Free Purchase Order Template (Excel, Google Sheets, PDF) | Spark',
+    description:
+      'Free purchase order template: fill it in online and save as PDF, or download the Excel file with totals built in. Opens in Google Sheets. No sign-up.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/purchase-order-template/#template`,
+        name: 'Purchase Order Template',
+        url: `${SITE_URL}/templates/purchase-order-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/purchase-order-template/#faq`, purchaseOrderFaqs),
+    ],
+  },
+  {
+    path: '/ending-inventory-calculator',
+    title: 'Ending Inventory Formula and Calculator (with COGS) | Spark',
+    description:
+      'Ending inventory = beginning inventory + purchases − COGS. Free calculator for ending inventory, beginning inventory, cost of goods sold and average inventory.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/ending-inventory-calculator/#calculator`,
+        name: 'Ending Inventory Calculator',
+        url: `${SITE_URL}/ending-inventory-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/ending-inventory-calculator/#faq`, endingInventoryFaqs),
+    ],
+  },
+  {
+    path: '/cycle-counting',
+    title: 'Cycle Counting: How to Cycle Count Inventory (Free Planner) | Spark',
+    description:
+      'What cycle counting is, how to set up ABC cycle counts in 6 steps, and a free planner for how many SKUs to count each day. Plus the inventory accuracy formula.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/cycle-counting/#planner`,
+        name: 'Cycle Count Planner',
+        url: `${SITE_URL}/cycle-counting/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/cycle-counting/#faq`, cycleCountingFaqs),
+    ],
+  },
+  {
+    path: '/inventory-template',
+    title: 'Free Inventory Template for Excel and Google Sheets | Spark',
+    description:
+      'Free inventory spreadsheet template: stock value and reorder alerts built in, plus a stock count sheet. Download for Excel, Google Sheets or CSV. No sign-up.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/inventory-template/#template`,
+        name: 'Inventory Template',
+        url: `${SITE_URL}/templates/inventory-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-template/#faq`, inventoryTemplateFaqs),
+    ],
+  },
+  {
+    // Kept out of search until the Zapier directory approves the app; the
+    // directory reviewer still needs this page public. Remove noindex (and
+    // add Zapier to /integrations/) once the listing is live.
+    path: '/integrations/zapier',
+    title: 'Spark Inventory and Zapier: Triggers, Actions and Setup',
+    description:
+      'Connect Spark Inventory to Zapier: triggers for new sales orders, status changes, received purchase orders and reorder alerts, plus actions and searches.',
+    lastModified: '2026-11-30',
+    noindex: true,
   },
   {
     path: '/kitting-inventory',
