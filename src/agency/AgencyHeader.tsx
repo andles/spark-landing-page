@@ -12,6 +12,7 @@ const productLinks = [
   { href: "/sell-through-rate-calculator/", label: "Sell-through rate calculator", description: "Free tool: sell-through rate and weeks to sell out" },
   { href: "/weeks-of-supply-calculator/", label: "Weeks of supply calculator", description: "Free tool: weeks and days of supply" },
   { href: "/markup-calculator/", label: "Markup calculator", description: "Free tool: price, markup and margin" },
+  { href: "/ending-inventory-calculator/", label: "Ending inventory calculator", description: "Free tool: ending inventory, COGS and average" },
   { href: "/purchase-order-template/", label: "Purchase order template", description: "Free Excel and PDF PO template" },
   { href: "/inventory-template/", label: "Inventory template", description: "Free Excel and Google Sheets inventory list" },
   { href: "/features/inventory/", label: "Inventory", description: "SKUs, stock, locations, and control" },

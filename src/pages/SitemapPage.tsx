@@ -64,6 +64,7 @@ const groups = [
       ['/sell-through-rate-calculator/', 'Sell-Through Rate Calculator'],
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/markup-calculator/', 'Markup Calculator'],
+      ['/ending-inventory-calculator/', 'Ending Inventory Calculator'],
       ['/purchase-order-template/', 'Purchase Order Template'],
       ['/inventory-template/', 'Inventory Template'],
       ['/kitting-inventory/', 'Kitting Inventory Software'],

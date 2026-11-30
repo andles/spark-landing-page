@@ -46,6 +46,7 @@ export const routeImports = {
   MarkupCalculatorPage: () => import('./pages/MarkupCalculatorPage'),
   PurchaseOrderTemplatePage: () => import('./pages/PurchaseOrderTemplatePage'),
   InventoryTemplatePage: () => import('./pages/InventoryTemplatePage'),
+  EndingInventoryCalculatorPage: () => import('./pages/EndingInventoryCalculatorPage'),
   ZapierIntegrationPage: () => import('./pages/ZapierIntegrationPage'),
   KittingInventoryPage: () => import('./pages/KittingInventoryPage'),
   StockoutStudyPage: () => import('./pages/StockoutStudyPage'),

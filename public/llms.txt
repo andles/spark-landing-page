@@ -52,6 +52,7 @@
 - [Sell-through rate calculator](https://sparkinventory.com/sell-through-rate-calculator/): Sell-through rate = units sold ÷ (beginning inventory + units received) × 100, with a worked example.
 - [Weeks of supply calculator](https://sparkinventory.com/weeks-of-supply-calculator/): Weeks of supply = units on hand ÷ average weekly sales, plus days of supply and order size to a target.
 - [Markup calculator](https://sparkinventory.com/markup-calculator/): Markup % = (price − cost) ÷ cost × 100, with margin, price to a target margin, and a markup to margin chart.
+- [Ending inventory calculator](https://sparkinventory.com/ending-inventory-calculator/): Ending inventory = beginning inventory + purchases − COGS, plus beginning inventory, COGS and average inventory.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.
 - [Kitting inventory](https://sparkinventory.com/kitting-inventory/): How to track kits and their components, with a calculator for how many kits you can make.

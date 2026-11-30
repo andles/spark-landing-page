@@ -19,6 +19,7 @@ import { weeksOfSupplyFaqs } from '../content/weeksOfSupply';
 import { markupFaqs } from '../content/markup';
 import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
 import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
+import { endingInventoryFaqs } from '../content/endingInventory';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
@@ -715,6 +716,27 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/purchase-order-template/#faq`, purchaseOrderFaqs),
+    ],
+  },
+  {
+    path: '/ending-inventory-calculator',
+    title: 'Ending Inventory Formula and Calculator (with COGS) | Spark',
+    description:
+      'Ending inventory = beginning inventory + purchases − COGS. Free calculator for ending inventory, beginning inventory, cost of goods sold and average inventory.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/ending-inventory-calculator/#calculator`,
+        name: 'Ending Inventory Calculator',
+        url: `${SITE_URL}/ending-inventory-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/ending-inventory-calculator/#faq`, endingInventoryFaqs),
     ],
   },
   {
