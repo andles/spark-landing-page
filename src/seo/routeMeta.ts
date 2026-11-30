@@ -18,6 +18,7 @@ import { sellThroughFaqs } from '../content/sellThrough';
 import { weeksOfSupplyFaqs } from '../content/weeksOfSupply';
 import { markupFaqs } from '../content/markup';
 import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
+import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
@@ -714,6 +715,25 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/purchase-order-template/#faq`, purchaseOrderFaqs),
+    ],
+  },
+  {
+    path: '/inventory-template',
+    title: 'Free Inventory Template for Excel and Google Sheets | Spark',
+    description:
+      'Free inventory spreadsheet template: stock value and reorder alerts built in, plus a stock count sheet. Download for Excel, Google Sheets or CSV. No sign-up.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/inventory-template/#template`,
+        name: 'Inventory Template',
+        url: `${SITE_URL}/templates/inventory-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-template/#faq`, inventoryTemplateFaqs),
     ],
   },
   {

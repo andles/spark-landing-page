@@ -80,6 +80,7 @@ export default function AgencyFooter() {
                   <li><a href="/weeks-of-supply-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Weeks of Supply Calculator</a></li>
                   <li><a href="/markup-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Markup Calculator</a></li>
                   <li><a href="/purchase-order-template/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Purchase Order Template</a></li>
+                  <li><a href="/inventory-template/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Inventory Template</a></li>
                   <li><a href="/research/stockouts-hidden-demand/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Stockout Research</a></li>
                   <li><a href="/partners/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Partners</a></li>
                   <li><a href="/#faq" className="text-white/60 text-sm hover:text-white transition-colors duration-200">FAQ</a></li>

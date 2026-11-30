@@ -13,6 +13,7 @@ const productLinks = [
   { href: "/weeks-of-supply-calculator/", label: "Weeks of supply calculator", description: "Free tool: weeks and days of supply" },
   { href: "/markup-calculator/", label: "Markup calculator", description: "Free tool: price, markup and margin" },
   { href: "/purchase-order-template/", label: "Purchase order template", description: "Free Excel and PDF PO template" },
+  { href: "/inventory-template/", label: "Inventory template", description: "Free Excel and Google Sheets inventory list" },
   { href: "/features/inventory/", label: "Inventory", description: "SKUs, stock, locations, and control" },
   { href: "/features/purchasing/", label: "Purchasing", description: "Planning, POs, suppliers, and receiving" },
   { href: "/features/sales/", label: "Sales", description: "Orders, invoices, customers, and returns" },

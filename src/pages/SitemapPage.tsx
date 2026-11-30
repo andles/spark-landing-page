@@ -65,6 +65,7 @@ const groups = [
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/markup-calculator/', 'Markup Calculator'],
       ['/purchase-order-template/', 'Purchase Order Template'],
+      ['/inventory-template/', 'Inventory Template'],
       ['/kitting-inventory/', 'Kitting Inventory Software'],
       ['/research/stockouts-hidden-demand/', 'Research: How Much Demand Do Stockouts Hide?'],
       ['/partners/', 'Partners'],
