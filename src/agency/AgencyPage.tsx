@@ -1,5 +1,6 @@
 import AgencyHeader from "./AgencyHeader";
 import AgencyHero from "./AgencyHero";
+import StockoutCorrectionProof from "./StockoutCorrectionProof";
 import AgencyTrustBar from "./AgencyTrustBar";
 import AgencyStats from "./AgencyStats";
 import AgentOnboardingSection from "./AgentOnboardingSection";
@@ -46,6 +47,7 @@ export default function AgencyPage() {
             </div>
           </div>
         </section>
+        <StockoutCorrectionProof />
         <AgencyTrustBar />
         <AgencyStats />
         <AgentOnboardingSection />
