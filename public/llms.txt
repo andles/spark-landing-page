@@ -54,6 +54,7 @@
 - [Markup calculator](https://sparkinventory.com/markup-calculator/): Markup % = (price − cost) ÷ cost × 100, with margin, price to a target margin, and a markup to margin chart.
 - [Ending inventory calculator](https://sparkinventory.com/ending-inventory-calculator/): Ending inventory = beginning inventory + purchases − COGS, plus beginning inventory, COGS and average inventory.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
+- [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.
 - [Kitting inventory](https://sparkinventory.com/kitting-inventory/): How to track kits and their components, with a calculator for how many kits you can make.
 - [Research: how much demand do stockouts hide?](https://sparkinventory.com/research/stockouts-hidden-demand/): Analysis of 7,869,549 store-product days of hourly sales and stock data (FreshRetailNet-LT, fresh grocery, China, 2023 to 2025). Stockouts hid 22% to 25% of demand; 79% of stockout hours fell on days that still recorded a sale.

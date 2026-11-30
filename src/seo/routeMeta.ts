@@ -20,6 +20,7 @@ import { markupFaqs } from '../content/markup';
 import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
 import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
 import { endingInventoryFaqs } from '../content/endingInventory';
+import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
@@ -737,6 +738,27 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/ending-inventory-calculator/#faq`, endingInventoryFaqs),
+    ],
+  },
+  {
+    path: '/cycle-counting',
+    title: 'Cycle Counting: How to Cycle Count Inventory (Free Planner) | Spark',
+    description:
+      'What cycle counting is, how to set up ABC cycle counts in 6 steps, and a free planner for how many SKUs to count each day. Plus the inventory accuracy formula.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/cycle-counting/#planner`,
+        name: 'Cycle Count Planner',
+        url: `${SITE_URL}/cycle-counting/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/cycle-counting/#faq`, cycleCountingFaqs),
     ],
   },
   {

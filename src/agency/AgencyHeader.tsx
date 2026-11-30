@@ -15,6 +15,7 @@ const productLinks = [
   { href: "/ending-inventory-calculator/", label: "Ending inventory calculator", description: "Free tool: ending inventory, COGS and average" },
   { href: "/purchase-order-template/", label: "Purchase order template", description: "Free Excel and PDF PO template" },
   { href: "/inventory-template/", label: "Inventory template", description: "Free Excel and Google Sheets inventory list" },
+  { href: "/cycle-counting/", label: "Cycle counting", description: "Guide and free cycle count planner" },
   { href: "/features/inventory/", label: "Inventory", description: "SKUs, stock, locations, and control" },
   { href: "/features/purchasing/", label: "Purchasing", description: "Planning, POs, suppliers, and receiving" },
   { href: "/features/sales/", label: "Sales", description: "Orders, invoices, customers, and returns" },

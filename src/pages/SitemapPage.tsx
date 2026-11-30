@@ -67,6 +67,7 @@ const groups = [
       ['/ending-inventory-calculator/', 'Ending Inventory Calculator'],
       ['/purchase-order-template/', 'Purchase Order Template'],
       ['/inventory-template/', 'Inventory Template'],
+      ['/cycle-counting/', 'Cycle Counting'],
       ['/kitting-inventory/', 'Kitting Inventory Software'],
       ['/research/stockouts-hidden-demand/', 'Research: How Much Demand Do Stockouts Hide?'],
       ['/partners/', 'Partners'],
