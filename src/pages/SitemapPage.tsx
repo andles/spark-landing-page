@@ -64,6 +64,7 @@ const groups = [
       ['/sell-through-rate-calculator/', 'Sell-Through Rate Calculator'],
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/kitting-inventory/', 'Kitting Inventory Software'],
+      ['/research/stockouts-hidden-demand/', 'Research: How Much Demand Do Stockouts Hide?'],
       ['/partners/', 'Partners'],
       ['/contact/', 'Contact'],
       ['/support/', 'Support'],

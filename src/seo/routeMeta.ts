@@ -17,6 +17,7 @@ import { safetyStockFaqs } from '../content/safetyStock';
 import { sellThroughFaqs } from '../content/sellThrough';
 import { weeksOfSupplyFaqs } from '../content/weeksOfSupply';
 import { kittingFaqs } from '../content/kitting';
+import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
 import { assistantFaqs } from '../content/aiAssistants';
 import { aiInventoryFaqs } from '../content/aiInventoryManagement';
@@ -118,7 +119,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'AI Inventory Management Software | Spark Inventory',
     description:
       'Spark Inventory plans every reorder, drafts purchase orders for your approval, and connects sales, warehousing, and accounting in one system.',
-    lastModified: '2026-08-31',
+    lastModified: '2026-11-30',
     schema: HOME_SCHEMA,
   },
   {
@@ -158,7 +159,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Reduce Stockouts & Overstock with AI Forecasting | Spark',
     description:
       'Reduce excess inventory and stockouts with explainable AI forecasting, adaptive reorder recommendations, and reviewed purchase orders.',
-    lastModified: '2026-10-09',
+    lastModified: '2026-11-30',
     schema: [buildFaqSchema('stockouts')],
   },
   {
@@ -166,7 +167,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Reduce Stockouts & Overstock with AI Forecasting | Spark',
     description:
       'Reduce excess inventory and stockouts with explainable AI forecasting, adaptive reorder recommendations, and reviewed purchase orders.',
-    lastModified: '2026-10-09',
+    lastModified: '2026-11-30',
     canonical: '/reduce-stockouts-overstock',
     schema: [buildFaqSchema('stockouts')],
   },
@@ -268,7 +269,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Demand Forecasting Software for Every SKU | Spark Inventory',
     description:
       'Demand ESP picks a forecasting method for every SKU, corrects for stockouts and promotions, and turns forecasts into draft purchase orders.',
-    lastModified: '2026-11-12',
+    lastModified: '2026-11-30',
     schema: [buildFaqPageSchema(`${SITE_URL}/demand-forecasting-software/#faq`, demandForecastingFaqs)],
   },
   {
@@ -276,7 +277,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Purchasing and Reorder Planning Software | Spark Inventory',
     description:
       'Plan reorders with Demand ESP forecasts, then turn recommendations into reviewed draft purchase orders, supplier workflows, and receiving.',
-    lastModified: '2026-11-12',
+    lastModified: '2026-11-30',
   },
   {
     path: '/features/sales',
@@ -680,6 +681,35 @@ export const routeMeta: RouteMeta[] = [
       'What kitting is, how to track kit inventory, and a free calculator for how many kits you can make. Spark tracks kits, bundles and every component.',
     lastModified: '2026-11-20',
     schema: [buildFaqPageSchema(`${SITE_URL}/kitting-inventory/#faq`, kittingFaqs)],
+  },
+  {
+    path: '/research/stockouts-hidden-demand',
+    title: 'How Much Demand Do Stockouts Hide? 7.9M Store-Days Study | Spark',
+    description:
+      'Stockouts hid 22% to 25% of demand across 7.9 million store-product days of hourly sales and stock data, and 79% of stockout hours fell on days with a sale.',
+    lastModified: STUDY_PUBLISHED,
+    schema: [
+      {
+        '@type': 'Article',
+        '@id': `${SITE_URL}${STUDY_PATH}/#article`,
+        headline: 'How much demand do stockouts hide?',
+        description: `An analysis of ${dataset.storeProductDays.toLocaleString('en-US')} store-product days of hourly sales and stock data from FreshRetailNet-LT: stockouts hid 22% to 25% of demand.`,
+        datePublished: STUDY_PUBLISHED,
+        dateModified: STUDY_PUBLISHED,
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        mainEntityOfPage: { '@id': `${SITE_URL}${STUDY_PATH}/#webpage` },
+        isBasedOn: {
+          '@type': 'Dataset',
+          name: dataset.name,
+          url: dataset.url,
+          license: dataset.licenceUrl,
+          creator: { '@type': 'Organization', name: dataset.publisher },
+          temporalCoverage: `${dataset.firstDay}/${dataset.lastDay}`,
+        },
+      },
+      buildFaqPageSchema(`${SITE_URL}${STUDY_PATH}/#faq`, stockoutStudyFaqs),
+    ],
   },
   {
     path: '/inventory-reorder-walkthrough',
