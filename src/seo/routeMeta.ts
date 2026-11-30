@@ -16,6 +16,8 @@ import { reorderPointFaqs } from '../content/reorderPoint';
 import { safetyStockFaqs } from '../content/safetyStock';
 import { sellThroughFaqs } from '../content/sellThrough';
 import { weeksOfSupplyFaqs } from '../content/weeksOfSupply';
+import { markupFaqs } from '../content/markup';
+import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
@@ -672,6 +674,46 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/weeks-of-supply-calculator/#faq`, weeksOfSupplyFaqs),
+    ],
+  },
+  {
+    path: '/markup-calculator',
+    title: 'Markup Calculator: Price, Margin and Formula | Spark Inventory',
+    description:
+      'Free markup calculator: enter cost and markup to get the selling price, or cost and price to get markup and margin. Price to a target margin, with the formula.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/markup-calculator/#calculator`,
+        name: 'Markup Calculator',
+        url: `${SITE_URL}/markup-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/markup-calculator/#faq`, markupFaqs),
+    ],
+  },
+  {
+    path: '/purchase-order-template',
+    title: 'Free Purchase Order Template (Excel, Google Sheets, PDF) | Spark',
+    description:
+      'Free purchase order template: fill it in online and save as PDF, or download the Excel file with totals built in. Opens in Google Sheets. No sign-up.',
+    lastModified: '2026-11-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/purchase-order-template/#template`,
+        name: 'Purchase Order Template',
+        url: `${SITE_URL}/templates/purchase-order-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/purchase-order-template/#faq`, purchaseOrderFaqs),
     ],
   },
   {
