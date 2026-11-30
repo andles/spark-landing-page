@@ -1,8 +1,16 @@
-import { ArrowRight, Boxes, ChartNoAxesCombined, Timer } from "lucide-react";
+import { ArrowRight, Boxes, ChartNoAxesCombined, EyeOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import ScrollReveal, { RevealItem } from "./ScrollReveal";
 
 const capabilities = [
+  {
+    icon: EyeOff,
+    label: "Find hidden demand",
+    headline: "1 in 5",
+    accent: "sales hidden by stockouts",
+    title: "Forecast demand, not the shortage.",
+    description: "Demand ESP corrects stockouts hour by hour, leaving 1–7% of demand missing versus 18–20% for a day-level fix.",
+  },
   {
     icon: ChartNoAxesCombined,
     label: "Plan further ahead",
@@ -18,14 +26,6 @@ const capabilities = [
     accent: "stock held",
     title: "Hold less. Keep orders moving.",
     description: "Less inventory than last-month forecasting, at the same 98% fill rate.",
-  },
-  {
-    icon: Timer,
-    label: "Get value sooner",
-    headline: "Under 1",
-    accent: "hour to forecast",
-    title: "Bring your files. Start planning.",
-    description: "From export files to a working forecast with Sparki or your own AI assistant.",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function ProductProofCards({ showReorderLink = false, showMethodL
           How we measured it
         </summary>
         <p className="mt-4 border-t border-white/[0.08] pt-5 text-xs leading-6">
-          The 30% and 17% figures were measured in November 2026 on the version of our forecasting engine released that month.
+          The 30% and 17% figures were measured in November 2026 on the version of our forecasting engine released that month. None of the figures are customer results.
         </p>
         <div className="mt-4 grid gap-5 md:grid-cols-2 text-xs leading-6">
           <section>
@@ -111,8 +111,8 @@ export default function ProductProofCards({ showReorderLink = false, showMethodL
             <p>Retrospective testing on 799 Iowa items found six-month pooled weighted absolute percentage error (WAPE) of 18.9% for Spark Inventory versus 27.1% for last-month forecasting, a relative reduction of approximately 30%. Spark Inventory’s error was also lower than last-month forecasting at every horizon from one to six months.</p>
           </section>
           <section>
-            <h3 className="font-semibold text-white text-sm">What onboarding time measures</h3>
-            <p>Measured from customer export files to a working forecast. Setup time varies with data readiness and scope.</p>
+            <h3 className="font-semibold text-white text-sm">What the 1 in 5 measures</h3>
+            <p>Across 7.9 million store-product days of public grocery data (FreshRetailNet-LT, 2023 to 2025), stockouts hid an estimated 22% to 25% of demand. In a controlled test with about 20% of demand removed, Demand ESP’s hour-level correction left 1% to 7% missing and a day-level correction 18% to 20%. The hour-level correction applies when your sales and stock movements are time-stamped; otherwise Demand ESP uses a day-level correction. <Link to="/research/stockouts-hidden-demand/" className="underline underline-offset-4">Read the research</Link>.</p>
           </section>
         </div>
       </details>
