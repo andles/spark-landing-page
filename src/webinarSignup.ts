@@ -59,6 +59,9 @@ export function signupTimezone(browserTimezone: string | undefined): string {
   return browserTimezone && US_TIMEZONES.has(browserTimezone) ? browserTimezone : FALLBACK_TIMEZONE;
 }
 
+/** The API's production password rule (PasswordPolicy on the server): at least 12 characters. */
+export const MIN_PASSWORD_LENGTH = 12;
+
 /** Ten US digits from whatever was typed, or null when it cannot be one. */
 export function usPhoneDigits(phone: string): string | null {
   let digits = phone.replace(/\D/g, '');
@@ -75,7 +78,7 @@ export function missingWebinarFields(form: WebinarRegistration): string[] {
     !/^[^\s.]+\.[^\s]+$/.test(form.website.trim()) && 'your company website',
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) && 'a valid work email',
     usPhoneDigits(form.phone) === null && 'a 10-digit US phone number',
-    !form.password && 'a password',
+    form.password.length < MIN_PASSWORD_LENGTH && `a password of at least ${MIN_PASSWORD_LENGTH} characters`,
     !form.consent && 'your agreement to the Terms of Service and Privacy Policy',
   ].filter((field): field is string => typeof field === 'string');
 }

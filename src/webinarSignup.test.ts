@@ -113,12 +113,15 @@ describe('form rules', () => {
       'your company website',
       'a valid work email',
       'a 10-digit US phone number',
-      'a password',
+      'a password of at least 12 characters',
       'your agreement to the Terms of Service and Privacy Policy',
     ]);
     expect(missingWebinarFields(form)).toEqual([]);
     expect(missingWebinarFields({ ...form, phone: '555-12' })).toEqual(['a 10-digit US phone number']);
     expect(missingWebinarFields({ ...form, website: 'brand' })).toEqual(['your company website']);
+    // The server refuses shorter passwords (password_rejected), so the form catches them first.
+    expect(missingWebinarFields({ ...form, password: 'elevenchars' })).toEqual(['a password of at least 12 characters']);
+    expect(missingWebinarFields({ ...form, password: 'twelve chars' })).toEqual([]);
     expect(missingWebinarFields({ ...form, website: 'https://www.brand.com/shop' })).toEqual([]);
   });
 
