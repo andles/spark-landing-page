@@ -1,7 +1,23 @@
-# Both domains now use the nextgen theme
+# Built with the nextgen theme. sparkinventory.ai redirects to sparkinventory.com (rules below).
 [build]
   command = "npm run build:nextgen"
   publish = "dist-nextgen"
+
+# sparkinventory.ai is kept as a domain but not served: every .ai URL goes to the same
+# path on sparkinventory.com in one 301 so search engines index only .com.
+# Domain rules must stay first: Netlify applies the first matching rule.
+# The query string is kept automatically.
+[[redirects]]
+  from = "https://sparkinventory.ai/*"
+  to = "https://sparkinventory.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.sparkinventory.ai/*"
+  to = "https://sparkinventory.com/:splat"
+  status = 301
+  force = true
 
 # Retired marketing media resolves to the approved versions, including existing files.
 [[redirects]]

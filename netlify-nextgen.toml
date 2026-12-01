@@ -9,6 +9,22 @@
 [build.environment]
   VITE_THEME = "nextgen"
 
+# sparkinventory.ai is kept as a domain but not served: every .ai URL goes to the same
+# path on sparkinventory.com in one 301 so search engines index only .com.
+# Domain rules must stay first: Netlify applies the first matching rule.
+# The query string is kept automatically.
+[[redirects]]
+  from = "https://sparkinventory.ai/*"
+  to = "https://sparkinventory.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.sparkinventory.ai/*"
+  to = "https://sparkinventory.com/:splat"
+  status = 301
+  force = true
+
 # Consolidate the legacy ampersand URL into the clean canonical URL.
 [[redirects]]
   from = "/reduce-stockouts-&-overstock"
