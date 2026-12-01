@@ -3,6 +3,7 @@ import AgencyHero from "./AgencyHero";
 import AgencyTrustBar from "./AgencyTrustBar";
 import AgencyStats from "./AgencyStats";
 import AgentOnboardingSection from "./AgentOnboardingSection";
+import AssistantConnectorSection from "./AssistantConnectorSection";
 import GmailOrderCaptureSection from "./GmailOrderCaptureSection";
 import AgencyCoreCapabilities from "./AgencyCoreCapabilities";
 import AgencyWhySpark from "./AgencyWhySpark";
@@ -46,6 +47,7 @@ export default function AgencyPage() {
             </div>
           </div>
         </section>
+        <AssistantConnectorSection />
         <AgencyTrustBar />
         <AgencyStats />
         <AgentOnboardingSection />
