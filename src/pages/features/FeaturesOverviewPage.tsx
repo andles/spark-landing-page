@@ -32,6 +32,13 @@ interface Capability {
   highlights: string[];
 }
 
+const builtForPages = [
+  { href: '/3pl/', label: '3PLs and fulfillment providers' },
+  { href: '/in-store-pickup/', label: 'Retail stores with in-store pickup' },
+  { href: '/small-business-inventory-software/', label: 'Small businesses' },
+  { href: '/accountants/', label: 'Accountants and bookkeepers' },
+] as const;
+
 const capabilities: Capability[] = [
   {
     title: 'Inventory management',
@@ -238,6 +245,22 @@ export function FeaturesOverviewPage() {
                 </RevealItem>
               ))}
             </ScrollReveal>
+          </div>
+        </section>
+
+        <section aria-labelledby="built-for-heading" className="px-6 pb-8 md:px-8">
+          <div className="mx-auto max-w-[1080px] rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
+            <h2 id="built-for-heading" className="text-2xl font-bold tracking-tight">Built for how you operate</h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {builtForPages.map((page) => (
+                <li key={page.href}>
+                  <Link to={page.href} className="group flex min-h-11 items-center justify-between rounded-xl border border-white/[0.08] px-4 py-3 text-sm font-semibold text-white/80 transition hover:border-cyan-300/30 hover:text-white">
+                    {page.label}
+                    <ArrowRight className="h-4 w-4 text-cyan-300 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

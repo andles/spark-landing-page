@@ -23,6 +23,13 @@ import HeroVideoShowcase from "./HeroVideoShowcase";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+const exploreLinks: ReadonlyArray<readonly [string, string]> = [
+  ["/features/mobile/", "Mobile warehouse and barcode app"],
+  ["/3pl/", "Spark for 3PLs"],
+  ["/in-store-pickup/", "In-store pickup"],
+  ["/features/", "All features"],
+];
+
 export default function AgencyPage() {
   // Header + footer link to #solutions / #core-capabilities / #integrations /
   // #pricing / #book-demo; make those land correctly on a fresh load too.
@@ -45,6 +52,13 @@ export default function AgencyPage() {
               </div>
               <Link to="/inventory-reorder-walkthrough/" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cyan-200">Watch the walkthrough <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
+            <nav aria-label="Explore Spark by need" className="mt-4 flex flex-wrap gap-3">
+              {exploreLinks.map(([href, label]) => (
+                <Link key={href} to={href} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/[0.08] px-4 text-sm font-semibold text-white/80 transition hover:border-cyan-300/30 hover:text-white">
+                  {label} <ArrowRight className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
         <AssistantConnectorSection />
