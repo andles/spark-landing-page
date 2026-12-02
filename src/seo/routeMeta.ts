@@ -639,10 +639,10 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/sell-through-rate-calculator',
-    title: 'Sell-Through Rate Calculator and Formula | Spark Inventory',
+    title: 'Free Sell-Through Rate Calculator (Weeks to Sell Out) | Spark Inventory',
     description:
-      'Free sell-through rate calculator: enter units on hand, received and sold to get your rate, units left and weeks to sell out, with the formula and an example.',
-    lastModified: '2026-11-20',
+      'Enter units on hand, received and sold to get your sell-through rate, the units left and how many weeks the rest will take to sell. Free, no sign-up.',
+    lastModified: '2026-12-02',
     schema: [
       {
         '@type': 'WebApplication',

@@ -128,10 +128,10 @@ export function SellThroughRateCalculatorPage() {
               </div>
               <h1 className="mt-7 text-4xl font-bold leading-[1.04] tracking-tight sm:text-6xl">
                 Sell-through rate calculator
-                <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">with the formula and an example</span>
+                <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">units left and weeks to sell out</span>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#b8bfcc] sm:text-lg">
-                Sell-through rate is the share of the stock you had available that actually sold in a period. Enter your units to get the rate, the units left, and how many weeks the rest will take to sell at the same pace.
+                Sell-through rate is the share of the stock you had available that actually sold in a period. Enter your units to get the rate, the units left, and how many weeks the rest will take to sell at the same pace. New to the metric? Start with our <a href="/blog/sell-through-rate/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">guide to sell-through rate</a>.
               </p>
             </ScrollReveal>
           </header>
@@ -146,7 +146,7 @@ export function SellThroughRateCalculatorPage() {
             <div className="mx-auto grid max-w-[1120px] gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-20">
               <ScrollReveal>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">The sell-through formula</p>
-                <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">How to calculate sell-through rate</h2>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">How the calculator works it out</h2>
                 <p className="mt-5 text-sm leading-7 text-[#8b95a8]">Count everything that was available to sell in the period: the units on hand on the first day plus every unit received. Divide the units sold by that total and multiply by 100.</p>
                 <p className="mt-6 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] p-5 font-mono text-sm leading-7 text-cyan-100">Sell-through rate = units sold ÷ (beginning inventory + units received) × 100</p>
                 <p className="mt-5 text-sm leading-7 text-[#8b95a8]">For one delivery or one season, many buyers divide by units received only. Either works if you use the same method every time. For more on reading the number, see our guide to <a href="/blog/sell-through-rate/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">sell-through rate</a>. To see how long the remaining stock lasts, use the <Link to="/weeks-of-supply-calculator/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">weeks of supply calculator</Link>.</p>
