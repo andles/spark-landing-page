@@ -65,6 +65,8 @@ const groups = [
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/markup-calculator/', 'Markup Calculator'],
       ['/ending-inventory-calculator/', 'Ending Inventory Calculator'],
+      ['/landed-cost-calculator/', 'Landed Cost Calculator'],
+      ['/gmroi-calculator/', 'GMROI Calculator'],
       ['/purchase-order-template/', 'Purchase Order Template'],
       ['/inventory-template/', 'Inventory Template'],
       ['/cycle-counting/', 'Cycle Counting'],

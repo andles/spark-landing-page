@@ -53,6 +53,8 @@
 - [Weeks of supply calculator](https://sparkinventory.com/weeks-of-supply-calculator/): Weeks of supply = units on hand ÷ average weekly sales, plus days of supply and order size to a target.
 - [Markup calculator](https://sparkinventory.com/markup-calculator/): Markup % = (price − cost) ÷ cost × 100, with margin, price to a target margin, and a markup to margin chart.
 - [Ending inventory calculator](https://sparkinventory.com/ending-inventory-calculator/): Ending inventory = beginning inventory + purchases − COGS, plus beginning inventory, COGS and average inventory.
+- [Landed cost calculator](https://sparkinventory.com/landed-cost-calculator/): Landed cost = product cost + freight + insurance + duty + other charges, with cost per unit for each product in a shipment, split by value or by quantity.
+- [GMROI calculator](https://sparkinventory.com/gmroi-calculator/): GMROI = gross margin ÷ average inventory at cost, with gross margin, turnover and a margin by turnover grid.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.

@@ -20,6 +20,8 @@ import { markupFaqs } from '../content/markup';
 import { purchaseOrderFaqs } from '../content/purchaseOrderTemplate';
 import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
 import { endingInventoryFaqs } from '../content/endingInventory';
+import { landedCostFaqs } from '../content/landedCost';
+import { gmroiFaqs } from '../content/gmroi';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -738,6 +740,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/ending-inventory-calculator/#faq`, endingInventoryFaqs),
+    ],
+  },
+  {
+    path: '/landed-cost-calculator',
+    title: 'Landed Cost Calculator: Formula and Cost per Unit | Spark',
+    description:
+      'Free landed cost calculator: add freight, insurance, duty and fees to a shipment and get the landed cost per unit for each product, split by value or quantity.',
+    lastModified: '2026-12-02',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/landed-cost-calculator/#calculator`,
+        name: 'Landed Cost Calculator',
+        url: `${SITE_URL}/landed-cost-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/landed-cost-calculator/#faq`, landedCostFaqs),
+    ],
+  },
+  {
+    path: '/gmroi-calculator',
+    title: 'GMROI Formula and Calculator (Gross Margin Return) | Spark',
+    description:
+      'GMROI = gross margin ÷ average inventory at cost. Free calculator for GMROI, gross margin and inventory turnover, with a worked example and a margin by turns grid.',
+    lastModified: '2026-12-02',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/gmroi-calculator/#calculator`,
+        name: 'GMROI Calculator',
+        url: `${SITE_URL}/gmroi-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/gmroi-calculator/#faq`, gmroiFaqs),
     ],
   },
   {
