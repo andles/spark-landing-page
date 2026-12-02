@@ -5,7 +5,7 @@ import {
   guidesForFeature,
   articlePageTitle,
   cleanArticleHtml,
-  extractSoroArticles,
+  extractSoroFirstPage,
   loadSoroArticleContent,
   loadSoroArticles,
   articleSignupUrl,
@@ -16,7 +16,12 @@ import {
   type SoroArticle,
 } from './soro';
 
-const embedScript = (articles: unknown[]) =>
+// Soro's current embed script: the first page of the list, later pages from /articles?page=N.
+const embedScript = (articles: unknown[], totalPages = 1) =>
+  `(function(){var SORO_BLOG_TITLE = "sparkinventory.com";\nvar SORO_FIRST_PAGE = ${JSON.stringify({ page: 1, totalPages, articles })};\nvar SORO_API_BASE = "https://app.trysoro.com";\nvar other = [1];})();`;
+
+// The script Soro served before it paginated the list.
+const legacyEmbedScript = (articles: unknown[]) =>
   `(function(){var SORO_API_BASE = 'https://app.trysoro.com';\nvar SORO_ARTICLES = ${JSON.stringify(articles)};\nvar other = [1];})();`;
 
 const response = (body: string | object, ok = true) => ({
@@ -54,14 +59,19 @@ const article: SoroArticle = {
   image: 'https://cdn.example/s.jpg',
 };
 
-describe('extractSoroArticles', () => {
-  it('reads the inline article array, including brackets inside strings', () => {
+describe('extractSoroFirstPage', () => {
+  it('reads the first page object, including brackets inside strings', () => {
     const articles = [{ id: 'a', title: 'Arrays [and] {braces} "quoted"', slug: 'a' }];
-    expect(extractSoroArticles(embedScript(articles))).toEqual(articles);
+    expect(extractSoroFirstPage(embedScript(articles, 3))).toEqual({ page: 1, totalPages: 3, articles });
+  });
+
+  it('still reads the older all-articles array as a single page', () => {
+    const articles = [{ id: 'a', title: 'Old', slug: 'a' }];
+    expect(extractSoroFirstPage(legacyEmbedScript(articles))).toEqual({ page: 1, totalPages: 1, articles });
   });
 
   it('fails loudly when Soro changes the script shape', () => {
-    expect(() => extractSoroArticles('var somethingElse = [];')).toThrow(/SORO_ARTICLES/);
+    expect(() => extractSoroFirstPage('var somethingElse = [];')).toThrow(/SORO_FIRST_PAGE/);
   });
 });
 
@@ -87,10 +97,27 @@ describe('loading from Soro', () => {
     expect(articles.map((a) => [a.slug, a.publishedDate])).toEqual([['newer-post', '2026-09-01'], ['older-post', '2026-08-01']]);
   });
 
+  it('reads every page of the list, not only the first', async () => {
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url === SORO_EMBED_URL) return response(embedScript([{ id: '1', title: 'Page one', slug: 'page-one', isoDate: '2026-11-01' }], 3));
+      const page = Number(new URL(url).searchParams.get('page'));
+      return response({ page, totalPages: 3, articles: [{ id: `p${page}`, title: `Page ${page}`, slug: `page-${page}`, isoDate: `2026-0${10 - page}-01` }] });
+    });
+    const articles = await loadSoroArticles(fetchImpl);
+    expect(fetchImpl).toHaveBeenCalledWith('https://app.trysoro.com/api/embed/8a7f0d25-8c1f-451d-81aa-277ecf3a5ae9/articles?page=2');
+    expect(fetchImpl).toHaveBeenCalledWith('https://app.trysoro.com/api/embed/8a7f0d25-8c1f-451d-81aa-277ecf3a5ae9/articles?page=3');
+    expect(articles.map((a) => a.slug)).toEqual(['page-one', 'page-2', 'page-3']);
+  });
+
+  it('rejects the whole list when a later page fails, so no article is wrongly answered as missing', async () => {
+    const fetchImpl = vi.fn(async (url: string) => (url === SORO_EMBED_URL ? response(embedScript([], 2)) : response('', false)));
+    await expect(loadSoroArticles(fetchImpl)).rejects.toThrow(/page 2/);
+  });
+
   it('fetches a body from the article endpoint only when it is not inline', async () => {
     const fetchImpl = vi.fn(async () => response({ content: '<h1>Fetched</h1>' }));
     expect(await loadSoroArticleContent(article, fetchImpl)).toBe('<h2>Fetched</h2>');
-    expect(fetchImpl).toHaveBeenCalledWith(expect.stringMatching(/\/article\/a1$/));
+    expect(fetchImpl).toHaveBeenCalledWith(expect.stringMatching(/\/articles\/seasonal-demand-forecasting$/));
     expect(await loadSoroArticleContent({ ...article, content: '<p>Inline</p>' }, fetchImpl)).toBe('<p>Inline</p>');
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
