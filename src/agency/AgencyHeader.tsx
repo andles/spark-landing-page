@@ -13,6 +13,8 @@ const productLinks = [
   { href: "/weeks-of-supply-calculator/", label: "Weeks of supply calculator", description: "Free tool: weeks and days of supply" },
   { href: "/markup-calculator/", label: "Markup calculator", description: "Free tool: price, markup and margin" },
   { href: "/ending-inventory-calculator/", label: "Ending inventory calculator", description: "Free tool: ending inventory, COGS and average" },
+  { href: "/landed-cost-calculator/", label: "Landed cost calculator", description: "Free tool: freight, duty and cost per unit" },
+  { href: "/gmroi-calculator/", label: "GMROI calculator", description: "Free tool: gross margin return on inventory" },
   { href: "/purchase-order-template/", label: "Purchase order template", description: "Free Excel and PDF PO template" },
   { href: "/inventory-template/", label: "Inventory template", description: "Free Excel and Google Sheets inventory list" },
   { href: "/cycle-counting/", label: "Cycle counting", description: "Guide and free cycle count planner" },
