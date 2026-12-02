@@ -12,9 +12,13 @@ const shell = `<html><head><title>Blog</title>
 <link rel="canonical" href="https://sparkinventory.com/blog/">
 </head><body><div id="root"><h1>Spark Inventory Blog</h1><div id="soro-blog"></div></div></body></html>`;
 
-const soroScript = `var SORO_ARTICLES = ${JSON.stringify([
-  { id: 'a1', slug: 'purchase-planning-process', title: 'Purchase Planning', excerpt: 'Plan buys.', content: '<p>Plan body.</p>', isoDate: '2026-09-23' },
-])};`;
+const soroScript = `var SORO_FIRST_PAGE = ${JSON.stringify({
+  page: 1,
+  totalPages: 1,
+  articles: [
+    { id: 'a1', slug: 'purchase-planning-process', title: 'Purchase Planning', excerpt: 'Plan buys.', content: '<p>Plan body.</p>', isoDate: '2026-09-23' },
+  ],
+})};`;
 
 const context = (body = shell, status = 200) => ({ next: vi.fn(async () => new Response(body, { status })) });
 

@@ -39,12 +39,18 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const isArticleSlug = (value: string) => SLUG_PATTERN.test(value);
 
-/** Returns the raw SORO_ARTICLES array literal from the embed script. */
-export function extractSoroArticles(script: string): unknown[] {
-  const declaration = /\bSORO_ARTICLES\s*=\s*\[/.exec(script);
-  if (!declaration) throw new Error('Soro embed script no longer declares SORO_ARTICLES');
+/** One page of Soro's article list, as the embed script and the /articles endpoint return it. */
+export interface SoroArticlePage {
+  page: number;
+  totalPages: number;
+  articles: unknown[];
+}
 
-  const start = declaration.index + declaration[0].length - 1;
+/**
+ * The JSON literal that starts at `start` (an opening [ or {), ending at its
+ * matching bracket. Brackets inside strings are skipped.
+ */
+function jsonLiteralAt(script: string, start: number, name: string): unknown {
   let depth = 0;
   let inString = false;
   for (let i = start; i < script.length; i++) {
@@ -58,10 +64,41 @@ export function extractSoroArticles(script: string): unknown[] {
       depth++;
     } else if (char === ']' || char === '}') {
       depth--;
-      if (depth === 0) return JSON.parse(script.slice(start, i + 1)) as unknown[];
+      if (depth === 0) return JSON.parse(script.slice(start, i + 1));
     }
   }
-  throw new Error('Soro embed script has an unterminated SORO_ARTICLES array');
+  throw new Error(`Soro embed script has an unterminated ${name} literal`);
+}
+
+const pageNumber = (value: unknown, fallback: number) =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 ? value : fallback;
+
+/** Reads a page object ({ page, totalPages, articles }) from Soro's JSON. */
+export function toSoroArticlePage(raw: unknown): SoroArticlePage {
+  const record = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  if (!Array.isArray(record.articles)) throw new Error('Soro article page has no articles array');
+  const page = pageNumber(record.page, 1);
+  return { page, totalPages: Math.max(page, pageNumber(record.totalPages, page)), articles: record.articles };
+}
+
+/**
+ * The first page of articles from the embed script. Soro declares it as
+ * SORO_FIRST_PAGE = { page, totalPages, articles } and serves later pages from
+ * its /articles endpoint. Older scripts declared every article at once as
+ * SORO_ARTICLES = [...]; that shape is still read, as a single page.
+ */
+export function extractSoroFirstPage(script: string): SoroArticlePage {
+  const firstPage = /\bSORO_FIRST_PAGE\s*=\s*\{/.exec(script);
+  if (firstPage) {
+    const start = firstPage.index + firstPage[0].length - 1;
+    return toSoroArticlePage(jsonLiteralAt(script, start, 'SORO_FIRST_PAGE'));
+  }
+  const allArticles = /\bSORO_ARTICLES\s*=\s*\[/.exec(script);
+  if (allArticles) {
+    const start = allArticles.index + allArticles[0].length - 1;
+    return { page: 1, totalPages: 1, articles: jsonLiteralAt(script, start, 'SORO_ARTICLES') as unknown[] };
+  }
+  throw new Error('Soro embed script declares neither SORO_FIRST_PAGE nor SORO_ARTICLES');
 }
 
 const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
@@ -102,14 +139,31 @@ export function cleanArticleHtml(html: string): string {
 
 type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; text(): Promise<string>; json(): Promise<unknown> }>;
 
-/** Every published article, newest first, read from Soro's live embed script. */
+// A runaway totalPages must not fan out into hundreds of requests per cold start.
+const MAX_SORO_PAGES = 20;
+
+/**
+ * Every published article, newest first: the first page from Soro's live embed
+ * script, the rest from its /articles endpoint. Any page failing rejects the
+ * whole list, so an article on a missing page is never answered as a 404.
+ */
 export async function loadSoroArticles(fetchImpl: FetchLike = fetch): Promise<SoroArticle[]> {
   const response = await fetchImpl(SORO_EMBED_URL);
   if (!response.ok) throw new Error(`Soro embed request failed with HTTP ${response.status}`);
+  const first = extractSoroFirstPage(await response.text());
+
+  const laterPages = Array.from({ length: Math.min(first.totalPages, MAX_SORO_PAGES) - 1 }, (_, i) => i + 2);
+  const rest = await Promise.all(
+    laterPages.map(async (page) => {
+      const pageResponse = await fetchImpl(`${SORO_API_BASE}/api/embed/${SORO_TOKEN}/articles?page=${page}`);
+      if (!pageResponse.ok) throw new Error(`Soro article page ${page} request failed with HTTP ${pageResponse.status}`);
+      return toSoroArticlePage(await pageResponse.json()).articles;
+    }),
+  );
 
   const seen = new Set<string>();
   const articles: SoroArticle[] = [];
-  for (const raw of extractSoroArticles(await response.text())) {
+  for (const raw of [first.articles, ...rest].flat()) {
     const article = normalizeSoroArticle(raw);
     if (!article || seen.has(article.slug)) continue;
     seen.add(article.slug);
@@ -118,11 +172,11 @@ export async function loadSoroArticles(fetchImpl: FetchLike = fetch): Promise<So
   return articles.sort((a, b) => (b.publishedDate ?? '').localeCompare(a.publishedDate ?? ''));
 }
 
-/** The article body, cleaned, using the same endpoint as Soro's widget when it is not inline. */
+/** The article body, cleaned, from the same endpoint as Soro's widget when it is not inline. */
 export async function loadSoroArticleContent(article: SoroArticle, fetchImpl: FetchLike = fetch): Promise<string> {
   let content = article.content;
   if (!content) {
-    const response = await fetchImpl(`${SORO_API_BASE}/api/embed/${SORO_TOKEN}/article/${encodeURIComponent(article.id)}`);
+    const response = await fetchImpl(`${SORO_API_BASE}/api/embed/${SORO_TOKEN}/articles/${encodeURIComponent(article.slug)}`);
     if (!response.ok) throw new Error(`Soro article ${article.slug} request failed with HTTP ${response.status}`);
     content = text(((await response.json()) as { content?: unknown }).content);
   }
