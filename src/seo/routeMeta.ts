@@ -863,6 +863,7 @@ export const routeMeta: RouteMeta[] = [
         isBasedOn: {
           '@type': 'Dataset',
           name: dataset.name,
+          description: `${dataset.name} by ${dataset.publisher}: hourly sales and stock-status records for fresh grocery products from ${dataset.stores.toLocaleString('en-US')} stores in China, ${dataset.firstDay} to ${dataset.lastDay}. Spark Inventory used ${dataset.storeProductDays.toLocaleString('en-US')} store-product days from it to measure demand hidden by stockouts.`,
           url: dataset.url,
           license: dataset.licenceUrl,
           creator: { '@type': 'Organization', name: dataset.publisher },
