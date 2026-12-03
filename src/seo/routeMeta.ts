@@ -22,6 +22,8 @@ import { inventoryTemplateFaqs } from '../content/inventoryTemplate';
 import { endingInventoryFaqs } from '../content/endingInventory';
 import { landedCostFaqs } from '../content/landedCost';
 import { gmroiFaqs } from '../content/gmroi';
+import { carryingCostFaqs } from '../content/carryingCost';
+import { bomFaqs } from '../content/billOfMaterials';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -782,6 +784,46 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/gmroi-calculator/#faq`, gmroiFaqs),
+    ],
+  },
+  {
+    path: '/inventory-carrying-cost-calculator',
+    title: 'Inventory Carrying Cost Calculator and Formula | Spark',
+    description:
+      'Free inventory carrying cost calculator: add capital, storage, insurance and shrink costs to get your carrying cost rate and the holding cost per unit, with the formula.',
+    lastModified: '2026-12-03',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/inventory-carrying-cost-calculator/#calculator`,
+        name: 'Inventory Carrying Cost Calculator',
+        url: `${SITE_URL}/inventory-carrying-cost-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-carrying-cost-calculator/#faq`, carryingCostFaqs),
+    ],
+  },
+  {
+    path: '/bill-of-materials-template',
+    title: 'Free Bill of Materials Template (Excel, Google Sheets) | Spark',
+    description:
+      'Free bill of materials template: list components, quantities, costs and scrap, get the cost per unit and materials for a build. Excel download, opens in Google Sheets.',
+    lastModified: '2026-12-03',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/bill-of-materials-template/#template`,
+        name: 'Bill of Materials Template',
+        url: `${SITE_URL}/templates/bill-of-materials-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/bill-of-materials-template/#faq`, bomFaqs),
     ],
   },
   {
