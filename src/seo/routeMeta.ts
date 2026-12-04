@@ -24,6 +24,8 @@ import { landedCostFaqs } from '../content/landedCost';
 import { gmroiFaqs } from '../content/gmroi';
 import { carryingCostFaqs } from '../content/carryingCost';
 import { bomFaqs } from '../content/billOfMaterials';
+import { shrinkageFaqs } from '../content/shrinkage';
+import { packingSlipFaqs } from '../content/packingSlip';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -824,6 +826,46 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/bill-of-materials-template/#faq`, bomFaqs),
+    ],
+  },
+  {
+    path: '/inventory-shrinkage-calculator',
+    title: 'Inventory Shrinkage Calculator and Formula | Spark',
+    description:
+      'Free inventory shrinkage calculator: compare book inventory with your count to get shrinkage in dollars, the shrinkage rate on sales, and the sales needed to earn it back.',
+    lastModified: '2026-12-04',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/inventory-shrinkage-calculator/#calculator`,
+        name: 'Inventory Shrinkage Calculator',
+        url: `${SITE_URL}/inventory-shrinkage-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-shrinkage-calculator/#faq`, shrinkageFaqs),
+    ],
+  },
+  {
+    path: '/packing-slip-template',
+    title: 'Free Packing Slip Template (Excel, Google Sheets, PDF) | Spark',
+    description:
+      'Free packing slip template: fill it in online and print or save as PDF, or download the Excel file. Ordered, shipped and backordered columns. Opens in Google Sheets.',
+    lastModified: '2026-12-04',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/packing-slip-template/#template`,
+        name: 'Packing Slip Template',
+        url: `${SITE_URL}/templates/packing-slip-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/packing-slip-template/#faq`, packingSlipFaqs),
     ],
   },
   {
