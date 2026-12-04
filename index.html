@@ -193,6 +193,17 @@
     <title>AI Inventory Management &amp; Demand Forecasting | Spark</title>
   </head>
   <body>
+    <!-- Netlify Forms only registers forms it finds in static HTML at deploy
+         time. The Book Demo forms are rendered by React, so this hidden copy
+         is what tells Netlify that "demo-request" exists and which fields to
+         keep. Without it, the fetch in src/sections/BookDemo.tsx posts to a
+         form Netlify does not know and the submission is dropped. Keep the
+         field names in sync with BookDemo.tsx; covered by
+         src/sections/BookDemo.test.tsx. -->
+    <form name="demo-request" data-netlify="true" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="company" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
