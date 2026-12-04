@@ -58,6 +58,8 @@ const ZapierIntegrationPage = lazy(() => R.ZapierIntegrationPage().then((m) => (
 const EndingInventoryCalculatorPage = lazy(() => R.EndingInventoryCalculatorPage().then((m) => ({ default: m.EndingInventoryCalculatorPage })));
 const LandedCostCalculatorPage = lazy(() => R.LandedCostCalculatorPage().then((m) => ({ default: m.LandedCostCalculatorPage })));
 const GmroiCalculatorPage = lazy(() => R.GmroiCalculatorPage().then((m) => ({ default: m.GmroiCalculatorPage })));
+const InventoryCarryingCostCalculatorPage = lazy(() => R.InventoryCarryingCostCalculatorPage().then((m) => ({ default: m.InventoryCarryingCostCalculatorPage })));
+const BillOfMaterialsTemplatePage = lazy(() => R.BillOfMaterialsTemplatePage().then((m) => ({ default: m.BillOfMaterialsTemplatePage })));
 const CycleCountingPage = lazy(() => R.CycleCountingPage().then((m) => ({ default: m.CycleCountingPage })));
 const InventoryTemplatePage = lazy(() => R.InventoryTemplatePage().then((m) => ({ default: m.InventoryTemplatePage })));
 const PurchaseOrderTemplatePage = lazy(() => R.PurchaseOrderTemplatePage().then((m) => ({ default: m.PurchaseOrderTemplatePage })));
@@ -159,6 +161,8 @@ function App() {
             <Route path="/ending-inventory-calculator" element={<EndingInventoryCalculatorPage />} />
             <Route path="/landed-cost-calculator" element={<LandedCostCalculatorPage />} />
             <Route path="/gmroi-calculator" element={<GmroiCalculatorPage />} />
+            <Route path="/inventory-carrying-cost-calculator" element={<InventoryCarryingCostCalculatorPage />} />
+            <Route path="/bill-of-materials-template" element={<BillOfMaterialsTemplatePage />} />
             <Route path="/integrations/zapier" element={<ZapierIntegrationPage />} />
             <Route path="/kitting-inventory" element={<KittingInventoryPage />} />
             <Route path="/research/stockouts-hidden-demand" element={<StockoutStudyPage />} />
