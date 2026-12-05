@@ -57,11 +57,13 @@
 - [GMROI calculator](https://sparkinventory.com/gmroi-calculator/): GMROI = gross margin ÷ average inventory at cost, with gross margin, turnover and a margin by turnover grid.
 - [Inventory carrying cost calculator](https://sparkinventory.com/inventory-carrying-cost-calculator/): Carrying cost % = (capital + storage + service + risk costs) ÷ average inventory value × 100, with holding cost per unit per year and for a given stay.
 - [Inventory shrinkage calculator](https://sparkinventory.com/inventory-shrinkage-calculator/): Shrinkage = book inventory − physical inventory; shrinkage rate = shrinkage ÷ net sales × 100, with the sales needed to earn the loss back and the five causes of shrinkage.
+- [Lead time calculator](https://sparkinventory.com/lead-time-calculator/): Lead time = order processing + production + transit + receiving; lead time demand = lead time × average daily sales, with the expected arrival date and average, spread and range of a supplier's past lead times.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.
 - [Bill of materials template](https://sparkinventory.com/bill-of-materials-template/): Free BOM template for Excel, Google Sheets and PDF with cost per finished unit, scrap, materials for a build, shortfalls and units you can build from stock.
 - [Packing slip template](https://sparkinventory.com/packing-slip-template/): Free packing slip template for Excel, Google Sheets and PDF with ordered, shipped and backordered quantities.
+- [Sales order template](https://sparkinventory.com/sales-order-template/): Free sales order template for Excel, Google Sheets and PDF with line totals, tax and shipping, plus the difference between a sales order and an invoice.
 - [Kitting inventory](https://sparkinventory.com/kitting-inventory/): How to track kits and their components, with a calculator for how many kits you can make.
 - [Research: how much demand do stockouts hide?](https://sparkinventory.com/research/stockouts-hidden-demand/): Analysis of 7,869,549 store-product days of hourly sales and stock data (FreshRetailNet-LT, fresh grocery, China, 2023 to 2025). Stockouts hid 22% to 25% of demand; 79% of stockout hours fell on days that still recorded a sale.
 - [Blog](https://sparkinventory.com/blog/)

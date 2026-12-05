@@ -26,6 +26,8 @@ import { carryingCostFaqs } from '../content/carryingCost';
 import { bomFaqs } from '../content/billOfMaterials';
 import { shrinkageFaqs } from '../content/shrinkage';
 import { packingSlipFaqs } from '../content/packingSlip';
+import { leadTimeFaqs } from '../content/leadTime';
+import { salesOrderFaqs } from '../content/salesOrder';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -866,6 +868,46 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/packing-slip-template/#faq`, packingSlipFaqs),
+    ],
+  },
+  {
+    path: '/lead-time-calculator',
+    title: 'Lead Time Calculator: Formula and Lead Time Demand | Spark',
+    description:
+      'Free lead time calculator: add processing, production, transit and receiving days, get lead time demand and the arrival date, and measure a supplier\'s average lead time.',
+    lastModified: '2026-12-05',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/lead-time-calculator/#calculator`,
+        name: 'Lead Time Calculator',
+        url: `${SITE_URL}/lead-time-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/lead-time-calculator/#faq`, leadTimeFaqs),
+    ],
+  },
+  {
+    path: '/sales-order-template',
+    title: 'Free Sales Order Template, and Sales Order vs Invoice | Spark',
+    description:
+      'Free sales order template: fill it in online and print or save as PDF, or download the Excel file with totals, tax and shipping. Plus how a sales order differs from an invoice.',
+    lastModified: '2026-12-05',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/sales-order-template/#template`,
+        name: 'Sales Order Template',
+        url: `${SITE_URL}/templates/sales-order-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/sales-order-template/#faq`, salesOrderFaqs),
     ],
   },
   {
