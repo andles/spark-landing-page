@@ -18,6 +18,8 @@ const productLinks = [
   { href: "/inventory-carrying-cost-calculator/", label: "Carrying cost calculator", description: "Free tool: carrying cost rate and holding cost" },
   { href: "/inventory-shrinkage-calculator/", label: "Shrinkage calculator", description: "Free tool: shrinkage and shrinkage rate" },
   { href: "/lead-time-calculator/", label: "Lead time calculator", description: "Free tool: lead time, lead time demand, arrival" },
+  { href: "/fill-rate-calculator/", label: "Fill rate calculator", description: "Free tool: unit, line and order fill rate" },
+  { href: "/stock-to-sales-ratio-calculator/", label: "Stock to sales ratio", description: "Free tool: stock-to-sales and inventory-to-sales" },
   { href: "/purchase-order-template/", label: "Purchase order template", description: "Free Excel and PDF PO template" },
   { href: "/inventory-template/", label: "Inventory template", description: "Free Excel and Google Sheets inventory list" },
   { href: "/bill-of-materials-template/", label: "Bill of materials template", description: "Free Excel BOM with cost per unit" },

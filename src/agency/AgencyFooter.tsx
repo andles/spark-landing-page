@@ -85,6 +85,8 @@ export default function AgencyFooter() {
                   <li><a href="/inventory-carrying-cost-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Carrying Cost Calculator</a></li>
                   <li><a href="/inventory-shrinkage-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Shrinkage Calculator</a></li>
                   <li><a href="/lead-time-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Lead Time Calculator</a></li>
+                  <li><a href="/fill-rate-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Fill Rate Calculator</a></li>
+                  <li><a href="/stock-to-sales-ratio-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Stock to Sales Ratio Calculator</a></li>
                   <li><a href="/purchase-order-template/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Purchase Order Template</a></li>
                   <li><a href="/inventory-template/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Inventory Template</a></li>
                   <li><a href="/bill-of-materials-template/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Bill of Materials Template</a></li>
