@@ -62,6 +62,8 @@ const InventoryCarryingCostCalculatorPage = lazy(() => R.InventoryCarryingCostCa
 const BillOfMaterialsTemplatePage = lazy(() => R.BillOfMaterialsTemplatePage().then((m) => ({ default: m.BillOfMaterialsTemplatePage })));
 const InventoryShrinkageCalculatorPage = lazy(() => R.InventoryShrinkageCalculatorPage().then((m) => ({ default: m.InventoryShrinkageCalculatorPage })));
 const PackingSlipTemplatePage = lazy(() => R.PackingSlipTemplatePage().then((m) => ({ default: m.PackingSlipTemplatePage })));
+const LeadTimeCalculatorPage = lazy(() => R.LeadTimeCalculatorPage().then((m) => ({ default: m.LeadTimeCalculatorPage })));
+const SalesOrderTemplatePage = lazy(() => R.SalesOrderTemplatePage().then((m) => ({ default: m.SalesOrderTemplatePage })));
 const CycleCountingPage = lazy(() => R.CycleCountingPage().then((m) => ({ default: m.CycleCountingPage })));
 const InventoryTemplatePage = lazy(() => R.InventoryTemplatePage().then((m) => ({ default: m.InventoryTemplatePage })));
 const PurchaseOrderTemplatePage = lazy(() => R.PurchaseOrderTemplatePage().then((m) => ({ default: m.PurchaseOrderTemplatePage })));
@@ -167,6 +169,8 @@ function App() {
             <Route path="/bill-of-materials-template" element={<BillOfMaterialsTemplatePage />} />
             <Route path="/inventory-shrinkage-calculator" element={<InventoryShrinkageCalculatorPage />} />
             <Route path="/packing-slip-template" element={<PackingSlipTemplatePage />} />
+            <Route path="/lead-time-calculator" element={<LeadTimeCalculatorPage />} />
+            <Route path="/sales-order-template" element={<SalesOrderTemplatePage />} />
             <Route path="/integrations/zapier" element={<ZapierIntegrationPage />} />
             <Route path="/kitting-inventory" element={<KittingInventoryPage />} />
             <Route path="/research/stockouts-hidden-demand" element={<StockoutStudyPage />} />
