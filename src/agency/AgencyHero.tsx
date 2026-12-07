@@ -1,11 +1,12 @@
 import ProductProofCards from "./ProductProofCards";
 import BookACallButton from "./BookACallButton";
+import TextSparkiLink from "./TextSparkiLink";
 import { useCtaLinks } from "./ctaLinks";
 
 const HOME_HERO_CTA_OPTIONS = { source: "home_hero" } as const;
 
 export default function AgencyHero() {
-  const { signupUrl, bookUrl } = useCtaLinks(HOME_HERO_CTA_OPTIONS);
+  const { signupUrl, bookUrl, textSparkiUrl } = useCtaLinks(HOME_HERO_CTA_OPTIONS);
   return (
     <section className="relative min-h-screen bg-[#06080d]">
       {/* Background layers */}
@@ -61,6 +62,7 @@ export default function AgencyHero() {
               Book a demo
             </BookACallButton>
           </div>
+          <TextSparkiLink href={textSparkiUrl} className="mt-3" />
           <p className="mt-3 text-sm text-[#b8bfcc]">
             Use ChatGPT or Claude?{" "}
             <a href="/chatgpt-inventory-management/" className="font-semibold text-cyan-300 underline-offset-4 hover:underline">

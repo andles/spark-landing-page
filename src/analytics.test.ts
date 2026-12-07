@@ -508,6 +508,7 @@ describe('AI assistant install tracking', () => {
     expect(ctaForLink(new URL('https://chatgpt.com/plugins/plugin_asdk_app_x'), origin)).toEqual({ event: 'assistant_install_clicked', assistant: 'chatgpt' });
     expect(ctaForLink(new URL('https://sparkinventory.com/chatgpt-inventory-management/#claude'), origin)).toEqual({ event: 'assistant_install_clicked', assistant: 'claude' });
     expect(ctaForLink(new URL('https://app.sparkinventory.com/sign-up?ref=chatgpt.com'), origin)).toEqual({ event: 'signup_clicked' });
+    expect(ctaForLink(new URL('https://app.sparkinventory.com/text-sparki?utm_source=website&utm_medium=cta'), origin)).toEqual({ event: 'signup_clicked' });
     expect(ctaForLink(new URL('https://calendly.com/spark/demo'), origin)).toEqual({ event: 'demo_clicked' });
     expect(ctaForLink(new URL('https://sparkinventory.com/pricing/'), origin)).toBeUndefined();
     expect(ctaForLink(new URL('https://chatgpt.com/'), origin)).toBeUndefined();

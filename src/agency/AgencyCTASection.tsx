@@ -1,9 +1,10 @@
 import ScrollReveal from "./ScrollReveal";
 import { useCtaLinks } from "./ctaLinks";
 import BookACallButton from "./BookACallButton";
+import TextSparkiLink from "./TextSparkiLink";
 
 export default function AgencyCTASection() {
-  const { signupUrl } = useCtaLinks();
+  const { signupUrl, textSparkiUrl } = useCtaLinks();
   return (
     <section id="book-demo" className="scroll-mt-16 relative py-20 lg:py-28 bg-[#06080d]">
       <div
@@ -34,6 +35,7 @@ export default function AgencyCTASection() {
               Book a demo
             </BookACallButton>
           </div>
+          <TextSparkiLink href={textSparkiUrl} className="mt-4" />
           <p className="mt-3 text-xs text-white/40">Use Sparki in app or your own assistant over MCP. You approve every import.</p>
         </ScrollReveal>
       </div>
