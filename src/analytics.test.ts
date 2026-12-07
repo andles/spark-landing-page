@@ -611,3 +611,21 @@ describe('waiting for CookieYes before the first capture', () => {
     expect(sdk.capture).toHaveBeenCalledWith('$pageview', { route: '/' });
   });
 });
+
+describe('integrations detail drawer', () => {
+  it('reports drawer events with connector slugs and the page the visitor came from, including on cookieless visits', async () => {
+    const analytics = await loadAnalytics();
+    analytics.notePageRoute('/zoho-inventory-alternative/');
+    analytics.notePageRoute('/integrations/');
+    window.location.pathname = '/integrations/';
+    analytics.captureIntegrationEvent('integration_viewed', { integration: 'xero', category: 'accounting' });
+    expect(sdk.capture).toHaveBeenCalledWith('integration_viewed', { route: '/integrations', integration: 'xero', category: 'accounting', source_page: '/zoho-inventory-alternative' });
+    analytics.captureIntegrationEvent('integration_drawer_signup_clicked', { integration: 'xero', stack: ['shopify', 'shipstation'] });
+    const properties = { route: '/integrations', integration: 'xero', stack: 'shopify,shipstation' };
+    expect(sdk.capture).toHaveBeenCalledWith('integration_drawer_signup_clicked', properties);
+    const filter = sdk.init.mock.calls[0][1].before_send;
+    expect(filter({ event: 'integration_drawer_signup_clicked', properties })?.properties).toMatchObject(properties);
+    document.cookie = '';
+    expect(filter({ event: 'integration_drawer_signup_clicked', properties: { ...properties, $cookieless_mode: true } })?.properties).toMatchObject(properties);
+  });
+});

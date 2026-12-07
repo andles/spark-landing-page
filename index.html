@@ -204,6 +204,17 @@
       <input type="email" name="email" />
       <input type="text" name="company" />
     </form>
+    <!-- Same reason for the "Get onboarding help" form in the
+         /integrations detail drawer. Keep the field names in sync with
+         src/integrationOnboardingRequest.ts; covered by
+         src/integrationOnboardingRequest.test.ts. -->
+    <form name="integration-onboarding-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="integration" />
+      <input type="text" name="stack" />
+      <input type="text" name="other_tools" />
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

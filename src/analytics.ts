@@ -10,6 +10,8 @@ import type { PostHog } from 'posthog-js';
 // Why the webinar form's registration was refused: a reason code, the HTTP
 // status, the server's error code and its 4xx message with emails scrubbed.
 const signupFailureProperties = ['reason', 'status', 'server_code', 'server_message'];
+const integrationProperties = ['integration', 'category', 'stack', 'source_page'];
+const integrationEvents = ['integration_viewed', 'integration_stack_selected', 'integration_drawer_signup_clicked', 'integration_onboarding_requested', 'integration_onboarding_call_clicked'] as const;
 // Keep this capture contract aligned with the other Spark frontend. Only public
 // route labels and deliberately selected properties may leave the browser.
 const allowedProperties = new Set([
@@ -27,6 +29,10 @@ const allowedProperties = new Set([
   '$raw_user_agent', '$referrer', '$referring_domain', '$timezone',
   // The path a page_not_found event reports, without its query string.
   'missing_path',
+  // The /integrations detail drawer (see captureIntegrationEvent): the
+  // connector's slug and category, the visitor's other live tools as slugs,
+  // and the route they came from. Free text never goes in these.
+  ...integrationProperties,
   // Why a signup_failed registration was refused (see captureSignupFailed).
   ...signupFailureProperties,
   // Scroll depth and time on page. $prev_pageview_pathname is rewritten to a
@@ -44,7 +50,7 @@ export const attributionParams = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid',
 ] as const;
 attributionParams.forEach((key) => allowedProperties.add(key));
-const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$identify', '$groupidentify', 'signup_completed', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed']);
+const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$identify', '$groupidentify', 'signup_completed', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', ...integrationEvents]);
 // Cookieless capture (before a banner choice, and after a rejection) only
 // counts visits. PostHog hashes the request IP with $raw_user_agent, $host and
 // $timezone, so those must survive or the event is dropped at ingestion. The
@@ -52,8 +58,8 @@ const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$ident
 // not from storage, so ad clicks, UTM sources and search or social referrals
 // stay attributable without a cookie. Without the referrer PostHog has no
 // channel for a session and reports it as Unknown.
-const cookielessProperties = new Set(['token', 'route', 'signup_source', 'assistant', 'missing_path', ...signupFailureProperties, '$raw_user_agent', '$timezone', '$referrer', '$referring_domain', ...attributionParams]);
-const cookielessEvents = new Set(['$pageview', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed']);
+const cookielessProperties = new Set(['token', 'route', 'signup_source', 'assistant', 'missing_path', ...signupFailureProperties, ...integrationProperties, '$raw_user_agent', '$timezone', '$referrer', '$referring_domain', ...attributionParams]);
+const cookielessEvents = new Set(['$pageview', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', ...integrationEvents]);
 const meetingBookedKey = 'spark:meeting_booked';
 const internalDeviceKey = 'spark:analytics_internal';
 // Same-origin route to PostHog so ad blockers do not drop events. The Netlify
@@ -365,6 +371,17 @@ export function analyticsRoute(pathname: string): string {
   return findRouteMeta(normalized) ? normalized : '/404';
 }
 
+// The route of the page before this one in this tab, for source_page. Kept
+// whether or not analytics run, so it is right once consent arrives.
+let currentPageRoute: string | undefined;
+let previousPageRoute: string | undefined;
+export function notePageRoute(pathname: string): void {
+  const route = analyticsRoute(pathname);
+  if (route === currentPageRoute) return;
+  previousPageRoute = currentPageRoute;
+  currentPageRoute = route;
+}
+
 export function capturePageview(pathname: string): void {
   const route = analyticsRoute(pathname);
   withAnalytics((posthog) => posthog.capture('$pageview', { route }));
@@ -433,6 +450,29 @@ export function ctaForLink(url: URL, pageOrigin: string): { event: CtaEvent; ass
   if (url.hostname === 'chatgpt.com' && url.pathname.startsWith('/plugins/')) return { event: 'assistant_install_clicked', assistant: 'chatgpt' };
   if (url.origin === pageOrigin && url.hash === '#claude') return { event: 'assistant_install_clicked', assistant: 'claude' };
   return undefined;
+}
+
+export type IntegrationEvent = typeof integrationEvents[number];
+
+// Events from the /integrations detail drawer. `integration` and `stack` are
+// connector slugs from the page's own list, never visitor text. source_page is
+// the in-site route the visitor reached this page from, or `entry` when they
+// landed on it. Counted in cookieless mode too, like the CTA clicks.
+export function captureIntegrationEvent(
+  event: IntegrationEvent,
+  details: { integration: string; category?: string; stack?: string[] },
+): void {
+  const route = analyticsRoute(window.location.pathname);
+  const properties: Record<string, string> = { route, integration: details.integration };
+  if (details.category) properties.category = details.category;
+  if (details.stack) properties.stack = details.stack.join(',').slice(0, 300);
+  if (event === 'integration_viewed') properties.source_page = previousPageRoute ?? 'entry';
+  withAnalytics((posthog) => posthog.capture(event, properties));
+  if (event !== 'integration_viewed' && event !== 'integration_stack_selected') {
+    // These clicks may leave the page, so do not hold them for CookieYes.
+    urgent = true;
+    flushNow?.();
+  }
 }
 
 // Calendly redirects to /meeting-confirmed after a real booking. Count it once
