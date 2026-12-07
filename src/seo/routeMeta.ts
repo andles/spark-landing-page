@@ -30,6 +30,8 @@ import { leadTimeFaqs } from '../content/leadTime';
 import { salesOrderFaqs } from '../content/salesOrder';
 import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
+import { writeOffFaqs } from '../content/inventoryWriteOff';
+import { grnFaqs } from '../content/goodsReceivedNote';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -936,6 +938,27 @@ export const routeMeta: RouteMeta[] = [
     ],
   },
   {
+    path: '/inventory-write-off-calculator',
+    title: 'Inventory Write-Off Calculator: Write-Downs and Journal Entry | Spark',
+    description:
+      'Free inventory write-off calculator: the write-off or the write-down to net realizable value, with the journal entry to record it and the reasons stock gets written off.',
+    lastModified: '2026-12-07',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/inventory-write-off-calculator/#calculator`,
+        name: 'Inventory Write-Off Calculator',
+        url: `${SITE_URL}/inventory-write-off-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-write-off-calculator/#faq`, writeOffFaqs),
+    ],
+  },
+  {
     path: '/sales-order-template',
     title: 'Free Sales Order Template, and Sales Order vs Invoice | Spark',
     description:
@@ -952,6 +975,25 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/sales-order-template/#faq`, salesOrderFaqs),
+    ],
+  },
+  {
+    path: '/goods-received-note-template',
+    title: 'Free Goods Received Note Template (GRN) for Excel and PDF | Spark',
+    description:
+      'Free goods received note template: record quantity ordered, received, rejected and accepted against the PO, then print it, save as PDF or download the Excel GRN.',
+    lastModified: '2026-12-07',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/goods-received-note-template/#template`,
+        name: 'Goods Received Note Template',
+        url: `${SITE_URL}/templates/goods-received-note-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/goods-received-note-template/#faq`, grnFaqs),
     ],
   },
   {
