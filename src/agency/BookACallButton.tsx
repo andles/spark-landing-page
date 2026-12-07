@@ -20,16 +20,20 @@ export default function BookACallButton({
   className,
   children = "Book a Call",
   url,
+  onClick,
 }: {
   className?: string;
   children?: React.ReactNode;
   url?: string;
+  /** Runs on every click, before the popup or the new tab opens. */
+  onClick?: () => void;
 }) {
   const { bookUrl } = useCtaLinks();
   const href = url ?? bookUrl;
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>) => {
+      onClick?.();
       // Hover/focus normally has the popup ready by click time. If it is not
       // ready (for example, a quick mobile tap), keep the anchor's native
       // new-tab navigation instead of making the visitor wait on a script.
@@ -38,7 +42,7 @@ export default function BookACallButton({
         openCalendlyPopup(href);
       }
     },
-    [href]
+    [href, onClick]
   );
 
   return (

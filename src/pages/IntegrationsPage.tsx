@@ -1,86 +1,16 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Plug } from 'lucide-react';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import AgencyHeader from '../agency/AgencyHeader';
 import AgencyFooter from '../agency/AgencyFooter';
 import BookACallButton from '../agency/BookACallButton';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { useCtaLinks } from '../agency/ctaLinks';
 import { integrationsFaqs } from './features/featureFaqs';
+import { connectorCount, findConnector, groups, type Connector } from './integrations/connectors';
+import { IntegrationDrawer } from './integrations/IntegrationDrawer';
 
-interface Connector {
-  name: string;
-  description: string;
-  /** White logo in public/logos; connectors without one get a lettermark. */
-  logo?: string;
-  mark?: string;
-}
-
-interface ConnectorGroup {
-  id: string;
-  label: string;
-  intro: string;
-  connectors: Connector[];
-}
-
-// Live connectors only. Each line says what the connector does in Spark today;
-// systems that are only available on request are listed in the closing note.
-const groups: ConnectorGroup[] = [
-  {
-    id: 'sales-channels',
-    label: 'Sales channels',
-    intro: 'Stores and marketplaces feed sales and stock into one plan.',
-    connectors: [
-      { name: 'Shopify', logo: '/logos/shopify-2 1.svg', description: 'Products, stock, and sales history, with location-level inventory sync and alerts when Shopify and Spark quantities drift apart.' },
-      { name: 'Spark Pickup for Shopify', mark: 'SP', description: 'Shoppers pick a pickup store and time in your Shopify store, and the orders flow into Spark’s Pickup Monitor.' },
-      { name: 'Amazon Seller Central and FBA', logo: '/logos/amazon.svg', description: 'Products, stock, and sales from Amazon, with alerts when FBA quantities and Spark disagree.' },
-      { name: 'WooCommerce', logo: '/logos/woocommerce (2).svg', description: 'Products and sales from your WooCommerce store.' },
-      { name: 'Square', logo: '/logos/Square_Logo_2025_White.svg', description: 'Products and sales from Square Online.' },
-      { name: 'Faire', mark: 'F', description: 'Products, stock, and wholesale orders from Faire.' },
-      { name: 'Etsy', mark: 'E', description: 'Products and sales from your Etsy shop.' },
-      { name: 'Meta Commerce', logo: '/logos/meta 1.svg', description: 'Products and sales from Facebook and Instagram shops.' },
-    ],
-  },
-  {
-    id: 'accounting',
-    label: 'Accounting',
-    intro: 'Spark sends the documents. Your books stay the record.',
-    connectors: [
-      { name: 'QuickBooks Online', logo: '/logos/quickbooks.svg', description: 'Bring in sales and purchase history, and send invoices, bills, credit notes, and vendor credits to QuickBooks.' },
-      { name: 'Xero', mark: 'X', description: 'Send Spark’s accounting documents to Xero, with a sync history you can check.' },
-      { name: 'Zoho Books', logo: '/logos/Zoho-Books-logo 2.svg', description: 'Send Spark’s accounting documents to Zoho Books, with a sync history you can check.' },
-    ],
-  },
-  {
-    id: 'shipping',
-    label: 'Shipping and trading partners',
-    intro: 'Labels, inbound freight, and partner documents without leaving Spark.',
-    connectors: [
-      { name: 'ShipStation', logo: '/logos/logo-ss-primary-rgb-1-1 1.svg', description: 'Shipping rates, labels, voids, and tracking from inside your ship lists.' },
-      { name: 'Flexport', mark: 'Fx', description: 'Create inbound shipping plans from transfer orders and track receiving automatically.' },
-      { name: 'EDI', logo: '/logos/edi 1.svg', description: 'Exchange purchase orders, invoices, and shipping notices with trading partners.' },
-    ],
-  },
-  {
-    id: 'payments-email',
-    label: 'Payments and email',
-    intro: 'Get paid on invoices and keep supplier email in the loop.',
-    connectors: [
-      { name: 'Spark Payments', mark: '$', description: 'Accept card and ACH payments on invoices, with surcharging support.' },
-      { name: 'Gmail', mark: 'G', description: 'Capture order and supplier emails from a connected inbox, and send customer emails from your own address.' },
-    ],
-  },
-  {
-    id: 'ai-assistants',
-    label: 'AI assistants',
-    intro: 'Bring the assistant your team already uses.',
-    connectors: [
-      { name: 'Claude and ChatGPT', mark: 'AI', description: 'Connect your own AI assistant to Spark over MCP, with read-only or read and write access that you control.' },
-    ],
-  },
-];
-
-const connectorCount = groups.reduce((total, group) => total + group.connectors.length, 0);
+const subscribeNoop = () => () => {};
 
 function ConnectorBadge({ connector, size = 'md' }: { connector: Connector; size?: 'md' | 'lg' }) {
   const box = size === 'lg' ? 'h-16' : 'h-12';
@@ -127,6 +57,21 @@ function HeroLogoWall() {
 export function IntegrationsPage() {
   const ctaOptions = useMemo(() => ({ source: 'integrations' }), []);
   const { signupUrl, bookUrl } = useCtaLinks(ctaOptions);
+  // The open drawer lives in ?integration=<slug> so it can be linked. It is
+  // read only after hydration, because the prerendered page has no query.
+  const hydrated = useSyncExternalStore(subscribeNoop, () => true, () => false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const openSlug = hydrated ? searchParams.get('integration') : null;
+  const openConnector = findConnector(openSlug);
+
+  const openDrawer = (slug: string) => {
+    setSearchParams((params) => { params.set('integration', slug); return params; }, { replace: true, preventScrollReset: true });
+  };
+  const closeDrawer = useCallback(() => {
+    const slug = openSlug;
+    setSearchParams((params) => { params.delete('integration'); return params; }, { replace: true, preventScrollReset: true });
+    if (slug) window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-integration-tile="${slug}"]`)?.focus());
+  }, [openSlug, setSearchParams]);
 
   return (
     <div className="min-h-screen bg-[#06080d] text-white">
@@ -192,11 +137,24 @@ export function IntegrationsPage() {
                 <ScrollReveal staggerChildren={50} className="grid gap-3 sm:grid-cols-2">
                   {group.connectors.map((connector, index) => (
                     <RevealItem key={connector.name} index={index}>
-                      <article className="h-full rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-white/[0.14] hover:bg-white/[0.05]">
+                      <article className="group relative flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-cyan-400/30 hover:bg-white/[0.05] has-[:focus-visible]:border-cyan-400/50">
                         <ConnectorBadge connector={connector} />
                         {connector.logo && <h3 className="mt-3 text-sm font-semibold text-white">{connector.name}</h3>}
                         {!connector.logo && <h3 className="sr-only">{connector.name}</h3>}
                         <p className="mt-2 text-sm leading-6 text-[#8b95a8]">{connector.description}</p>
+                        <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-cyan-300/80 transition-colors group-hover:text-cyan-200">
+                          View details
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                        {/* Covers the whole card so any click opens the drawer; the card's text stays a normal article with its heading. */}
+                        <button
+                          type="button"
+                          data-integration-tile={connector.slug}
+                          onClick={() => openDrawer(connector.slug)}
+                          aria-haspopup="dialog"
+                          aria-label={`View ${connector.name} details`}
+                          className="absolute inset-0 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                        />
                       </article>
                     </RevealItem>
                   ))}
@@ -257,6 +215,10 @@ export function IntegrationsPage() {
       </main>
 
       <AgencyFooter />
+
+      {openConnector && (
+        <IntegrationDrawer key={openConnector.slug} connector={openConnector} signupUrl={signupUrl} bookUrl={bookUrl} onClose={closeDrawer} />
+      )}
     </div>
   );
 }

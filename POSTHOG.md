@@ -46,7 +46,14 @@ whether they saw it), and
 redirect, with `booking_source` of `fishbowl_lp` or `demo`), and `page_not_found`
 (sent by the 404 page and by a `/blog/<slug>/` address with no Soro article,
 with `missing_path` set to the requested path without its query string; use it
-to find broken inbound links). Every event carries
+to find broken inbound links), and the `/integrations` detail drawer events:
+`integration_viewed` (with `integration`, `category` and `source_page`, the
+in-site route the visitor came from or `entry`), `integration_stack_selected`
+(with `stack`, the other live connectors picked, as comma-separated slugs, plus
+`other` when something unlisted was typed; the typed text is never sent),
+`integration_drawer_signup_clicked`, `integration_guide_requested` and
+`integration_walkthrough_clicked` (each with `integration` and `stack`). The
+guide request's email goes to Netlify Forms, not PostHog. Every event carries
 `route`, `surface=landing`, and a `$current_url` rebuilt from the route, so filter
 marketing traffic on `surface = 'landing'`.
 Prospect slugs and unknown paths are redacted. Soro articles are reported as

@@ -1,7 +1,7 @@
 import { subscribeAnalyticsConsent } from './analyticsConsent';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { analyticsRoute, captureCta, captureMeetingBooked, capturePageview, ctaForLink, initializeAnalytics } from './analytics';
+import { analyticsRoute, captureCta, captureMeetingBooked, capturePageview, ctaForLink, initializeAnalytics, notePageRoute } from './analytics';
 import { SPARK_MCP_URL } from './content/aiAssistants';
 import { rememberFirstReferrer, withSignupReferrer } from './signupReferrer';
 
@@ -10,6 +10,7 @@ export default function Analytics() {
   const [consentRevision, setConsentRevision] = useState(0);
   useEffect(() => subscribeAnalyticsConsent(() => setConsentRevision((value) => value + 1)), []);
   const previous = useRef<string | undefined>(undefined);
+  useEffect(() => notePageRoute(pathname), [pathname]);
   useEffect(() => {
     if (!initializeAnalytics()) { previous.current = undefined; return; }
     // Count each page once. A banner choice on the same page switches the
