@@ -1,17 +1,17 @@
 /**
- * "Get the setup guide by email" on the /integrations detail drawer.
+ * "Get onboarding help" on the /integrations detail drawer.
  *
- * Posted to Netlify Forms as `integration-guide-request`, the same mechanism the Book Demo form
+ * Posted to Netlify Forms as `integration-onboarding-request`, the same mechanism the Book Demo form
  * uses. Netlify only accepts a form it found in static HTML at deploy time, so index.html keeps a
- * hidden copy with the same fields (covered by integrationGuideRequest.test.ts). Submissions are
+ * hidden copy with the same fields (covered by integrationOnboardingRequest.test.ts). Submissions are
  * stored in the Netlify dashboard under Forms; nobody is emailed unless a form notification is
- * set up there. No guide is sent automatically.
+ * set up there. Someone on the team follows up by hand; nothing is sent automatically.
  */
-export const INTEGRATION_GUIDE_FORM_NAME = 'integration-guide-request';
+export const INTEGRATION_ONBOARDING_FORM_NAME = 'integration-onboarding-request';
 
-export const INTEGRATION_GUIDE_FIELDS = ['email', 'integration', 'stack', 'other_tools', 'bot-field'] as const;
+export const INTEGRATION_ONBOARDING_FIELDS = ['email', 'integration', 'stack', 'other_tools', 'bot-field'] as const;
 
-export interface IntegrationGuideRequest {
+export interface IntegrationOnboardingRequest {
   email: string;
   /** Slug of the connector the drawer is showing. */
   integration: string;
@@ -25,9 +25,9 @@ export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
-export function integrationGuideBody(request: IntegrationGuideRequest): string {
+export function integrationOnboardingBody(request: IntegrationOnboardingRequest): string {
   return new URLSearchParams({
-    'form-name': INTEGRATION_GUIDE_FORM_NAME,
+    'form-name': INTEGRATION_ONBOARDING_FORM_NAME,
     email: request.email.trim(),
     integration: request.integration,
     stack: request.stack.join(','),
@@ -37,15 +37,15 @@ export function integrationGuideBody(request: IntegrationGuideRequest): string {
 }
 
 /** True when Netlify accepted the submission. */
-export async function submitIntegrationGuideRequest(
-  request: IntegrationGuideRequest,
+export async function submitIntegrationOnboardingRequest(
+  request: IntegrationOnboardingRequest,
   fetchImpl: typeof fetch = fetch,
 ): Promise<boolean> {
   try {
     const res = await fetchImpl('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: integrationGuideBody(request),
+      body: integrationOnboardingBody(request),
     });
     return res.ok;
   } catch {

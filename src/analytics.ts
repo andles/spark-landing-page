@@ -11,7 +11,7 @@ import type { PostHog } from 'posthog-js';
 // status, the server's error code and its 4xx message with emails scrubbed.
 const signupFailureProperties = ['reason', 'status', 'server_code', 'server_message'];
 const integrationProperties = ['integration', 'category', 'stack', 'source_page'];
-const integrationEvents = ['integration_viewed', 'integration_stack_selected', 'integration_drawer_signup_clicked', 'integration_guide_requested', 'integration_walkthrough_clicked'] as const;
+const integrationEvents = ['integration_viewed', 'integration_stack_selected', 'integration_drawer_signup_clicked', 'integration_onboarding_requested', 'integration_onboarding_call_clicked'] as const;
 // Keep this capture contract aligned with the other Spark frontend. Only public
 // route labels and deliberately selected properties may leave the browser.
 const allowedProperties = new Set([

@@ -51,9 +51,9 @@ to find broken inbound links), and the `/integrations` detail drawer events:
 in-site route the visitor came from or `entry`), `integration_stack_selected`
 (with `stack`, the other live connectors picked, as comma-separated slugs, plus
 `other` when something unlisted was typed; the typed text is never sent),
-`integration_drawer_signup_clicked`, `integration_guide_requested` and
-`integration_walkthrough_clicked` (each with `integration` and `stack`). The
-guide request's email goes to Netlify Forms, not PostHog. Every event carries
+`integration_drawer_signup_clicked`, `integration_onboarding_requested` and
+`integration_onboarding_call_clicked` (each with `integration` and `stack`). The
+onboarding request's email goes to Netlify Forms, not PostHog. Every event carries
 `route`, `surface=landing`, and a `$current_url` rebuilt from the route, so filter
 marketing traffic on `surface = 'landing'`.
 Prospect slugs and unknown paths are redacted. Soro articles are reported as

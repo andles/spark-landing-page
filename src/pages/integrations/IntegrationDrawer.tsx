@@ -1,14 +1,18 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Plus, X } from 'lucide-react';
 import BookACallButton from '../../agency/BookACallButton';
 import { captureIntegrationEvent } from '../../analytics';
-import { isValidEmail, submitIntegrationGuideRequest } from '../../integrationGuideRequest';
+import { isValidEmail, submitIntegrationOnboardingRequest } from '../../integrationOnboardingRequest';
 import { allConnectors, type Connector } from './connectors';
 
 type DrawerConnector = Connector & { category: string };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const OTHER_SLUG = 'other';
+// The one connector with a public step-by-step guide, linked above the onboarding offer.
+const ASSISTANT_SLUG = 'claude-chatgpt';
+const ASSISTANT_GUIDE_PATH = '/connect-spark-to-your-assistant/';
 
 export function ConnectorMark({ connector, size = 'md' }: { connector: Connector; size?: 'md' | 'lg' }) {
   const box = size === 'lg' ? 'h-12 w-12 rounded-2xl text-sm' : 'h-9 w-9 rounded-xl text-xs';
@@ -53,7 +57,7 @@ export function IntegrationDrawer({
   const [otherOpen, setOtherOpen] = useState(false);
   const [otherTools, setOtherTools] = useState('');
   const [email, setEmail] = useState('');
-  const [guideState, setGuideState] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'invalid'>('idle');
+  const [onboardingState, setOnboardingState] = useState<'idle' | 'sending' | 'sent' | 'failed' | 'invalid'>('idle');
 
   const others = useMemo(() => allConnectors.filter((item) => item.slug !== connector.slug), [connector.slug]);
   const selected = useMemo(() => others.filter((item) => stack.includes(item.slug)), [others, stack]);
@@ -111,13 +115,13 @@ export function IntegrationDrawer({
 
   const toggle = (slug: string) => setStack((current) => current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug]);
 
-  const requestGuide = async (event: React.FormEvent<HTMLFormElement>) => {
+  const requestOnboarding = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!isValidEmail(email)) { setGuideState('invalid'); return; }
-    setGuideState('sending');
-    captureIntegrationEvent('integration_guide_requested', { integration: connector.slug, stack: stackSlugs });
-    const ok = await submitIntegrationGuideRequest({ email, integration: connector.slug, stack: stackSlugs, otherTools: otherOpen ? otherTools : '' });
-    setGuideState(ok ? 'sent' : 'failed');
+    if (!isValidEmail(email)) { setOnboardingState('invalid'); return; }
+    setOnboardingState('sending');
+    captureIntegrationEvent('integration_onboarding_requested', { integration: connector.slug, stack: stackSlugs });
+    const ok = await submitIntegrationOnboardingRequest({ email, integration: connector.slug, stack: stackSlugs, otherTools: otherOpen ? otherTools : '' });
+    setOnboardingState(ok ? 'sent' : 'failed');
   };
 
   return (
@@ -204,7 +208,7 @@ export function IntegrationDrawer({
               {liveNames.length === 1
                 ? <><span className="font-semibold text-white">{liveNames[0]}</span> is a live connector today.</>
                 : <>{liveNames.length === 2 ? 'Both' : `All ${liveNames.length}`} connect today: <span className="font-semibold text-white">{liveNames.join(', ')}</span></>}
-              {otherOpen && otherTools.trim() && <> Not listed yet: {otherTools.trim()}. Ask us about it on a walkthrough.</>}
+              {otherOpen && otherTools.trim() && <> Not listed yet: {otherTools.trim()}. Ask us about it on an onboarding call.</>}
             </p>
           </section>
 
@@ -218,36 +222,43 @@ export function IntegrationDrawer({
           </a>
 
           <section className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
-            <h3 className="text-sm font-semibold text-white">Not ready? Get the {shortName(connector)} setup guide by email</h3>
-            {guideState === 'sent' ? (
-              <p className="mt-3 text-sm leading-6 text-emerald-300" role="status">Thanks. We have your request and will email the {shortName(connector)} setup guide to {email.trim()}.</p>
+            <h3 className="text-sm font-semibold text-white">Want help getting set up?</h3>
+            <p className="mt-1 text-sm leading-6 text-[#9da8b9]">We&apos;ll help you connect {shortName(connector)} and get your inventory into Spark.</p>
+            {connector.slug === ASSISTANT_SLUG && (
+              <Link to={ASSISTANT_GUIDE_PATH} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                Read the setup guide
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+            {onboardingState === 'sent' ? (
+              <p className="mt-3 text-sm leading-6 text-emerald-300" role="status">Thanks. We&apos;ll reach out to help you get {shortName(connector)} connected.</p>
             ) : (
-              <form onSubmit={requestGuide} noValidate className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <form onSubmit={requestOnboarding} noValidate className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <label className="flex-1">
                   <span className="sr-only">Work email</span>
                   <input
                     type="email"
                     autoComplete="email"
                     value={email}
-                    onChange={(event) => { setEmail(event.target.value); if (guideState === 'invalid' || guideState === 'failed') setGuideState('idle'); }}
+                    onChange={(event) => { setEmail(event.target.value); if (onboardingState === 'invalid' || onboardingState === 'failed') setOnboardingState('idle'); }}
                     placeholder="you@company.com"
-                    aria-invalid={guideState === 'invalid'}
+                    aria-invalid={onboardingState === 'invalid'}
                     className="h-11 w-full rounded-full border border-white/[0.10] bg-white/[0.04] px-4 text-sm text-white placeholder:text-[#6b7588] focus:border-cyan-400/60 focus:outline-none"
                   />
                 </label>
-                <button type="submit" disabled={guideState === 'sending'} className="h-11 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.10] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
-                  {guideState === 'sending' ? 'Sending' : 'Email me the guide'}
+                <button type="submit" disabled={onboardingState === 'sending'} className="h-11 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.10] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+                  {onboardingState === 'sending' ? 'Sending' : 'Get onboarding help'}
                 </button>
               </form>
             )}
-            {guideState === 'invalid' && <p className="mt-2 text-xs text-rose-300" role="alert">Please enter a valid work email.</p>}
-            {guideState === 'failed' && <p className="mt-2 text-xs text-rose-300" role="alert">That did not go through. Please try again, or email info@sparkinventory.com.</p>}
+            {onboardingState === 'invalid' && <p className="mt-2 text-xs text-rose-300" role="alert">Please enter a valid work email.</p>}
+            {onboardingState === 'failed' && <p className="mt-2 text-xs text-rose-300" role="alert">That did not go through. Please try again, or email info@sparkinventory.com.</p>}
             <BookACallButton
               url={bookUrl}
-              onClick={() => captureIntegrationEvent('integration_walkthrough_clicked', { integration: connector.slug, stack: stackSlugs })}
+              onClick={() => captureIntegrationEvent('integration_onboarding_call_clicked', { integration: connector.slug, stack: stackSlugs })}
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 transition-colors hover:text-white"
             >
-              Or book a walkthrough
+              Or book an onboarding call
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </BookACallButton>
           </section>
