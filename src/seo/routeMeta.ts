@@ -28,6 +28,8 @@ import { shrinkageFaqs } from '../content/shrinkage';
 import { packingSlipFaqs } from '../content/packingSlip';
 import { leadTimeFaqs } from '../content/leadTime';
 import { salesOrderFaqs } from '../content/salesOrder';
+import { fillRateFaqs } from '../content/fillRate';
+import { stockToSalesFaqs } from '../content/stockToSales';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
@@ -889,6 +891,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/lead-time-calculator/#faq`, leadTimeFaqs),
+    ],
+  },
+  {
+    path: '/fill-rate-calculator',
+    title: 'Fill Rate Calculator: Unit, Line and Order Fill Rate | Spark',
+    description:
+      'Free fill rate calculator: enter units, lines or orders ordered and shipped complete to get unit, line and order fill rate side by side, with the fill rate formula.',
+    lastModified: '2026-12-06',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/fill-rate-calculator/#calculator`,
+        name: 'Fill Rate Calculator',
+        url: `${SITE_URL}/fill-rate-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/fill-rate-calculator/#faq`, fillRateFaqs),
+    ],
+  },
+  {
+    path: '/stock-to-sales-ratio-calculator',
+    title: 'Stock to Sales Ratio Calculator (and Inventory to Sales) | Spark',
+    description:
+      'Free stock to sales ratio calculator: beginning-of-month inventory ÷ sales, the inventory to sales ratio, and how much stock to start next month with.',
+    lastModified: '2026-12-06',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/stock-to-sales-ratio-calculator/#calculator`,
+        name: 'Stock to Sales Ratio Calculator',
+        url: `${SITE_URL}/stock-to-sales-ratio-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/stock-to-sales-ratio-calculator/#faq`, stockToSalesFaqs),
     ],
   },
   {

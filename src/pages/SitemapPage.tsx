@@ -70,6 +70,8 @@ const groups = [
       ['/inventory-carrying-cost-calculator/', 'Inventory Carrying Cost Calculator'],
       ['/inventory-shrinkage-calculator/', 'Inventory Shrinkage Calculator'],
       ['/lead-time-calculator/', 'Lead Time Calculator'],
+      ['/fill-rate-calculator/', 'Fill Rate Calculator'],
+      ['/stock-to-sales-ratio-calculator/', 'Stock to Sales Ratio Calculator'],
       ['/purchase-order-template/', 'Purchase Order Template'],
       ['/inventory-template/', 'Inventory Template'],
       ['/bill-of-materials-template/', 'Bill of Materials Template'],
