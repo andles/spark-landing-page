@@ -75,7 +75,7 @@ export const wholesaleFaqs: Faq[] = [
 export const integrationsFaqs: Faq[] = [
   {
     question: 'What does Spark Inventory integrate with?',
-    answer: 'Spark connects to Shopify, Amazon Seller Central and FBA, WooCommerce, Square, Faire, Etsy, and Meta Commerce for sales; QuickBooks Online, Xero, and Zoho Books for accounting; ShipStation, Flexport, and EDI for shipping and trading partners; Spark Payments and Gmail; and Claude or ChatGPT over MCP.',
+    answer: 'Spark connects to Shopify, Amazon Seller Central and FBA, WooCommerce, Square, Faire, Etsy, and Meta Commerce for sales; QuickBooks Online, Xero, and Zoho Books for accounting; Zoho Inventory for bringing your items over; ShipStation, Flexport, and EDI for shipping and trading partners; Spark Payments and Gmail; and Claude or ChatGPT over MCP.',
   },
   {
     question: 'Does Spark sync inventory with Shopify?',
@@ -83,7 +83,7 @@ export const integrationsFaqs: Faq[] = [
   },
   {
     question: 'Which accounting systems does Spark connect to?',
-    answer: 'QuickBooks Online, Xero, and Zoho Books. Spark sends invoices, bills, credit notes, and other accounting documents, with a sync history you can check. QuickBooks can also bring in sales and purchase history.',
+    answer: 'QuickBooks Online, Xero, and Zoho Books. Spark sends invoices, bills, credit notes, and other accounting documents, with a sync history you can check. QuickBooks can also bring in sales and purchase history, and Zoho Books can bring in your items.',
   },
   {
     question: 'Can I connect my own AI assistant to Spark?',

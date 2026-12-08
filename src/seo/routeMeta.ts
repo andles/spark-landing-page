@@ -396,7 +396,7 @@ export const routeMeta: RouteMeta[] = [
         name: 'Spark Inventory integrations',
         itemListElement: [
           'Shopify', 'Spark Pickup for Shopify', 'Amazon Seller Central and FBA', 'WooCommerce', 'Square', 'Faire',
-          'Etsy', 'Meta Commerce', 'QuickBooks Online', 'Xero', 'Zoho Books', 'ShipStation', 'Flexport', 'EDI',
+          'Etsy', 'Meta Commerce', 'QuickBooks Online', 'Xero', 'Zoho Books', 'Zoho Inventory', 'ShipStation', 'Flexport', 'EDI',
           'Spark Payments', 'Gmail', 'Claude and ChatGPT',
         ].map((name, index) => ({ '@type': 'ListItem', position: index + 1, name })),
       },

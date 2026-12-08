@@ -218,7 +218,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     eyebrow: 'For teams switching from Zoho Inventory',
     accent: 'emerald',
     heroBody:
-      'Teams switch from Zoho Inventory to Spark when reorder levels stop being enough. Spark forecasts demand for every SKU, including seasonal swings, and drafts the purchase order for your review. Paid plans include unlimited users, you keep QuickBooks Online, Xero, or Zoho Books, and Sparki maps your Zoho exports for you.',
+      'Teams switch from Zoho Inventory to Spark when reorder levels stop being enough. Spark forecasts demand for every SKU, including seasonal swings, and drafts the purchase order for your review. Paid plans include unlimited users, you keep QuickBooks Online, Xero, or Zoho Books, and connecting Zoho Inventory brings your items straight across.',
     sourceLabel: 'Zoho Inventory pricing',
     sourceUrl: 'https://www.zoho.com/us/inventory/pricing/',
     snapshot: [],
@@ -268,9 +268,9 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         number: '06',
         label: 'Switching',
         title: 'An import you review, not a project you staff',
-        body: 'Hand Sparki your Zoho Inventory exports. It profiles the files, maps and validates the records, and shows you the proposed import before anything lands.',
+        body: 'Connect Zoho Inventory and Spark imports your items, matching any you already have by SKU. For customers, vendors, and order history, hand Sparki your Zoho exports: it profiles the files, maps and validates the records, and shows you the proposed import before anything lands.',
         incumbent: 'Guided setup is offered through Zoho’s separate Jumpstart program.',
-        spark: 'Self-serve, agent-led import with your approval at every step. No onboarding fee.',
+        spark: 'A direct item import from Zoho Inventory, plus an agent-led import of your exports that you approve. No onboarding fee.',
       },
     ],
     comparison: [
@@ -293,7 +293,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     staySummary: 'The subscription is rarely the expensive part of inventory. Cash tied up in the wrong stock and sales lost to stockouts cost more, and the buying decision is where Spark is built to help.',
     salesCopy: {
       heroHeadline: { lead: 'Zoho Inventory Alternatives', highlight: 'and the one that plans the buy from a forecast' },
-      heroFootnote: 'Unlimited users on paid plans · Free forecasting plan · Sparki handles the import',
+      heroFootnote: 'Unlimited users on paid plans · Free forecasting plan · Direct Zoho item import',
       heroPanel: { kicker: 'ZOHO VS SPARK', title: 'What changes when you switch', badge: 'AT A GLANCE' },
       heroReasons: [
         { label: 'Planning', incumbent: 'Reorder levels and replenishment alerts', spark: 'Per-SKU demand forecasts and draft POs, free to start' },
@@ -316,7 +316,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         eyebrow: 'See it with your own data',
         lead: 'Bring your Zoho data.',
         highlight: 'See your forecast and buying plan.',
-        body: 'Start free and get a forecast from the records you already have, or book a demo and walk through the switch using your own Zoho Inventory exports.',
+        body: 'Connect Zoho Inventory to bring your items across, then start free and get a forecast from the records you already have, or book a demo and walk through the switch with your own Zoho data.',
       },
     },
     sourceNote: 'Zoho Inventory users, locations, portals, composite items, add-on prices, and the Jumpstart program were checked against Zoho Inventory’s public US pricing page on November 4, 2026. Spark details reflect current Spark pricing and the product as it ships today.',
@@ -330,7 +330,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     ],
     faqs: [
       { question: 'What are the best Zoho Inventory alternatives?', answer: alternativesShortlists.zoho.summary },
-      { question: 'How hard is it to switch from Zoho Inventory?', answer: 'Export your items, customers, vendors, and order history from Zoho Inventory and hand them to Sparki in app, or to your own AI assistant through Spark MCP. Spark profiles the files, maps and validates the records, and shows you the proposed import. Nothing lands until you approve it, and there is no onboarding fee.' },
+      { question: 'How hard is it to switch from Zoho Inventory?', answer: 'Start by connecting Zoho Inventory: Spark imports your items and matches any you already have by SKU, so nothing is created twice. Then export your customers, vendors, and order history and hand them to Sparki in app, or to your own AI assistant through Spark MCP. Spark profiles the files, maps and validates the records, and shows you the proposed import. Nothing from the exports lands until you approve it, and there is no onboarding fee.' },
       { question: 'Can I keep Zoho Books?', answer: 'Yes. Spark sends invoices, bills, credit notes, and vendor credits to Zoho Books, QuickBooks Online, or Xero, so you can keep your books where they are.' },
       { question: 'Why pay for Spark when Zoho Inventory starts at $29?', answer: 'Because the subscription is rarely the expensive part of inventory. Cash tied up in the wrong stock and sales lost to stockouts cost more, and the buying decision is what Spark is built around. Paid plans also include unlimited users, so the price does not climb as the team grows.' },
       { question: 'Does Spark charge per user?', answer: 'No. Solo, Operate, and Scale include unlimited users, and Spark does not meter SKUs or warehouses. Free is a single-user forecasting plan.' },
