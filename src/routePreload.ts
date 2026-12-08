@@ -58,6 +58,7 @@ export const routeImports = {
   SalesOrderTemplatePage: () => import('./pages/SalesOrderTemplatePage'),
   FillRateCalculatorPage: () => import('./pages/FillRateCalculatorPage'),
   StockToSalesRatioCalculatorPage: () => import('./pages/StockToSalesRatioCalculatorPage'),
+  DaysInventoryOutstandingCalculatorPage: () => import('./pages/DaysInventoryOutstandingCalculatorPage'),
   InventoryWriteOffCalculatorPage: () => import('./pages/InventoryWriteOffCalculatorPage'),
   GoodsReceivedNoteTemplatePage: () => import('./pages/GoodsReceivedNoteTemplatePage'),
   ZapierIntegrationPage: () => import('./pages/ZapierIntegrationPage'),

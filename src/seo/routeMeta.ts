@@ -31,6 +31,7 @@ import { salesOrderFaqs } from '../content/salesOrder';
 import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
+import { dioFaqs } from '../content/daysInventoryOutstanding';
 import { grnFaqs } from '../content/goodsReceivedNote';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
@@ -601,10 +602,10 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/inventory-turnover-calculator',
-    title: 'Inventory Turnover Calculator: Ratio and Days | Spark',
+    title: 'Inventory Turnover Ratio Calculator and Formula | Spark',
     description:
-      'Free inventory turnover calculator: enter cost of goods sold and beginning and ending inventory to get your turnover ratio and days in inventory.',
-    lastModified: '2026-10-28',
+      'Free inventory turnover ratio calculator: how to calculate inventory turnover from cost of goods sold and average inventory, days in inventory, and what a good ratio is.',
+    lastModified: '2026-12-08',
     schema: [
       {
         '@type': 'WebApplication',
@@ -935,6 +936,27 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/stock-to-sales-ratio-calculator/#faq`, stockToSalesFaqs),
+    ],
+  },
+  {
+    path: '/days-inventory-outstanding-calculator',
+    title: 'Days Inventory Outstanding (DIO) Calculator and Formula | Spark',
+    description:
+      'Free days inventory outstanding calculator: DIO = average inventory ÷ COGS × days, with inventory turnover and the cash conversion cycle from DSO and DPO.',
+    lastModified: '2026-12-08',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/days-inventory-outstanding-calculator/#calculator`,
+        name: 'Days Inventory Outstanding Calculator',
+        url: `${SITE_URL}/days-inventory-outstanding-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/days-inventory-outstanding-calculator/#faq`, dioFaqs),
     ],
   },
   {

@@ -61,6 +61,7 @@ const groups = [
       ['/safety-stock-calculator/', 'Safety Stock Calculator'],
       ['/eoq-calculator/', 'EOQ Calculator'],
       ['/inventory-turnover-calculator/', 'Inventory Turnover Calculator'],
+      ['/days-inventory-outstanding-calculator/', 'Days Inventory Outstanding Calculator'],
       ['/sell-through-rate-calculator/', 'Sell-Through Rate Calculator'],
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/markup-calculator/', 'Markup Calculator'],

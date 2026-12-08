@@ -9,6 +9,7 @@ const productLinks = [
   { href: "/safety-stock-calculator/", label: "Safety stock calculator", description: "Free tool: service level and Z score" },
   { href: "/eoq-calculator/", label: "EOQ calculator", description: "Free tool: economic order quantity" },
   { href: "/inventory-turnover-calculator/", label: "Inventory turnover calculator", description: "Free tool: turnover ratio and days in inventory" },
+  { href: "/days-inventory-outstanding-calculator/", label: "Days inventory outstanding", description: "Free tool: DIO and cash conversion cycle" },
   { href: "/sell-through-rate-calculator/", label: "Sell-through rate calculator", description: "Free tool: sell-through rate and weeks to sell out" },
   { href: "/weeks-of-supply-calculator/", label: "Weeks of supply calculator", description: "Free tool: weeks and days of supply" },
   { href: "/markup-calculator/", label: "Markup calculator", description: "Free tool: price, markup and margin" },
