@@ -32,6 +32,8 @@ import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
+import { costingFaqs } from '../content/fifoLifo';
+import { barcodeFaqs } from '../content/upcBarcode';
 import { grnFaqs } from '../content/goodsReceivedNote';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
@@ -936,6 +938,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/stock-to-sales-ratio-calculator/#faq`, stockToSalesFaqs),
+    ],
+  },
+  {
+    path: '/fifo-lifo-calculator',
+    title: 'FIFO and LIFO Calculator, with Weighted Average Cost | Spark',
+    description:
+      'Free FIFO and LIFO calculator: cost of goods sold and ending inventory under FIFO, LIFO and weighted average from your purchases and units sold, with the method explained.',
+    lastModified: '2026-12-09',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/fifo-lifo-calculator/#calculator`,
+        name: 'FIFO and LIFO Calculator',
+        url: `${SITE_URL}/fifo-lifo-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/fifo-lifo-calculator/#faq`, costingFaqs),
+    ],
+  },
+  {
+    path: '/upc-barcode-generator',
+    title: 'Free UPC Barcode Generator (UPC-A and EAN-13) | Spark',
+    description:
+      'Free UPC barcode generator: type a UPC or EAN number, get the check digit and a scannable UPC-A or EAN-13 barcode to download as PNG or SVG. No watermark.',
+    lastModified: '2026-12-09',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/upc-barcode-generator/#calculator`,
+        name: 'UPC Barcode Generator',
+        url: `${SITE_URL}/upc-barcode-generator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/upc-barcode-generator/#faq`, barcodeFaqs),
     ],
   },
   {

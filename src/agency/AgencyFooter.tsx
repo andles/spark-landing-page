@@ -77,6 +77,8 @@ export default function AgencyFooter() {
                   <li><a href="/eoq-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">EOQ Calculator</a></li>
                   <li><a href="/inventory-turnover-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Inventory Turnover Calculator</a></li>
                   <li><a href="/days-inventory-outstanding-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Days Inventory Outstanding Calculator</a></li>
+                  <li><a href="/fifo-lifo-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">FIFO and LIFO Calculator</a></li>
+                  <li><a href="/upc-barcode-generator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">UPC Barcode Generator</a></li>
                   <li><a href="/sell-through-rate-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Sell-Through Rate Calculator</a></li>
                   <li><a href="/weeks-of-supply-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Weeks of Supply Calculator</a></li>
                   <li><a href="/markup-calculator/" className="text-white/60 text-sm hover:text-white transition-colors duration-200">Markup Calculator</a></li>
