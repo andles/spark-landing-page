@@ -50,6 +50,10 @@ export function calculateInventoryTurnover(input: InventoryTurnoverInput): Inven
 
 export const inventoryTurnoverFaqs = [
   {
+    question: 'What is inventory turnover?',
+    answer: 'Inventory turnover, or the inventory turnover ratio, is how many times a business sells through its average inventory in a period. A turnover of 6 for the year means you sold and replaced your average stock six times. It is one of the main measures of how efficiently cash is used in stock.',
+  },
+  {
     question: 'What is the inventory turnover formula?',
     answer: 'Inventory turnover = cost of goods sold ÷ average inventory, where average inventory = (beginning inventory + ending inventory) ÷ 2, both valued at cost. It tells you how many times you sold through your average stock during the period.',
   },
@@ -64,6 +68,10 @@ export const inventoryTurnoverFaqs = [
   {
     question: 'Should I use cost of goods sold or revenue?',
     answer: 'Use cost of goods sold, because inventory is valued at cost. Dividing revenue by inventory at cost mixes in your markup and makes turnover look higher than it is. If you only track units, units sold ÷ average units on hand gives a similar answer for a single product.',
+  },
+  {
+    question: 'What does a high or low inventory turnover ratio mean?',
+    answer: 'A high ratio means stock sells quickly and little cash sits on the shelf, but very high turnover can mean you run out and lose sales. A low ratio means stock sits a long time: often overbuying, slow or dead stock, or prices that are too high. Either way, look at which products drive the number.',
   },
   {
     question: 'How do I improve inventory turnover?',

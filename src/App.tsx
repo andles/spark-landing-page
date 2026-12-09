@@ -66,6 +66,7 @@ const LeadTimeCalculatorPage = lazy(() => R.LeadTimeCalculatorPage().then((m) =>
 const SalesOrderTemplatePage = lazy(() => R.SalesOrderTemplatePage().then((m) => ({ default: m.SalesOrderTemplatePage })));
 const FillRateCalculatorPage = lazy(() => R.FillRateCalculatorPage().then((m) => ({ default: m.FillRateCalculatorPage })));
 const StockToSalesRatioCalculatorPage = lazy(() => R.StockToSalesRatioCalculatorPage().then((m) => ({ default: m.StockToSalesRatioCalculatorPage })));
+const DaysInventoryOutstandingCalculatorPage = lazy(() => R.DaysInventoryOutstandingCalculatorPage().then((m) => ({ default: m.DaysInventoryOutstandingCalculatorPage })));
 const InventoryWriteOffCalculatorPage = lazy(() => R.InventoryWriteOffCalculatorPage().then((m) => ({ default: m.InventoryWriteOffCalculatorPage })));
 const GoodsReceivedNoteTemplatePage = lazy(() => R.GoodsReceivedNoteTemplatePage().then((m) => ({ default: m.GoodsReceivedNoteTemplatePage })));
 const CycleCountingPage = lazy(() => R.CycleCountingPage().then((m) => ({ default: m.CycleCountingPage })));
@@ -177,6 +178,7 @@ function App() {
             <Route path="/sales-order-template" element={<SalesOrderTemplatePage />} />
             <Route path="/fill-rate-calculator" element={<FillRateCalculatorPage />} />
             <Route path="/stock-to-sales-ratio-calculator" element={<StockToSalesRatioCalculatorPage />} />
+            <Route path="/days-inventory-outstanding-calculator" element={<DaysInventoryOutstandingCalculatorPage />} />
             <Route path="/inventory-write-off-calculator" element={<InventoryWriteOffCalculatorPage />} />
             <Route path="/goods-received-note-template" element={<GoodsReceivedNoteTemplatePage />} />
             <Route path="/integrations/zapier" element={<ZapierIntegrationPage />} />

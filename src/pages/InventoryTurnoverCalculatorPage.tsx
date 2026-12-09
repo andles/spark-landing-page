@@ -138,7 +138,7 @@ function InventoryTurnoverCalculator() {
             ))}
           </div>
         )}
-        <p className="text-xs leading-5 text-white/45">Turnover = cost of goods sold ÷ average inventory. Days in inventory = days in the period ÷ turnover.</p>
+        <p className="text-xs leading-5 text-white/45">Turnover = cost of goods sold ÷ average inventory. Days in inventory = days in the period ÷ turnover. Add receivables and payables for the cash conversion cycle in the <Link to="/days-inventory-outstanding-calculator/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">days inventory outstanding calculator</Link>.</p>
       </div>
     </div>
   );
@@ -158,8 +158,8 @@ export function InventoryTurnoverCalculatorPage() {
                 <Calculator className="h-4 w-4" aria-hidden="true" /> Free inventory tool
               </div>
               <h1 className="mt-7 text-4xl font-bold leading-[1.04] tracking-tight sm:text-6xl">
-                Inventory turnover calculator
-                <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">ratio and days in inventory</span>
+                Inventory turnover ratio calculator
+                <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">ratio, formula and days in inventory</span>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#b8bfcc] sm:text-lg">
                 Enter your cost of goods sold and your inventory value at the start and end of the period to see how many times you sold through your stock, and how many days it sits before it sells.
@@ -180,6 +180,7 @@ export function InventoryTurnoverCalculatorPage() {
                 <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">How fast your stock turns into sales</h2>
                 <p className="mt-5 text-sm leading-7 text-[#8b95a8]">Turnover counts how many times you sold through your average inventory in a period. Higher turnover usually means less cash tied up in stock. Too high can mean you are running out and losing sales.</p>
                 <p className="mt-6 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.04] p-5 font-mono text-sm leading-7 text-cyan-100">Inventory turnover = cost of goods sold ÷ ((beginning inventory + ending inventory) ÷ 2)</p>
+                <p className="mt-5 text-sm leading-7 text-[#8b95a8]">To calculate inventory turnover, first average your opening and closing stock at cost, then divide cost of goods sold by it. Turn the ratio into days with the <Link to="/days-inventory-outstanding-calculator/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">DIO calculator</Link>.</p>
                 <p className="mt-5 text-sm leading-7 text-[#8b95a8]">To act on it, set when to reorder with the <Link to="/reorder-point-calculator/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">reorder point calculator</Link> and how much with the <Link to="/eoq-calculator/" className="font-semibold text-cyan-300 underline underline-offset-4 hover:text-white">EOQ calculator</Link>.</p>
               </ScrollReveal>
               <ScrollReveal>
