@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
+  previewFrameSources,
+  NETLIFY_DRAWER_ORIGIN,
   ENFORCED_BASELINE,
   THIRD_PARTY,
   apiOverrideOrigin,
@@ -67,5 +69,11 @@ describe('security headers', () => {
     expect(apiOverrideOrigin('http://localhost:5000')).toBeNull();
     expect(apiOverrideOrigin('not a url')).toBeNull();
     expect(apiOverrideOrigin('  ')).toBeNull();
+  });
+  it('allows the Netlify Drawer only on deploy previews and branch deploys', () => {
+    expect(previewFrameSources('deploy-preview')).toEqual([NETLIFY_DRAWER_ORIGIN]);
+    expect(previewFrameSources('branch-deploy')).toEqual([NETLIFY_DRAWER_ORIGIN]);
+    expect(previewFrameSources('production')).toEqual([]);
+    expect(previewFrameSources(undefined)).toEqual([]);
   });
 });
