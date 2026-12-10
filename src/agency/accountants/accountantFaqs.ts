@@ -46,12 +46,12 @@ export const accountantFaqs: AccountantFaq[] = [
   {
     question: "Can Spark track raw materials and finished goods for manufacturing clients?",
     answer:
-      "Yes. Spark supports multi-level bills of materials, manufacturing orders, and component availability on the Scale plan. When a work order completes, the finished goods enter stock carrying the cost their materials relieved plus labor and other conversion costs, and units that fail QA go to Scrapped Inventory.",
+      "Yes. Spark includes multi-level bills of materials, manufacturing orders, and component availability on every plan. When a work order completes, the finished goods enter stock carrying the cost their materials relieved plus labor and other conversion costs, and units that fail QA go to Scrapped Inventory.",
   },
   {
     question: "Can I see my client's inventory data in Spark?",
     answer:
-      "Yes. Your client can add you to their Spark account as a user, and paid plans include unlimited users. You can also connect Claude, ChatGPT, or another approved AI assistant to Spark over MCP with read-only access to ask questions about the data.",
+      "Yes. Your client can add you to their Spark account as a user, and every plan includes unlimited users. You can also connect Claude, ChatGPT, or another approved AI assistant to Spark over MCP with read-only access to ask questions about the data.",
   },
   {
     question: "How do accountants and bookkeepers earn by recommending Spark?",
@@ -60,7 +60,7 @@ export const accountantFaqs: AccountantFaq[] = [
   {
     question: "What does Spark cost my client?",
     answer:
-      "Clients can start on the free forecasting plan, which shows a per-SKU forecast, seasonal curves, and a monthly buying plan from their existing data. The Solo, Operate, and Scale plans include a 14-day free trial. Current prices are on the Spark pricing page.",
+      "Clients under $250K in annual revenue can run the full Spark platform free with a limited Sparki allowance. Paid plans start at $99/mo based on annual revenue, include every feature with full Sparki AI, and start with a 14-day free trial. Current bands are on the Spark pricing page.",
   },
 ];
 

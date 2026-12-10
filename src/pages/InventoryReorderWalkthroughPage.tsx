@@ -134,7 +134,7 @@ export default function InventoryReorderWalkthroughPage() {
             <ScrollReveal delay={0.08} className="rounded-3xl border border-violet-300/15 bg-violet-300/[0.035] p-8 sm:p-10">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-violet-300">Start at the right level</p>
               <h2 className="mt-5 text-3xl font-semibold">Start with the plan, then connect the operating loop</h2>
-              <p className="mt-5 text-sm leading-7 text-[#aab8c1]">Free covers one user with monthly forecasting in Spark Inventory. Purchasing and operational workflows are available when your team is ready to act on the plan.</p>
+              <p className="mt-5 text-sm leading-7 text-[#aab8c1]">Every plan includes the full platform: Demand ESP forecasting, purchasing, warehousing, and manufacturing BOMs, with unlimited users. Start free under $250K annual revenue, then scale by revenue above $250K.</p>
               <Link to="/pricing/" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-violet-200">Compare plans <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </ScrollReveal>
           </div>

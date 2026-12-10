@@ -25,7 +25,7 @@ const sparkCards = [
   { Icon: Upload, title: 'Import this spreadsheet', body: 'Upload the file when you set up Spark. The import maps your columns to Spark’s fields and shows what it will create before anything is saved.' },
   { Icon: RefreshCw, title: 'Stock that updates itself', body: 'Connect Shopify, Amazon, QuickBooks and other channels, and quantities update from real orders and receipts instead of typing.' },
   { Icon: LineChart, title: 'A forecast for every SKU', body: 'Demand ESP forecasts each item from its sales history, with seasonality, so the reorder point moves with demand instead of staying a fixed number.' },
-  { Icon: Sparkles, title: 'What to reorder, worked out', body: 'Monthly reorder recommendations net the forecast against stock on hand and on order and the supplier’s lead time. Free for one user.' },
+  { Icon: Sparkles, title: 'What to reorder, worked out', body: 'Reorder recommendations net the forecast against stock on hand and on order and the supplier’s lead time. Free under $250K annual revenue.' },
 ];
 
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
@@ -167,9 +167,9 @@ export function InventoryTemplatePage() {
 
           <footer className="px-6 py-20 text-center md:px-8 lg:py-24">
             <ScrollReveal className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free for one user</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free under $250K revenue</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Upload your spreadsheet and see what to reorder</h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Import your items, connect your sales history, and Demand ESP forecasts every SKU and turns it into monthly reorder recommendations.</p>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Import your items, connect your sales history, and Demand ESP forecasts every SKU and turns it into live reorder recommendations and draft purchase orders.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="https://app.sparkinventory.com/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-7 text-sm font-semibold">Start Free <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                 <a href={INVENTORY_TEMPLATE_XLSX} download className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-semibold hover:bg-white/[0.08]"><Download className="h-4 w-4" aria-hidden="true" /> Get the template</a>

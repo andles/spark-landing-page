@@ -22,7 +22,7 @@ export const homeFaqs = [
   {
     question: 'Can I start before choosing a paid plan?',
     answer:
-      'Yes. Free gives one user a refreshed monthly forecast, including stock-risk reports, reorder recommendations, and a buying plan. Solo adds live intelligence at $99 per month. Operate adds purchasing, receiving, and fulfillment workflows. Paid plans include unlimited users.',
+      'Yes. Businesses under $250K in annual revenue get the full Spark platform free (with a limited monthly Sparki allowance), including forecasting, purchasing, warehousing, and manufacturing. Above $250K, monthly plans start at $99/mo with a 14-day free trial, full Sparki AI, and Text with Sparki. Every plan includes unlimited users.',
   },
   {
     question: 'Who is Spark best for?',

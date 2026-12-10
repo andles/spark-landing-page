@@ -6,26 +6,26 @@ import AgencyHeader from '../agency/AgencyHeader';
 import AgencyPricingSection from '../agency/AgencyPricingSection';
 import CapterraReview from '../agency/CapterraReview';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
-import { useCtaLinks, withSignupIntent } from '../agency/ctaLinks';
-import { pricingFaqs } from '../agency/pricingData';
+import { buildBandCtaHref, useCtaLinks } from '../agency/ctaLinks';
+import { freeRevenueBand, pricingFaqs } from '../agency/pricingData';
 import { comparisonPages } from '../agency/competitors/comparisonPages';
 import { useScrollToHashOnMount } from '../hooks/useScrollToHash';
 
 const planSignals = [
   {
     icon: Gauge,
-    title: 'One visible scale meter',
-    body: 'Paid plans include a clear monthly order allowance, then add capacity in predictable 2,500-order blocks. Free stays focused on forecasting.',
+    title: 'Priced by revenue, not seats or SKUs',
+    body: 'One monthly price matched to your trailing 12-month revenue. No per-user fees, no SKU caps, and no order overage blocks.',
   },
   {
     icon: UsersRound,
-    title: 'Free for one operator',
-    body: 'Free is a focused single-user workspace. Paid plans include unlimited users, so buyers, warehouse leads, finance, and advisors can work from the same inventory picture.',
+    title: 'Every feature unlocked from day one',
+    body: 'Demand ESP forecasting, purchasing, warehousing, mobile scanning, and manufacturing BOMs come included on every tier, including Free.',
   },
   {
     icon: Database,
-    title: 'A data foundation that compounds',
-    body: 'Bring data from commerce platforms, spreadsheets, or other systems. Spark Inventory preserves demand, supply, and decision context so every forecast starts smarter.',
+    title: 'Free while you build to $250K',
+    body: 'Brands under $250K in annual revenue run the full platform for $0 with a starter Sparki allowance, then move to $99/mo with full Sparki AI and SMS as they grow.',
   },
 ] as const;
 
@@ -33,7 +33,7 @@ const PRICING_HERO_CTA_OPTIONS = { source: 'pricing_page' } as const;
 
 export function PricingPage() {
   const { signupUrl } = useCtaLinks(PRICING_HERO_CTA_OPTIONS);
-  const freeSignupUrl = withSignupIntent(signupUrl, { plan: 'free' });
+  const freeSignupUrl = buildBandCtaHref(freeRevenueBand, signupUrl);
   useScrollToHashOnMount();
 
   return (
@@ -51,22 +51,22 @@ export function PricingPage() {
                 className="block bg-gradient-to-r from-lime-200 via-cyan-200 to-violet-300 bg-clip-text pb-[0.1em] text-xl text-transparent sm:text-4xl"
                 style={{ fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif", fontStyle: 'italic', fontWeight: 400 }}
               >
-                Start free. Upgrade from spreadsheets or legacy software.
+                Free under $250K. Every feature on every plan.
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#b8bfcc] sm:text-base sm:leading-7">
-              Free covers one user. Solo, Operate, and Scale add live planning, purchasing, and manufacturing, with unlimited users and a 14-day free trial.
+              Businesses under $250K in annual revenue get the full Spark platform free, with a limited monthly Sparki allowance. Above $250K, monthly plans start at $99/mo and scale by annual revenue with full Sparki AI, Text with Sparki, unlimited users, and a 14-day free trial.
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={freeSignupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-lime-300 px-8 text-sm font-semibold text-[#071009] transition-all hover:scale-[1.02] hover:bg-lime-200">
                 Start free
               </a>
               <a href="#plans" className="hidden h-12 items-center sm:inline-flex justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 text-sm font-semibold transition-colors hover:bg-white/[0.08]">
-                Compare Plans <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                See Revenue Tiers <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
             <div className="mx-auto mt-5 hidden max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45 sm:flex">
-              {['1 user on Free', 'Unlimited users on paid plans', 'No SKU limits'].map((item) => (
+              {['Free under $250K revenue', 'All features on every plan', 'Unlimited users & SKUs'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2"><CircleCheck className="h-3.5 w-3.5 text-lime-300" aria-hidden="true" />{item}</span>
               ))}
             </div>
@@ -134,7 +134,7 @@ export function PricingPage() {
             <ScrollReveal>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Pricing FAQ</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Clear answers before you start</h2>
-              <p className="mt-4 text-sm leading-7 text-[#8b95a8]">Three core plans cover forecasting through execution. Scale and Custom are separate advanced paths for manufacturers and multi-client operators.</p>
+              <p className="mt-4 text-sm leading-7 text-[#8b95a8]">One complete platform across every revenue band, month-to-month billing, and a separate multi-client path for 3PLs.</p>
             </ScrollReveal>
             <ScrollReveal staggerChildren={60} className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {pricingFaqs.map((faq, index) => (

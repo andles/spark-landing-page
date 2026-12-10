@@ -11,14 +11,14 @@ const rows = [
     fishbowl:
       "An add-on on Growth, or included when you move up to Scale at $729 a month.",
     spark:
-      "Per-SKU forecasts, seasonal curves, and draft POs, free for one user. Live on Solo at $99 a month.",
+      "Per-SKU forecasts, seasonal curves, and draft POs included on every plan. Free under $250K revenue; paid plans from $99 a month.",
   },
   {
     category: "Users",
     fishbowl:
       "2, 5, or 10 users on Essentials, Growth, and Scale.",
     spark:
-      "Unlimited users on every paid plan. No meter on SKUs or warehouses either.",
+      "Unlimited users on every plan, including Free. No meter on SKUs or warehouses either.",
   },
   {
     category: "Custom reports",

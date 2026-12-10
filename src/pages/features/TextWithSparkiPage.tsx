@@ -82,7 +82,7 @@ export function TextWithSparkiPage() {
       ctaSource="text-with-sparki"
       prevCategory={{ name: 'Signals & Automation', href: '/features/signals-automation/' }}
       nextCategory={{ name: 'Mobile App', href: '/features/mobile/' }}
-      closingNote={<>Text with Sparki is included on the Solo plan and up for account owners and admins with a US mobile number. See the <a href="/sms-program/" className="underline hover:text-white">SMS program terms</a>.</>}
+      closingNote={<>Text with Sparki is included on paid plans (from $99 a month) for account owners and admins with a US mobile number. See the <a href="/sms-program/" className="underline hover:text-white">SMS program terms</a>.</>}
     />
   );
 }

@@ -17,7 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { useSyncExternalStore } from "react";
 import { CALENDLY_URL } from "./calendly";
-import type { SignupPlanSlug } from "./pricingData";
+import type { BillingCycle, RevenueBand, RevenueBandId, SignupPlanSlug } from "./pricingData";
 
 export const SIGNUP_URL_BASE =
   import.meta.env.VITE_SIGNUP_URL_BASE?.trim() || "https://app.sparkinventory.com/sign-up";
@@ -41,6 +41,8 @@ export interface CtaLinks {
 
 export interface SignupIntent {
   plan: SignupPlanSlug;
+  revenueBand?: RevenueBandId;
+  billing?: BillingCycle;
 }
 
 const subscribeToSearch = () => () => {};
@@ -54,7 +56,33 @@ const getServerSearch = () => "";
 export function withSignupIntent(signupUrl: string, intent: SignupIntent): string {
   const url = new URL(signupUrl);
   url.searchParams.set('plan', intent.plan);
+  if (intent.revenueBand) {
+    url.searchParams.set('revenue_band', intent.revenueBand);
+  }
+  if (intent.billing) {
+    url.searchParams.set('billing', intent.billing);
+  }
   return url.toString();
+}
+
+/**
+ * Builds the destination href for a pricing revenue band, preserving attribution
+ * params and forwarding `plan`, `revenue_band`, and `billing=monthly`.
+ */
+export function buildBandCtaHref(band: RevenueBand, signupUrl: string): string {
+  if (band.ctaKind === 'contact') {
+    const parsed = new URL(signupUrl);
+    parsed.searchParams.set('plan', band.signupPlan);
+    parsed.searchParams.set('revenue_band', band.id);
+    const qs = parsed.searchParams.toString();
+    return qs ? `/contact/?${qs}` : '/contact/';
+  }
+
+  return withSignupIntent(signupUrl, {
+    plan: band.signupPlan,
+    revenueBand: band.id,
+    billing: 'monthly',
+  });
 }
 
 export function buildCtaUrls(search: string = "", opts: CtaLinkOptions = {}): CtaLinks {

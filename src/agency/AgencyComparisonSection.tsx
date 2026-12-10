@@ -20,7 +20,7 @@ const linkClass =
 const rows = [
   {
     category: "Pricing",
-    spark: "Free for one user, unlimited users on paid plans, and predictable order bands. Upgrade for freshness, operating depth, or scale, not SKUs.",
+    spark: "Free under $250K annual revenue, then simple monthly tiers by revenue with unlimited users, unlimited SKUs, and every feature included.",
     others: "Check user, SKU, warehouse, and connection limits, plus the cost of growing beyond them.",
   },
   {
@@ -50,7 +50,7 @@ const rows = [
   },
   {
     category: "Support",
-    spark: "AI help on every plan, email support on Operate, and priority human escalation on Scale.",
+    spark: "Sparki AI help on every plan, email support from $99/mo, and priority human escalation as you scale.",
     others: "Compare support channels, escalation options, onboarding help, and cancellation terms.",
   },
 ];
