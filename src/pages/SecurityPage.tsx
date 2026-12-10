@@ -11,7 +11,7 @@ import { sparkDoes, sparkNever } from '../content/dataPrivacy';
 
 const highlights = [
   ['Never sold', 'Your workspace data and your customers’ personal information are not sold or given to advertising partners.'],
-  ['Not used for AI training', 'Your data is not used to train AI foundation models.'],
+  ['Anonymized before AI', 'Personal information is anonymized before anything reaches an AI model, and your data is never used to train foundation models.'],
   ['Encrypted and access controlled', 'TLS in transit, encryption at rest, role-based access, and audit logging.'],
 ] as const;
 
@@ -23,7 +23,7 @@ const dataRows = [
 ] as const;
 
 const processors = [
-  ['AI processing (OpenAI)', 'Sparki chat and reading order emails, under API terms that prohibit using the content to train models.'],
+  ['AI processing (OpenAI)', 'Sparki chat and reading order emails. Personal information such as names, email addresses, phone numbers, and street addresses is anonymized first, and API terms prohibit using the content to train models.'],
   ['Text messages (Twilio)', 'Your mobile number, only to deliver the texts you opted into.'],
   ['Hosting, notifications, and error monitoring', 'To keep Spark running. These providers may only use your data to perform services for us.'],
   ['An AI assistant you connect', 'Only the information you authorize. You can revoke access at any time.'],
@@ -54,7 +54,7 @@ export function SecurityPage() {
               <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Here is how, in plain English.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-[#b8bfcc] sm:text-lg">
-              Spark holds your products, orders, suppliers, and customer details so it can plan your inventory. We don’t sell any of it, we don’t use it for advertising, and we don’t use it to train AI models.
+              Spark holds your products, orders, suppliers, and customer details so it can plan your inventory. We don’t sell any of it, we don’t use it for advertising, and we anonymize personal information before any of it reaches an AI model.
             </p>
           </div>
         </section>

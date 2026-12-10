@@ -174,8 +174,8 @@ export default function GmailOrderCaptureSection() {
           <p className="mt-3 text-center text-[10px] leading-5 text-white/30">Example messages for illustration.</p>
 
           <p className="mt-6 border-l border-cyan-400/30 pl-4 text-sm leading-6 text-[#8b95a8]">
-            Your email is used only to keep your orders up to date. It is never sold, used for advertising, or used to train
-            AI models. Read how Spark handles Gmail data in our{" "}
+            Your email is used only to keep your orders up to date. Personal details are anonymized before any AI reads it, and it is
+            never sold, used for advertising, or used to train AI models. Read how Spark handles Gmail data in our{" "}
             <Link to="/privacy-policy/" className="text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline">
               Privacy Policy
             </Link>
