@@ -43,6 +43,7 @@
 
 ## Learn
 
+- [Free inventory tools](https://sparkinventory.com/tools/): Every free Spark calculator and template in one place.
 - [Inventory reorder walkthrough](https://sparkinventory.com/inventory-reorder-walkthrough/)
 - [What is inventory management?](https://sparkinventory.com/what-is-inventory-management/)
 - [Reorder point formula and calculator](https://sparkinventory.com/reorder-point-calculator/): Reorder point = (average daily demand × average lead time) + safety stock, with a worked example, three safety stock methods, and a free calculator.
