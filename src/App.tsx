@@ -45,6 +45,7 @@ const AiAssistantInventoryPage = lazy(() => R.AiAssistantInventoryPage().then((m
 const ChatgptAdPage = lazy(() => R.ChatgptAdPage().then((m) => ({ default: m.ChatgptAdPage })));
 const PricingPage = lazy(() => R.PricingPage().then((m) => ({ default: m.PricingPage })));
 const AboutPage = lazy(() => R.AboutPage().then((m) => ({ default: m.AboutPage })));
+const SecurityPage = lazy(() => R.SecurityPage().then((m) => ({ default: m.SecurityPage })));
 const BlogPage = lazy(R.BlogPage);
 const InventoryManagementGuidePage = lazy(() => R.InventoryManagementGuidePage().then((m) => ({ default: m.InventoryManagementGuidePage })));
 const ReorderPointCalculatorPage = lazy(() => R.ReorderPointCalculatorPage().then((m) => ({ default: m.ReorderPointCalculatorPage })));
@@ -157,6 +158,7 @@ function App() {
             <Route path="/reorder-in-chatgpt" element={<ChatgptAdPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/security" element={<SecurityPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/what-is-inventory-management" element={<InventoryManagementGuidePage />} />

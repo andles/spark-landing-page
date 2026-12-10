@@ -92,6 +92,16 @@ export function apiOverrideOrigin(apiUrl = process.env.VITE_SPARK_API_URL) {
   }
 }
 
+// Netlify injects its Drawer (a review toolbar in an app.netlify.com iframe)
+// into deploy previews and branch deploys only. Without this the enforced
+// frame-src blocks it and reviewers see an empty grey bar at the bottom of
+// the page. Production builds never get this source.
+export const NETLIFY_DRAWER_ORIGIN = 'https://app.netlify.com';
+
+export function previewFrameSources(context = process.env.CONTEXT) {
+  return context === 'deploy-preview' || context === 'branch-deploy' ? [NETLIFY_DRAWER_ORIGIN] : [];
+}
+
 const BASE = {
   'default-src': ["'self'"],
   'script-src': ["'self'"],
@@ -149,6 +159,7 @@ export function buildContentSecurityPolicy(htmlDocuments) {
       for (const source of sources) directives[name].add(source);
     }
   }
+  for (const source of previewFrameSources()) directives['frame-src'].add(source);
   const apiOrigin = apiOverrideOrigin();
   if (apiOrigin) directives['connect-src'].add(apiOrigin);
   const hashes = new Set(htmlDocuments.flatMap(inlineScriptHashes));

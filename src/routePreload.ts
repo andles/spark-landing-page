@@ -35,6 +35,7 @@ export const routeImports = {
   ChatgptAdPage: () => import('./pages/ChatgptAdPage'),
   PricingPage: () => import('./pages/PricingPage'),
   AboutPage: () => import('./pages/AboutPage'),
+  SecurityPage: () => import('./pages/SecurityPage'),
   BlogPage: () => import('./pages/BlogPage'),
   InventoryManagementGuidePage: () => import('./pages/InventoryManagementGuidePage'),
   ReorderPointCalculatorPage: () => import('./pages/ReorderPointCalculatorPage'),
