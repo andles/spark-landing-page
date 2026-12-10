@@ -35,6 +35,7 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/stock-to-sales-ratio-calculator/', label: 'Stock to sales ratio calculator', description: 'Stock-to-sales and inventory-to-sales', group: 'calculator' },
   { href: '/inventory-write-off-calculator/', label: 'Inventory write-off calculator', description: 'Write-off, write-down and the journal entry', group: 'calculator' },
   { href: '/upc-barcode-generator/', label: 'UPC barcode generator', description: 'UPC-A and EAN-13 barcodes with check digit', group: 'calculator', featured: true, footerLabel: 'UPC Barcodes' },
+  { href: '/wholesale-price-calculator/', label: 'Wholesale price calculator', description: 'Wholesale and retail price from cost or MSRP', group: 'calculator' },
   { href: '/inventory-template/', label: 'Inventory template', description: 'Excel and Google Sheets inventory list', group: 'template' },
   { href: '/purchase-order-template/', label: 'Purchase order template', description: 'Excel and PDF purchase order', group: 'template' },
   { href: '/sales-order-template/', label: 'Sales order template', description: 'Excel and PDF sales order', group: 'template' },
@@ -42,6 +43,7 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/goods-received-note-template/', label: 'Goods received note template', description: 'Excel and PDF GRN', group: 'template' },
   { href: '/bill-of-materials-template/', label: 'Bill of materials template', description: 'Excel BOM with cost per unit', group: 'template' },
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },
+  { href: '/perpetual-vs-periodic-inventory/', label: 'Perpetual vs periodic inventory', description: 'The two systems compared, with a calculator', group: 'guide' },
   { href: '/cycle-counting/', label: 'Cycle counting', description: 'Guide and cycle count planner', group: 'guide' },
   { href: '/research/stockouts-hidden-demand/', label: 'Stockout research', description: 'How much demand stockouts hide', group: 'guide' },
 ];
