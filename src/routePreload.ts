@@ -77,6 +77,7 @@ export const routeImports = {
   SupportPage: () => import('./pages/SupportPage'),
   DeleteAccountPage: () => import('./pages/DeleteAccountPage'),
   ContactPage: () => import('./pages/ContactPage'),
+  FreeToolsPage: () => import('./pages/FreeToolsPage'),
   SitemapPage: () => import('./pages/SitemapPage'),
   SmsProgramPage: () => import('./pages/SmsProgramPage'),
   ChewOnThisWebinarPage: () => import('./pages/ChewOnThisWebinarPage'),

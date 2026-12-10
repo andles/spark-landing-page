@@ -87,6 +87,7 @@ const ConnectAssistantPage = lazy(() => R.ConnectAssistantPage().then((m) => ({ 
 const SupportPage = lazy(() => R.SupportPage().then((m) => ({ default: m.SupportPage })));
 const DeleteAccountPage = lazy(() => R.DeleteAccountPage().then((m) => ({ default: m.DeleteAccountPage })));
 const ContactPage = lazy(() => R.ContactPage().then((m) => ({ default: m.ContactPage })));
+const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
 const SmsProgramPage = lazy(() => R.SmsProgramPage().then((m) => ({ default: m.SmsProgramPage })));
 const ChewOnThisWebinarPage = lazy(R.ChewOnThisWebinarPage);
@@ -199,6 +200,7 @@ function App() {
             <Route path="/support" element={<SupportPage />} />
             <Route path="/delete-account" element={<DeleteAccountPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/sms-program" element={<SmsProgramPage />} />
             <Route path="/chew-on-this-webinar" element={<ChewOnThisWebinarPage />} />

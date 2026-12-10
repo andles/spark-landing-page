@@ -1186,6 +1186,14 @@ export const routeMeta: RouteMeta[] = [
     webPageType: 'ContactPage',
   },
   {
+    path: '/tools',
+    title: 'Free Inventory Tools: Calculators and Templates | Spark',
+    description:
+      'Free inventory calculators and templates: reorder point, safety stock, EOQ, turnover, DIO, FIFO and LIFO, UPC barcodes, purchase orders, packing slips and more.',
+    lastModified: '2026-12-10',
+    webPageType: 'CollectionPage',
+  },
+  {
     path: '/sitemap',
     title: 'Sitemap | Spark Inventory',
     description: 'Browse every public Spark Inventory product, solution, company, support, and legal page.',

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
+import { freeTools } from '../content/freeTools';
 import { findRouteMeta } from '../seo/routeMeta';
 
 const groups = [
@@ -57,38 +58,18 @@ const groups = [
       ['/about/', 'About Spark Inventory'],
       ['/blog/', 'Spark Inventory Blog'],
       ['/what-is-inventory-management/', 'What Is Inventory Management?'],
-      ['/reorder-point-calculator/', 'Reorder Point Formula and Calculator'],
-      ['/safety-stock-calculator/', 'Safety Stock Calculator'],
-      ['/eoq-calculator/', 'EOQ Calculator'],
-      ['/inventory-turnover-calculator/', 'Inventory Turnover Calculator'],
-      ['/days-inventory-outstanding-calculator/', 'Days Inventory Outstanding Calculator'],
-      ['/fifo-lifo-calculator/', 'FIFO and LIFO Calculator'],
-      ['/upc-barcode-generator/', 'UPC Barcode Generator'],
-      ['/sell-through-rate-calculator/', 'Sell-Through Rate Calculator'],
-      ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
-      ['/markup-calculator/', 'Markup Calculator'],
-      ['/ending-inventory-calculator/', 'Ending Inventory Calculator'],
-      ['/landed-cost-calculator/', 'Landed Cost Calculator'],
-      ['/gmroi-calculator/', 'GMROI Calculator'],
-      ['/inventory-carrying-cost-calculator/', 'Inventory Carrying Cost Calculator'],
-      ['/inventory-shrinkage-calculator/', 'Inventory Shrinkage Calculator'],
-      ['/lead-time-calculator/', 'Lead Time Calculator'],
-      ['/fill-rate-calculator/', 'Fill Rate Calculator'],
-      ['/stock-to-sales-ratio-calculator/', 'Stock to Sales Ratio Calculator'],
-      ['/inventory-write-off-calculator/', 'Inventory Write-Off Calculator'],
-      ['/purchase-order-template/', 'Purchase Order Template'],
-      ['/inventory-template/', 'Inventory Template'],
-      ['/bill-of-materials-template/', 'Bill of Materials Template'],
-      ['/packing-slip-template/', 'Packing Slip Template'],
-      ['/sales-order-template/', 'Sales Order Template'],
-      ['/goods-received-note-template/', 'Goods Received Note Template'],
-      ['/cycle-counting/', 'Cycle Counting'],
       ['/kitting-inventory/', 'Kitting Inventory Software'],
       ['/research/stockouts-hidden-demand/', 'Research: How Much Demand Do Stockouts Hide?'],
+      ['/tools/', 'Free Inventory Tools'],
       ['/partners/', 'Partners'],
       ['/contact/', 'Contact'],
       ['/support/', 'Support'],
     ],
+  },
+  {
+    title: 'Free tools',
+    description: 'Inventory calculators, templates and guides, free to use without an account.',
+    links: freeTools.filter((tool) => !['/what-is-inventory-management/', '/research/stockouts-hidden-demand/'].includes(tool.href)).map((tool) => [tool.href, tool.label] as const),
   },
   {
     title: 'Legal & privacy',
