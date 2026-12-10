@@ -75,6 +75,7 @@ const groups = [
     title: 'Legal & privacy',
     description: 'Policies, data practices, licensing, and account controls.',
     links: [
+      ['/security/', 'Security and Privacy'],
       ['/privacy-policy/', 'Privacy Policy'],
       ['/terms-of-service/', 'Terms of Service'],
       ['/app-privacy/', 'App Privacy'],

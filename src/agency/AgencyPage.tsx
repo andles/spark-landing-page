@@ -7,6 +7,7 @@ import AssistantConnectorSection from "./AssistantConnectorSection";
 import GmailOrderCaptureSection from "./GmailOrderCaptureSection";
 import AgencyCoreCapabilities from "./AgencyCoreCapabilities";
 import AgencyWhySpark from "./AgencyWhySpark";
+import DataPrivacySection from "./DataPrivacySection";
 import AgencyDeveloperSection from "./AgencyDeveloperSection";
 import AgencyIntegrationsSection from "./AgencyIntegrationsSection";
 import AgencyComparisonSection from "./AgencyComparisonSection";
@@ -69,6 +70,7 @@ export default function AgencyPage() {
         <GmailOrderCaptureSection />
         <AgencyCoreCapabilities />
         <AgencyWhySpark />
+        <DataPrivacySection />
         <AgencyDeveloperSection />
         <AgencyIntegrationsSection />
         <AgencyComparisonSection />

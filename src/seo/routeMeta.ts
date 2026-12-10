@@ -1226,6 +1226,13 @@ export const routeMeta: RouteMeta[] = [
     description: 'Help and support resources for SPARK Intelligent Inventory.',
   },
   {
+    path: '/security',
+    title: 'Security and Privacy | Spark Inventory',
+    description:
+      'How Spark Inventory protects your data: never sold, never used for advertising or AI training, encrypted in transit and at rest, and deleted when you leave.',
+    lastModified: '2026-12-10',
+  },
+  {
     path: '/privacy-policy',
     title: 'Privacy Policy | Spark Inventory',
     description: 'How SPARK Intelligent Inventory collects, uses, and protects your data.',

@@ -1,6 +1,7 @@
 import ProductProofCards from "./ProductProofCards";
 import BookACallButton from "./BookACallButton";
 import { useCtaLinks } from "./ctaLinks";
+import { privacyHighlights } from "../content/dataPrivacy";
 
 const HOME_HERO_CTA_OPTIONS = { source: "home_hero" } as const;
 
@@ -61,6 +62,16 @@ export default function AgencyHero() {
               Book a demo
             </BookACallButton>
           </div>
+          <ul aria-label="How Spark treats your data" className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#b8bfcc]">
+            {privacyHighlights.map((item) => (
+              <li key={item} className="inline-flex items-center gap-2">
+                <svg className="h-4 w-4 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
           <p className="mt-3 text-sm text-[#b8bfcc]">
             Use ChatGPT or Claude?{" "}
             <a href="/chatgpt-inventory-management/" className="font-semibold text-cyan-300 underline-offset-4 hover:underline">
