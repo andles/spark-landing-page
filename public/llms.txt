@@ -50,6 +50,8 @@
 - [EOQ calculator](https://sparkinventory.com/eoq-calculator/)
 - [Inventory turnover calculator](https://sparkinventory.com/inventory-turnover-calculator/)
 - [Days inventory outstanding calculator](https://sparkinventory.com/days-inventory-outstanding-calculator/): DIO = average inventory ÷ cost of goods sold × days, with inventory turnover and the cash conversion cycle (DIO + DSO − DPO).
+- [FIFO and LIFO calculator](https://sparkinventory.com/fifo-lifo-calculator/): Cost of goods sold and ending inventory under FIFO, LIFO and weighted average cost from beginning inventory, each purchase and units sold (periodic method).
+- [UPC barcode generator](https://sparkinventory.com/upc-barcode-generator/): Free UPC-A and EAN-13 barcode generator with check digit calculation, PNG and SVG download, drawn in the browser.
 - [Sell-through rate calculator](https://sparkinventory.com/sell-through-rate-calculator/): Sell-through rate = units sold ÷ (beginning inventory + units received) × 100, with a worked example.
 - [Weeks of supply calculator](https://sparkinventory.com/weeks-of-supply-calculator/): Weeks of supply = units on hand ÷ average weekly sales, plus days of supply and order size to a target.
 - [Markup calculator](https://sparkinventory.com/markup-calculator/): Markup % = (price − cost) ÷ cost × 100, with margin, price to a target margin, and a markup to margin chart.

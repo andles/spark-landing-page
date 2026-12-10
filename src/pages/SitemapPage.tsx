@@ -62,6 +62,8 @@ const groups = [
       ['/eoq-calculator/', 'EOQ Calculator'],
       ['/inventory-turnover-calculator/', 'Inventory Turnover Calculator'],
       ['/days-inventory-outstanding-calculator/', 'Days Inventory Outstanding Calculator'],
+      ['/fifo-lifo-calculator/', 'FIFO and LIFO Calculator'],
+      ['/upc-barcode-generator/', 'UPC Barcode Generator'],
       ['/sell-through-rate-calculator/', 'Sell-Through Rate Calculator'],
       ['/weeks-of-supply-calculator/', 'Weeks of Supply Calculator'],
       ['/markup-calculator/', 'Markup Calculator'],
