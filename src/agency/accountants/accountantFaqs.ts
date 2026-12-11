@@ -60,7 +60,7 @@ export const accountantFaqs: AccountantFaq[] = [
   {
     question: "What does Spark cost my client?",
     answer:
-      "Clients under $250K in annual revenue can run the full Spark platform free with a limited Sparki allowance. Paid plans start at $99/mo based on annual revenue, include every feature with full Sparki AI, and start with a 14-day free trial. Current bands are on the Spark pricing page.",
+      "Clients under $250K in annual revenue can run the full Spark platform free with a limited Sparki allowance. Paid plans start at $149/mo based on annual revenue, include every feature with full Sparki AI, and start with a 14-day free trial. Current bands are on the Spark pricing page.",
   },
 ];
 

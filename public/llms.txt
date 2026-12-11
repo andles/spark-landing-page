@@ -12,16 +12,16 @@
 - [Warehouse management](https://sparkinventory.com/features/warehousing/): Multi-warehouse stock, bins, transfers, and cycle counts.
 - [Mobile warehouse app](https://sparkinventory.com/features/mobile/): Receive, pick, pack, ship, count, and move stock from iPhone, iPad, or Android.
 - [Signals and automation](https://sparkinventory.com/features/signals-automation/): Spark Signal proposed actions, plain-English rules, Observe, Propose, or Autopilot modes, and Text with Sparki by text.
-- [Text with Sparki](https://sparkinventory.com/text-with-sparki/): Text Sparki, Spark Inventory's AI assistant. Ask about stock, sales, and purchase orders by SMS, get urgent alerts and daily summaries, and confirm drafted changes with a YES reply. Included on paid plans (from $99/mo) for owners and admins.
+- [Text with Sparki](https://sparkinventory.com/text-with-sparki/): Text Sparki, Spark Inventory's AI assistant. Ask about stock, sales, and purchase orders by SMS, get urgent alerts and daily summaries, and confirm drafted changes with a YES reply. Included on paid plans (from $149/mo) for owners and admins.
 - [Wholesale and supplier portals](https://sparkinventory.com/features/wholesale-suppliers/): B2B wholesale store, vendor portal, EDI, and supplier invoice matching.
 - [Integrations](https://sparkinventory.com/integrations/): Shopify, Amazon, WooCommerce, Square, Faire, Etsy, Meta, QuickBooks Online, Xero, Zoho Books, ShipStation, Flexport, EDI, Gmail, and AI assistants.
 - [Accounting and QuickBooks](https://sparkinventory.com/features/accounting/): QuickBooks Online sync for invoices, payments, and adjustments.
 - [Sparki, MCP, and AI tools](https://sparkinventory.com/features/tools-services/): The in-app AI agent and governed MCP tools for Claude, ChatGPT, and other assistants.
-- [Pricing](https://sparkinventory.com/pricing/): Revenue-based monthly plans (free under $250K annual revenue, then $99 to $1,099/mo) with every feature and unlimited users on every plan.
+- [Pricing](https://sparkinventory.com/pricing/): Revenue-based plans (free under $250K annual revenue, then $149 to $1,999/mo monthly or 30% off annually for a limited time) with every feature and unlimited users on every plan.
 
 ## Solutions
 
-- [Small business inventory software](https://sparkinventory.com/small-business-inventory-software/): Inventory software for small product businesses: stock by location, barcode scanning, per-SKU demand forecasts, and draft purchase orders. Free under $250K annual revenue; paid plans from $99 a month with all features and unlimited users. Includes a cost comparison of five tools and a buyer's checklist.
+- [Small business inventory software](https://sparkinventory.com/small-business-inventory-software/): Inventory software for small product businesses: stock by location, barcode scanning, per-SKU demand forecasts, and draft purchase orders. Free under $250K annual revenue; paid plans from $149 a month with all features and unlimited users. Includes a cost comparison of five tools and a buyer's checklist.
 - [AI inventory management](https://sparkinventory.com/ai-inventory-management/): What AI does in inventory management (per-SKU forecasts, stockout correction, safety stock from forecast error and lead times, reorder recommendations and draft purchase orders, automation you approve, plain-language questions) and six questions for evaluating AI inventory software. Shows how Spark Inventory does each part.
 - [Inventory management in ChatGPT and Claude](https://sparkinventory.com/chatgpt-inventory-management/): Spark Inventory is a plugin in ChatGPT's plugin directory and a custom connector for Claude. Ask what is running low, what to reorder and why, and have the assistant draft purchase orders you approve. Needs a Spark account; read-only or read and write access is approved by a Spark admin.
 - [Reduce stockouts and overstock](https://sparkinventory.com/reduce-stockouts-overstock/)

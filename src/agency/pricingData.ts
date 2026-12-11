@@ -1,9 +1,12 @@
 export type PricingCtaKind = 'signup' | 'contact';
-export type BillingCycle = 'monthly';
+export type BillingCycle = 'monthly' | 'annual';
+export const STANDARD_ANNUAL_DISCOUNT_PERCENT = 20;
+export const ANNUAL_DISCOUNT_PERCENT = 30;
 export type SignupPlanSlug =
   | 'free'
   | '250k_1m'
-  | '1m_5m'
+  | '1m_2m'
+  | '2m_5m'
   | '5m_10m'
   | '10m_20m'
   | '20m_40m'
@@ -12,7 +15,8 @@ export type SignupPlanSlug =
 export type RevenueBandId =
   | 'under_250k'
   | '250k_1m'
-  | '1m_5m'
+  | '1m_2m'
+  | '2m_5m'
   | '5m_10m'
   | '10m_20m'
   | '20m_40m'
@@ -24,6 +28,10 @@ export interface RevenueBand {
   shortLabel: string;
   price: string;
   numericPrice?: number;
+  annualPrice?: string;
+  annualNumericPrice?: number;
+  annualTotal?: string;
+  annualSavings?: string;
   period?: string;
   isFree?: boolean;
   popular?: boolean;
@@ -53,6 +61,37 @@ export interface ThreePlPlanCallout {
   signupNote: string;
 }
 
+export interface TrialLifecycleStep {
+  step: string;
+  timing: string;
+  title: string;
+  description: string;
+}
+
+export const trialLifecycleSteps: readonly TrialLifecycleStep[] = [
+  {
+    step: '01',
+    timing: 'Day 1',
+    title: 'Start 14 days free, no card',
+    description:
+      'Everyone drops straight into full Spark and full Sparki AI for 14 days with no credit card upfront.',
+  },
+  {
+    step: '02',
+    timing: 'Days 1 to 14',
+    title: 'Spark calculates your tier',
+    description:
+      'Connect your sales channels and Spark measures your trailing 12-month revenue band automatically.',
+  },
+  {
+    step: '03',
+    timing: 'Day 15',
+    title: 'Stay free or add a card',
+    description:
+      'Under $250K rolls onto Free ($0/mo, limited Sparki) automatically. Over $250K, add a card for your matched plan or pause cleanly.',
+  },
+] as const;
+
 export const revenueBands: readonly RevenueBand[] = [
   {
     id: 'under_250k',
@@ -60,13 +99,15 @@ export const revenueBands: readonly RevenueBand[] = [
     shortLabel: '<$250K',
     price: '$0',
     numericPrice: 0,
+    annualPrice: '$0',
+    annualNumericPrice: 0,
     period: '/mo',
     isFree: true,
     sparkiAccess: 'Limited monthly Sparki allowance',
     support: 'Community + Sparki',
     onboarding: 'Self-serve + agent import',
-    trialLabel: 'Free ongoing under $250K revenue',
-    ctaLabel: 'Start free',
+    trialLabel: '14-day full trial, then $0/mo ongoing (no card)',
+    ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
     signupPlan: 'free',
   },
@@ -74,44 +115,75 @@ export const revenueBands: readonly RevenueBand[] = [
     id: '250k_1m',
     label: '$250K - $1M',
     shortLabel: '$250K-$1M',
-    price: '$99',
-    numericPrice: 99,
+    price: '$149',
+    numericPrice: 149,
+    annualPrice: '$104',
+    annualNumericPrice: 104,
+    annualTotal: '$1,248',
+    annualSavings: '$540',
     period: '/mo',
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Email + Sparki',
-    onboarding: 'Self-serve + agent import',
-    trialLabel: '14-day free trial',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
     signupPlan: '250k_1m',
   },
   {
-    id: '1m_5m',
-    label: '$1M - $5M',
-    shortLabel: '$1M-$5M',
-    price: '$199',
-    numericPrice: 199,
+    id: '1m_2m',
+    label: '$1M - $2M',
+    shortLabel: '$1M-$2M',
+    price: '$249',
+    numericPrice: 249,
+    annualPrice: '$174',
+    annualNumericPrice: 174,
+    annualTotal: '$2,088',
+    annualSavings: '$900',
+    period: '/mo',
+    sparkiAccess: 'Full Sparki AI + Text with Sparki',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
+    ctaLabel: 'Start 14-day free trial',
+    ctaKind: 'signup',
+    signupPlan: '1m_2m',
+  },
+  {
+    id: '2m_5m',
+    label: '$2M - $5M',
+    shortLabel: '$2M-$5M',
+    price: '$399',
+    numericPrice: 399,
+    annualPrice: '$279',
+    annualNumericPrice: 279,
+    annualTotal: '$3,348',
+    annualSavings: '$1,440',
     period: '/mo',
     popular: true,
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Email + Sparki',
-    onboarding: 'Self-serve + guided check-in',
-    trialLabel: '14-day free trial',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
-    signupPlan: '1m_5m',
+    signupPlan: '2m_5m',
   },
   {
     id: '5m_10m',
     label: '$5M - $10M',
     shortLabel: '$5M-$10M',
-    price: '$349',
-    numericPrice: 349,
+    price: '$599',
+    numericPrice: 599,
+    annualPrice: '$419',
+    annualNumericPrice: 419,
+    annualTotal: '$5,028',
+    annualSavings: '$2,160',
     period: '/mo',
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Priority email + Sparki',
-    onboarding: 'Guided onboarding',
-    trialLabel: '14-day free trial',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
     signupPlan: '5m_10m',
@@ -120,13 +192,17 @@ export const revenueBands: readonly RevenueBand[] = [
     id: '10m_20m',
     label: '$10M - $20M',
     shortLabel: '$10M-$20M',
-    price: '$599',
-    numericPrice: 599,
+    price: '$1,099',
+    numericPrice: 1099,
+    annualPrice: '$769',
+    annualNumericPrice: 769,
+    annualTotal: '$9,228',
+    annualSavings: '$3,960',
     period: '/mo',
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Priority + human escalation',
-    onboarding: 'Guided implementation',
-    trialLabel: '14-day free trial',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
     signupPlan: '10m_20m',
@@ -135,13 +211,17 @@ export const revenueBands: readonly RevenueBand[] = [
     id: '20m_40m',
     label: '$20M - $40M',
     shortLabel: '$20M-$40M',
-    price: '$1,099',
-    numericPrice: 1099,
+    price: '$1,999',
+    numericPrice: 1999,
+    annualPrice: '$1,399',
+    annualNumericPrice: 1399,
+    annualTotal: '$16,788',
+    annualSavings: '$7,200',
     period: '/mo',
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Priority + human escalation',
-    onboarding: 'Guided implementation',
-    trialLabel: '14-day free trial',
+    support: 'Priority support + Sparki',
+    onboarding: 'Guided onboarding + agent import',
+    trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
     signupPlan: '20m_40m',
@@ -151,9 +231,10 @@ export const revenueBands: readonly RevenueBand[] = [
     label: '$40M+',
     shortLabel: '$40M+',
     price: "Let's talk",
+    annualPrice: "Let's talk",
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
-    support: 'Dedicated',
-    onboarding: 'Full implementation',
+    support: 'Dedicated support',
+    onboarding: 'Dedicated rollout & SLA',
     trialLabel: 'Tailored rollout and SLA',
     ctaLabel: 'Talk to our team',
     ctaKind: 'contact',
@@ -163,7 +244,7 @@ export const revenueBands: readonly RevenueBand[] = [
 
 export const freeRevenueBand: RevenueBand = revenueBands[0];
 export const paidRevenueBands: readonly RevenueBand[] = revenueBands.slice(1);
-export const DEFAULT_PAID_BAND_ID: RevenueBandId = '1m_5m';
+export const DEFAULT_PAID_BAND_ID: RevenueBandId = '2m_5m';
 
 export const includedFeatureGroups: readonly SharedFeatureGroup[] = [
   {
@@ -238,27 +319,27 @@ export const pricingFaqs = [
   {
     question: "How does Spark's revenue-based pricing work?",
     answer:
-      'Every plan includes the complete Spark Inventory platform: demand forecasting, purchasing, warehousing, mobile scanning, manufacturing BOMs, B2B wholesale, accounting sync, unlimited users, and unlimited SKUs. Instead of gating features or charging per seat, your monthly price matches your trailing 12-month revenue band, starting free under $250K.',
+      'Every paid plan includes the complete Spark Inventory platform: demand forecasting, purchasing, warehousing, mobile scanning, manufacturing BOMs, B2B wholesale, accounting sync, full API and MCP access, guided onboarding, priority support, unlimited users, and unlimited SKUs, with zero add-on modules. Your price matches your trailing 12-month revenue band, starting free under $250K.',
   },
   {
     question: 'Is the Free plan under $250K a time-limited trial?',
     answer:
-      'No. Businesses under $250K in trailing 12-month revenue can run Spark free with no time limit, including full forecasting, purchasing, warehousing, manufacturing workflows, and unlimited users. Free includes a limited monthly Sparki AI allowance in app.',
+      'No. Everyone starts with a 14-day full-access trial with no credit card required, and accounts under $250K in trailing 12-month revenue roll automatically onto the Free plan at $0/mo with no time limit. You keep full forecasting, purchasing, warehousing, manufacturing workflows, and unlimited users, with a limited monthly Sparki AI allowance in app.',
   },
   {
     question: 'What does limited Sparki mean on the Free plan?',
     answer:
-      'Free accounts get a starter monthly Sparki AI allowance for onboarding, import validation, and inventory questions inside the app. Paid plans starting at $99/mo unlock full Sparki AI usage, Spark Signal automation rules, and Text with Sparki by SMS.',
+      'Free accounts get a starter monthly Sparki AI allowance for onboarding, import validation, and inventory questions inside the app. Paid plans starting at $149/mo monthly ($104/mo billed annually with our limited-time 30% annual discount) unlock full Sparki AI usage, Spark Signal automation rules, and Text with Sparki by SMS.',
   },
   {
     question: 'How is annual revenue calculated, and what happens as we grow?',
     answer:
-      'Your band is based on trailing 12-month gross merchandise value or revenue across your connected sales channels. Plans are billed month to month and adjust cleanly as your business grows or scales seasonally, with no annual lock-in or surprise order overage charges.',
+      'During your 14-day trial, Spark calculates your trailing 12-month revenue across your connected sales channels and matches you to the right tier automatically. Plans adjust cleanly as your business grows or scales seasonally, with no surprise order overage charges.',
   },
   {
-    question: 'Do paid plans include a free trial?',
+    question: 'How does the 14-day free trial work, and do I need a credit card?',
     answer:
-      'Yes. Every self-serve paid revenue band from $250K - $1M through $20M - $40M starts with a 14-day free trial so your team can connect data and test live workflows before billing begins.',
+      'Everyone signs up and drops into 14 days of full Spark and full Sparki AI without entering a credit card. Once your 14 days are up, Spark shows your calculated plan based on trailing 12-month revenue. If you are under $250K, you continue on Free ($0/mo) automatically with no card needed. If you are at $250K or above, you add a card to keep running on your matched monthly or annual plan; otherwise your workspace pauses cleanly with zero charges.',
   },
   {
     question: 'Do you charge per user, SKU, order, integration, or warehouse?',
@@ -268,12 +349,12 @@ export const pricingFaqs = [
   {
     question: 'Is manufacturing included, or is it an add-on?',
     answer:
-      'Manufacturing is included on every plan with no separate module fee. Multi-level bills of materials, manufacturing orders, spec templates, and component availability come standard.',
+      'Manufacturing is included on every plan with zero add-on module fees. Multi-level bills of materials, manufacturing orders, spec templates, and component availability come standard alongside WMS, mobile scanning, and full API/MCP access.',
   },
   {
-    question: 'Is there an annual contract?',
+    question: 'Can I pay monthly or annually?',
     answer:
-      'No. All published plans are billed monthly with no long-term contracts, so you can change your revenue band or cancel at any time.',
+      'Yes. Pay month to month with no long-term lock-in, or choose annual billing to lock in our limited-time 30% annual discount (up from our standard 20% annual discount, starting at $104/mo billed annually for $250K to $1M).',
   },
   {
     question: 'How does pricing work for 3PLs managing multiple client accounts?',

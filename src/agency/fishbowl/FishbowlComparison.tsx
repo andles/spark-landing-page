@@ -11,7 +11,7 @@ const rows = [
     fishbowl:
       "An add-on on Growth, or included when you move up to Scale at $729 a month.",
     spark:
-      "Per-SKU forecasts, seasonal curves, and draft POs included on every plan. Free under $250K revenue; paid plans from $99 a month.",
+      "Per-SKU forecasts, seasonal curves, and draft POs included on every plan. Free under $250K revenue; paid plans from $149 a month.",
   },
   {
     category: "Users",

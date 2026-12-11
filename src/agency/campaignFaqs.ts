@@ -151,7 +151,7 @@ export const campaignFaqs: Record<CampaignKind, CampaignFaq[]> = {
     {
       question: "What are the main Fishbowl competitors?",
       answer:
-        "Common Fishbowl competitors include Spark Inventory, inFlow, Cin7, and Zoho Inventory. Spark is built around the buying decision: it forecasts demand for every SKU, weighs stock on hand and incoming purchase orders, and prepares draft purchase orders for your team to approve. Businesses under $250K in annual revenue run the full platform free (with a limited Sparki allowance), paid plans start at $99 a month by revenue band, and every plan includes unlimited users.",
+        "Common Fishbowl competitors include Spark Inventory, inFlow, Cin7, and Zoho Inventory. Spark is built around the buying decision: it forecasts demand for every SKU, weighs stock on hand and incoming purchase orders, and prepares draft purchase orders for your team to approve. Businesses under $250K in annual revenue run the full platform free (with a limited Sparki allowance), paid plans start at $149 a month by revenue band, and every plan includes unlimited users.",
     },
     {
       question: "What are some apps like Fishbowl?",
@@ -161,7 +161,7 @@ export const campaignFaqs: Record<CampaignKind, CampaignFaq[]> = {
     {
       question: "How does inFlow compare with Fishbowl?",
       answer:
-        "inFlow Inventory starts at $99 a month billed annually for 2 team members, and Fishbowl Inventory starts at $229 a month billed annually for 2 users. inFlow adds manufacturing to any plan as a package from $69 a month, and Fishbowl keeps it in Fishbowl Advanced Manufacturing, quoted from $675 a month. Fishbowl includes demand forecasting on Scale at $729 a month or as a Growth add-on, while inFlow plans list reorder points. Spark is free under $250K annual revenue and starts at $99 a month for $250K to $1M, with every feature including forecasting and manufacturing plus unlimited users on every plan.",
+        "inFlow Inventory starts at $99 a month billed annually for 2 team members, and Fishbowl Inventory starts at $229 a month billed annually for 2 users. inFlow adds manufacturing to any plan as a package from $69 a month, and Fishbowl keeps it in Fishbowl Advanced Manufacturing, quoted from $675 a month. Fishbowl includes demand forecasting on Scale at $729 a month or as a Growth add-on, while inFlow plans list reorder points. Spark is free under $250K annual revenue and starts at $149 a month for $250K to $1M, with every feature including forecasting and manufacturing plus unlimited users on every plan.",
     },
     {
       question: "What do Fishbowl Inventory reviews say?",
@@ -193,7 +193,7 @@ export const campaignFaqs: Record<CampaignKind, CampaignFaq[]> = {
     {
       question: "How much does Spark cost?",
       answer:
-        "Spark is free under $250K in annual revenue with all product features and a limited Sparki allowance. Paid monthly plans include every feature, full Sparki AI, Text with Sparki, and unlimited users, priced by annual revenue from $99/mo ($250K to $1M) and $199/mo ($1M to $5M), with a 14-day free trial.",
+        "Spark is free under $250K in annual revenue with all product features and a limited Sparki allowance. Paid plans include every feature, full Sparki AI, Text with Sparki, and unlimited users, priced by annual revenue from $149/mo ($250K to $1M) and $249/mo ($1M to $2M), with a 14-day free trial.",
     },
   ],
 };

@@ -34,7 +34,7 @@ export const smallBusinessChecklist = [
 export const smallBusinessFaqs: Faq[] = [
   {
     question: 'What is the best inventory system for a small business?',
-    answer: 'The best fit depends on what you need the system to do. Spark Inventory is built for small product businesses that need to know what to reorder: it tracks stock across locations and channels, forecasts demand for each SKU, and drafts the purchase order for you to approve. It is free under $250K annual revenue with all features and a limited Sparki allowance, and paid plans start at $99 a month with unlimited users. If you mainly need barcode stock control, inFlow is an option, and if you already run on Zoho apps, Zoho Inventory has a low entry price.',
+    answer: 'The best fit depends on what you need the system to do. Spark Inventory is built for small product businesses that need to know what to reorder: it tracks stock across locations and channels, forecasts demand for each SKU, and drafts the purchase order for you to approve. It is free under $250K annual revenue with all features and a limited Sparki allowance, and paid plans start at $149 a month with unlimited users. If you mainly need barcode stock control, inFlow is an option, and if you already run on Zoho apps, Zoho Inventory has a low entry price.',
   },
   {
     question: 'Is there free inventory software for small businesses?',
@@ -42,7 +42,7 @@ export const smallBusinessFaqs: Faq[] = [
   },
   {
     question: 'How much does inventory software cost for a small business?',
-    answer: 'Published prices run from free to several hundred dollars a month. On vendor pricing pages checked November 6, 2026, Zoho Inventory’s paid plans run $29 to $249 a month, inFlow starts at $99 a month for two team members, Fishbowl starts at $229 a month for two users, and Spark Inventory is free under $250K annual revenue with paid plans starting at $99 a month and unlimited users on every plan. Also check for required onboarding fees, per-user charges, and add-ons such as forecasting or manufacturing.',
+    answer: 'Published prices run from free to several hundred dollars a month. On vendor pricing pages checked November 6, 2026, Zoho Inventory’s paid plans run $29 to $249 a month, inFlow starts at $99 a month for two team members, Fishbowl starts at $229 a month for two users, and Spark Inventory is free under $250K annual revenue with paid plans starting at $149 a month (or 30% off annually for a limited time) and unlimited users on every plan. Also check for required onboarding fees, per-user charges, and add-ons such as forecasting or manufacturing.',
   },
   {
     question: 'Can I scan barcodes with my phone?',

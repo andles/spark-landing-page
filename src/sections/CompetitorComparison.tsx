@@ -19,7 +19,7 @@ const competitors: Competitor[] = [
     ],
     sparkAdvantages: [
       'Transparent, predictable pricing from day one',
-      'Email support from $99/mo; priority escalation at higher revenue tiers',
+      'Priority support on every paid plan (from $149/mo)',
       'AI-native platform with simpler onboarding',
     ],
   },

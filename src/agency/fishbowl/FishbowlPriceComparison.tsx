@@ -22,7 +22,7 @@ export default function FishbowlPriceComparison() {
             What does it cost to get live forecasting?
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#9da7b8] lg:text-lg">
-            Live demand forecasting is included on every Spark plan. Fishbowl includes demand forecasting on Scale or sells it as an add-on to Growth. Spark is free under $250K revenue and starts at $99/mo above that.
+            Live demand forecasting is included on every Spark plan. Fishbowl includes demand forecasting on Scale or sells it as an add-on to Growth. Spark is free under $250K revenue and starts at $149/mo above that.
           </p>
         </ScrollReveal>
 
@@ -87,8 +87,8 @@ export default function FishbowlPriceComparison() {
                     <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-emerald-300">Included</span>
                   </div>
                   <p className="mt-1 text-[11px] leading-4 text-white/35">Live inventory intelligence</p>
-                  <p className="mt-5 font-mono text-xl font-semibold tracking-tight text-cyan-200">From $99/mo</p>
-                  <p className="mt-1 text-[10px] leading-4 text-[#7f8999]">Free under $250K revenue · $199/mo at $1M-$5M · 14-day trial</p>
+                  <p className="mt-5 font-mono text-xl font-semibold tracking-tight text-cyan-200">From $149/mo</p>
+                  <p className="mt-1 text-[10px] leading-4 text-[#7f8999]">Free under $250K revenue · $249/mo at $1M-$2M · 14-day trial</p>
                   <div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-300/15 bg-emerald-300/[0.045] px-3 py-2.5">
                     <span className="text-[10px] text-white/45">Users included</span>
                     <span className="font-mono text-xs font-semibold text-emerald-300">Unlimited</span>
@@ -108,7 +108,7 @@ export default function FishbowlPriceComparison() {
               </div>
 
               <p className="mt-4 rounded-xl bg-white/[0.025] px-4 py-3 text-center text-[11px] leading-5 text-[#aeb6c3]">
-                <strong className="font-semibold text-white">Clear takeaway:</strong> Spark is free under $250K annual revenue and starts at $99/month ($250K to $1M) or $199/month ($1M to $5M) with live forecasting, manufacturing BOMs, and unlimited users. Fishbowl Growth is $429/month for 5 users with forecasting sold as an add-on, or included on Scale at $729/month.
+                <strong className="font-semibold text-white">Clear takeaway:</strong> Spark is free under $250K annual revenue and starts at $149/month ($250K to $1M) or $249/month ($1M to $2M) with live forecasting, manufacturing BOMs, and unlimited users. Fishbowl Growth is $429/month for 5 users with forecasting sold as an add-on, or included on Scale at $729/month.
               </p>
 
               <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] px-4 py-4 sm:flex-row">

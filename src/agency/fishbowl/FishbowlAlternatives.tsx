@@ -18,7 +18,7 @@ const rows = [
     category: "Starting price",
     inflow: "Lite is $99 a month billed annually, for 2 team members and 1 location.",
     fishbowl: "Essentials is $229 a month billed annually, for 2 users.",
-    spark: "Free under $250K annual revenue. Paid plans start at $99 a month ($250K to $1M) with all features and unlimited users.",
+    spark: "Free under $250K annual revenue. Paid plans start at $149 a month ($250K to $1M) with all features and unlimited users.",
   },
   {
     category: "Users",
@@ -71,7 +71,7 @@ export default function FishbowlAlternatives() {
                 Common Fishbowl competitors include Spark Inventory, inFlow, Cin7, and Zoho Inventory. Spark is built
                 around the buying decision: it forecasts demand for every SKU, weighs stock on hand and incoming purchase
                 orders against supplier lead times, and prepares draft purchase orders your team approves. Businesses under
-                $250K annual revenue run the full platform free (with a limited Sparki allowance), paid plans start at $99 a month,
+                $250K annual revenue run the full platform free (with a limited Sparki allowance), paid plans start at $149 a month,
                 and every plan includes unlimited users.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">

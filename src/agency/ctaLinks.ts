@@ -67,9 +67,13 @@ export function withSignupIntent(signupUrl: string, intent: SignupIntent): strin
 
 /**
  * Builds the destination href for a pricing revenue band, preserving attribution
- * params and forwarding `plan`, `revenue_band`, and `billing=monthly`.
+ * params and forwarding `plan`, `revenue_band`, and `billing`.
  */
-export function buildBandCtaHref(band: RevenueBand, signupUrl: string): string {
+export function buildBandCtaHref(
+  band: RevenueBand,
+  signupUrl: string,
+  billing: BillingCycle = 'monthly',
+): string {
   if (band.ctaKind === 'contact') {
     const parsed = new URL(signupUrl);
     parsed.searchParams.set('plan', band.signupPlan);
@@ -81,7 +85,7 @@ export function buildBandCtaHref(band: RevenueBand, signupUrl: string): string {
   return withSignupIntent(signupUrl, {
     plan: band.signupPlan,
     revenueBand: band.id,
-    billing: 'monthly',
+    billing,
   });
 }
 

@@ -22,7 +22,7 @@ export const homeFaqs = [
   {
     question: 'Can I start before choosing a paid plan?',
     answer:
-      'Yes. Businesses under $250K in annual revenue get the full Spark platform free (with a limited monthly Sparki allowance), including forecasting, purchasing, warehousing, and manufacturing. Above $250K, monthly plans start at $99/mo with a 14-day free trial, full Sparki AI, and Text with Sparki. Every plan includes unlimited users.',
+      'Yes. Everyone starts with a 14-day full-access free trial with no credit card required. Once you connect your sales channels, Spark calculates your trailing 12-month revenue tier automatically. After 14 days, accounts under $250K roll onto the Free plan ($0/mo with a limited monthly Sparki allowance) automatically, while accounts at $250K and above add a card for their matched plan (starting at $149/mo, or $104/mo billed annually with our limited-time 30% discount) or pause cleanly with zero charges.',
   },
   {
     question: 'Who is Spark best for?',

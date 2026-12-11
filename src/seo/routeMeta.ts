@@ -111,9 +111,9 @@ const HOME_SCHEMA: Record<string, unknown>[] = [
     offers: {
       '@type': 'AggregateOffer',
       lowPrice: '0',
-      highPrice: '749',
+      highPrice: '1999',
       priceCurrency: 'USD',
-      offerCount: '4',
+      offerCount: '7',
       url: `${SITE_URL}/pricing/`,
     },
   },
@@ -433,7 +433,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/small-business-inventory-software',
     title: 'Inventory Software for Small Business, Free to Start | Spark',
     description:
-      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free under $250K revenue, paid from $99/mo.',
+      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free under $250K revenue, paid from $149/mo.',
     lastModified: '2026-11-09',
     schema: [buildFaqPageSchema(`${SITE_URL}/small-business-inventory-software/#faq`, smallBusinessFaqs)],
   },
@@ -474,7 +474,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/pricing',
     title: 'Spark Inventory Pricing | Plans and Migration',
     description:
-      'Spark Inventory pricing: Free under $250K annual revenue, then $99 to $1,099/mo by revenue band. Every feature, unlimited users, and no SKU limits on every plan.',
+      'Spark Inventory pricing: Free under $250K annual revenue, then $149 to $1,999/mo monthly (or 30% off annually for a limited time). Every feature, unlimited users, and no SKU limits on every plan.',
     lastModified: '2026-12-09',
     schema: [
       {
@@ -486,9 +486,9 @@ export const routeMeta: RouteMeta[] = [
         offers: {
           '@type': 'AggregateOffer',
           lowPrice: '0',
-          highPrice: '1099',
+          highPrice: '1999',
           priceCurrency: 'USD',
-          offerCount: '6',
+          offerCount: '7',
           url: `${SITE_URL}/pricing/`,
         },
       },

@@ -13,7 +13,7 @@ import { smallBusinessChecklist, smallBusinessFaqs } from '../content/smallBusin
 
 const heroFacts = [
   'Free under $250K revenue',
-  'Paid plans from $99 a month',
+  'Paid plans from $149 a month',
   'All features on every plan',
   'Unlimited users, SKUs, and locations',
 ];
@@ -57,7 +57,7 @@ const capabilities = [
   {
     icon: MessageSquareText,
     title: 'Run it by text',
-    body: 'On paid plans ($99/mo and up), Sparki texts you when an item will run short and lets you approve the drafted order with a reply.',
+    body: 'On paid plans ($149/mo and up), Sparki texts you when an item will run short and lets you approve the drafted order with a reply.',
     href: '/text-with-sparki/',
     link: 'Text with Sparki',
   },
@@ -171,7 +171,7 @@ export function SmallBusinessInventoryPage() {
               ))}
             </ScrollReveal>
             <p className="mt-6 text-sm text-[#8b95a8]">
-              Over $5M in annual revenue? Monthly tiers continue at $349, $599, $1,099, and custom above $40M, with every feature and manufacturing BOMs included.{' '}
+              Over $2M in annual revenue? Monthly tiers continue at $399, $599, $1,099, $1,999, and custom above $40M (with 30% off annually for a limited time), with every feature and manufacturing BOMs included.{' '}
               <Link to="/pricing/" className="font-semibold text-cyan-200 underline-offset-4 hover:underline">See all revenue tiers.</Link>
             </p>
           </div>

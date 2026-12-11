@@ -6,8 +6,8 @@ import AgencyHeader from '../agency/AgencyHeader';
 import AgencyPricingSection from '../agency/AgencyPricingSection';
 import CapterraReview from '../agency/CapterraReview';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
-import { buildBandCtaHref, useCtaLinks } from '../agency/ctaLinks';
-import { freeRevenueBand, pricingFaqs } from '../agency/pricingData';
+import { useCtaLinks } from '../agency/ctaLinks';
+import { pricingFaqs } from '../agency/pricingData';
 import { comparisonPages } from '../agency/competitors/comparisonPages';
 import { useScrollToHashOnMount } from '../hooks/useScrollToHash';
 
@@ -24,8 +24,8 @@ const planSignals = [
   },
   {
     icon: Database,
-    title: 'Free while you build to $250K',
-    body: 'Brands under $250K in annual revenue run the full platform for $0 with a starter Sparki allowance, then move to $99/mo with full Sparki AI and SMS as they grow.',
+    title: 'No card upfront, zero surprise charges',
+    body: 'Try everything free for 14 days while Spark calculates your revenue tier. Under $250K continues at $0/mo automatically; above $250K, add a card at day 14 (monthly or 30% off annually) or pause cleanly.',
   },
 ] as const;
 
@@ -33,7 +33,6 @@ const PRICING_HERO_CTA_OPTIONS = { source: 'pricing_page' } as const;
 
 export function PricingPage() {
   const { signupUrl } = useCtaLinks(PRICING_HERO_CTA_OPTIONS);
-  const freeSignupUrl = buildBandCtaHref(freeRevenueBand, signupUrl);
   useScrollToHashOnMount();
 
   return (
@@ -51,22 +50,22 @@ export function PricingPage() {
                 className="block bg-gradient-to-r from-lime-200 via-cyan-200 to-violet-300 bg-clip-text pb-[0.1em] text-xl text-transparent sm:text-4xl"
                 style={{ fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif", fontStyle: 'italic', fontWeight: 400 }}
               >
-                Free under $250K. Every feature on every plan.
+                Start 14 days free. Free forever under $250K.
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#b8bfcc] sm:text-base sm:leading-7">
-              Businesses under $250K in annual revenue get the full Spark platform free, with a limited monthly Sparki allowance. Above $250K, monthly plans start at $99/mo and scale by annual revenue with full Sparki AI, Text with Sparki, unlimited users, and a 14-day free trial.
+              Everyone drops into a 14-day full-access trial with no credit card required. As you sync orders, Spark calculates your trailing 12-month revenue tier automatically: roll straight onto Free ($0/mo, limited Sparki) under $250K, or add a card at day 14 for your matched plan with all features included (monthly or limited-time 30% off annual).
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href={freeSignupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-lime-300 px-8 text-sm font-semibold text-[#071009] transition-all hover:scale-[1.02] hover:bg-lime-200">
-                Start free
+              <a href={signupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-lime-300 px-8 text-sm font-semibold text-[#071009] transition-all hover:scale-[1.02] hover:bg-lime-200">
+                Start 14-day free trial
               </a>
               <a href="#plans" className="hidden h-12 items-center sm:inline-flex justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-8 text-sm font-semibold transition-colors hover:bg-white/[0.08]">
                 See Revenue Tiers <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
             <div className="mx-auto mt-5 hidden max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45 sm:flex">
-              {['Free under $250K revenue', 'All features on every plan', 'Unlimited users & SKUs'].map((item) => (
+              {['14 days free, no card required', 'Free ongoing under $250K', 'Limited-time 30% off annual'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2"><CircleCheck className="h-3.5 w-3.5 text-lime-300" aria-hidden="true" />{item}</span>
               ))}
             </div>
@@ -134,7 +133,7 @@ export function PricingPage() {
             <ScrollReveal>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Pricing FAQ</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Clear answers before you start</h2>
-              <p className="mt-4 text-sm leading-7 text-[#8b95a8]">One complete platform across every revenue band, month-to-month billing, and a separate multi-client path for 3PLs.</p>
+              <p className="mt-4 text-sm leading-7 text-[#8b95a8]">One complete platform across every revenue band, monthly or annual billing (limited-time 30% off), and a separate multi-client path for 3PLs.</p>
             </ScrollReveal>
             <ScrollReveal staggerChildren={60} className="divide-y divide-white/[0.07] border-y border-white/[0.07]">
               {pricingFaqs.map((faq, index) => (

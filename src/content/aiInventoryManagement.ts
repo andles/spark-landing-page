@@ -145,7 +145,7 @@ export const aiInventoryFaqs: Faq[] = [
   {
     question: 'Is there free AI inventory management software?',
     answer:
-      'Yes. Spark Inventory is free for businesses under $250K in annual revenue, with unlimited users, full forecasting and purchasing workflows, and a limited monthly Sparki allowance, with no time limit. Paid plans start at $99 a month based on revenue and unlock full Sparki AI and Text with Sparki.',
+      'Yes. Spark Inventory is free for businesses under $250K in annual revenue, with unlimited users, full forecasting and purchasing workflows, and a limited monthly Sparki allowance, with no time limit. Paid plans start at $149 a month based on revenue and unlock full Sparki AI and Text with Sparki.',
   },
   {
     question: 'Can I manage inventory with ChatGPT or Claude?',

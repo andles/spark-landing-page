@@ -106,7 +106,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         title: 'More people and more orders at every revenue tier',
         body: 'Spark plans are sized by annual revenue, not by seats or order blocks. Add buyers, warehouse staff, and managers without moving up a tier.',
         incumbent: 'Core Standard at $349 a month includes 5 users, 6,000 sale orders a year, and 2 integrations.',
-        spark: 'At $349 a month, Spark covers $5M to $10M in annual revenue (smaller brands pay $0, $99, or $199) with unlimited users, unlimited orders, and every integration.',
+        spark: 'At $399 a month, Spark covers $2M to $5M in annual revenue (smaller brands pay $0, $149, or $249) with unlimited users, unlimited orders, and every integration.',
       },
       {
         number: '03',
@@ -143,7 +143,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     ],
     comparison: [
       { category: 'Demand forecasting', competitor: 'ForesightAI is listed as an add-on on Core Standard, Core Pro, and Omni.', spark: 'Per-SKU forecasts, seasonal curves, and a buying plan included on every plan, free under $250K revenue.', lean: 'spark' },
-      { category: 'Published price', competitor: 'Core: $349, $599, or $1,199 per month. Omni is quote-based.', spark: 'Free under $250K annual revenue; paid plans $99 to $1,099/mo by revenue band, each with a 14-day free trial.', lean: 'spark' },
+      { category: 'Published price', competitor: 'Core: $349, $599, or $1,199 per month. Omni is quote-based.', spark: 'Free under $250K annual revenue; paid plans $149 to $1,999/mo by revenue band (or 30% off annually), each with a 14-day free trial.', lean: 'spark' },
       { category: 'Users', competitor: '5, 10, or 15 users on Core plans, with more available for purchase.', spark: 'Unlimited users on every plan.', lean: 'spark' },
       { category: 'Order volume', competitor: '6,000, 24,000, or 120,000 sale orders per year on Core plans.', spark: 'Unlimited orders and SKUs on every plan; pricing scales by annual revenue band.', lean: 'spark' },
       { category: 'Integrations', competitor: '2, 4, or 6 integrations on Core plans, with more available for purchase.', spark: 'Every supported connection included on every plan, with no per-connection fee.', lean: 'spark' },
@@ -166,7 +166,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
       heroPanel: { kicker: 'CIN7 VS SPARK', title: 'What changes when you switch', badge: 'AT A GLANCE' },
       heroReasons: [
         { label: 'Forecasting', incumbent: 'ForesightAI is an add-on on Core Standard and Pro', spark: 'Forecasts and draft POs included, from the Free plan up' },
-        { label: 'At $349 a month', incumbent: 'Core Standard: 5 users and 6,000 sale orders a year', spark: 'Spark ($5M to $10M revenue): unlimited users and unlimited orders; smaller brands pay $0, $99, or $199' },
+        { label: 'At $349-$399 a month', incumbent: 'Core Standard ($349/mo): 5 users and 6,000 sale orders a year', spark: 'Spark ($2M to $5M revenue, $399/mo): unlimited users and unlimited orders; smaller brands pay $0, $149, or $249' },
         { label: 'Integrations', incumbent: '2 to 6 by plan, with more for purchase', spark: 'No per-connection fee on any plan' },
       ],
       sourceChecked: 'November 4, 2026',
@@ -503,7 +503,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         title: 'Know when to reorder, by text',
         body: 'Spark watches inventory position (on hand, open purchase orders, inbound transfers and committed sales orders) against each reorder point. Text with Sparki tells you when an item needs ordering, and you approve the drafted PO with one reply.',
         incumbent: 'Linnworks says alerts are not currently available for stock forecasting.',
-        spark: 'Live reorder alerts and Text with Sparki included on paid plans (from $99/mo).',
+        spark: 'Live reorder alerts and Text with Sparki included on paid plans (from $149/mo).',
       },
       {
         number: '03',
@@ -511,7 +511,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         title: 'A price you can see before you talk to sales',
         body: 'Spark publishes every plan. Free under $250K annual revenue, or start a 14-day trial of any paid revenue band, without a call or a quote.',
         incumbent: 'Quote-based pricing tiered by monthly orders, with overage charges. Every package has a one-off onboarding fee.',
-        spark: 'Free under $250K revenue; paid plans $99 to $1,099/mo by revenue band. No onboarding fee.',
+        spark: 'Free under $250K revenue; paid plans $149 to $1,999/mo by revenue band (or 30% off annually). No onboarding fee.',
       },
       {
         number: '04',
@@ -540,9 +540,9 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     ],
     comparison: [
       { category: 'Demand forecasting', competitor: 'Paid add-on to Linnworks Advanced; seasonality and promotions adjusted manually.', spark: 'Demand ESP per-SKU forecasts with automatic seasonality and a buying plan on every plan (free under $250K revenue).', lean: 'spark' },
-      { category: 'Reorder alerts', competitor: 'Not currently available for stock forecasting.', spark: 'Live reorder alerts on every plan; Text with Sparki included from $99/mo.', lean: 'spark' },
+      { category: 'Reorder alerts', competitor: 'Not currently available for stock forecasting.', spark: 'Live reorder alerts on every plan; Text with Sparki included from $149/mo.', lean: 'spark' },
       { category: 'Safety stock and lead times', competitor: 'Sales velocity and supplier lead times.', spark: 'Safety stock sized from forecast error and lead time variability learned from your purchase orders.', lean: 'spark' },
-      { category: 'Published price', competitor: 'Quote-based, tiered by monthly orders with overage charges.', spark: 'Free under $250K annual revenue; paid plans $99 to $1,099/mo by revenue band, each with a 14-day free trial.', lean: 'spark' },
+      { category: 'Published price', competitor: 'Quote-based, tiered by monthly orders with overage charges.', spark: 'Free under $250K annual revenue; paid plans $149 to $1,999/mo by revenue band (or 30% off annually), each with a 14-day free trial.', lean: 'spark' },
       { category: 'Getting started', competitor: 'One-off onboarding fee on every package.', spark: 'Sparki maps and validates your Linnworks exports for approval. No onboarding fee.', lean: 'spark' },
       { category: 'Wholesale and suppliers', competitor: 'Focused on ecommerce order management.', spark: 'Wholesale store, supplier portal, EDI, and supplier invoice matching.', lean: 'spark' },
       { category: 'AI', competitor: 'Spotlight AI.', spark: 'Sparki agent, Spark Signal actions, automation rules, Text with Sparki, and governed MCP.', lean: 'spark' },
@@ -562,7 +562,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
       heroPanel: { kicker: 'LINNWORKS VS SPARK', title: 'What changes when you switch', badge: 'AT A GLANCE' },
       heroReasons: [
         { label: 'Forecasting', incumbent: 'A paid add-on to Linnworks Advanced', spark: 'Demand ESP forecasts and draft POs on every plan' },
-        { label: 'Reorder alerts', incumbent: 'Not currently available for stock forecasting', spark: 'Live alerts on every plan and Text with Sparki from $99/mo' },
+        { label: 'Reorder alerts', incumbent: 'Not currently available for stock forecasting', spark: 'Live alerts on every plan and Text with Sparki from $149/mo' },
         { label: 'Pricing', incumbent: 'Quote-based, plus a one-off onboarding fee', spark: 'Published plans from $0. No onboarding fee.' },
       ],
       sourceChecked: 'October 26, 2026',
@@ -595,7 +595,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
     ],
     faqs: [
       { question: 'How hard is it to switch from Linnworks?', answer: 'Export your products, suppliers, purchase orders, and order history from Linnworks and hand them to Sparki in app, or to your own AI assistant through Spark MCP. Spark profiles the files, maps and validates the records, and shows you the proposed import. Nothing lands until you approve it, and there is no onboarding fee.' },
-      { question: 'Is forecasting included in Spark?', answer: 'Yes. Demand ESP forecasts every SKU from its own sales history, including seasonality, and builds a reorder and buying plan on every plan, starting free under $250K annual revenue. Paid plans ($99/mo and up) add full Sparki AI and Text with Sparki.' },
+      { question: 'Is forecasting included in Spark?', answer: 'Yes. Demand ESP forecasts every SKU from its own sales history, including seasonality, and builds a reorder and buying plan on every plan, starting free under $250K annual revenue. Paid plans ($149/mo and up) add full Sparki AI and Text with Sparki.' },
       { question: 'How does Spark decide when to reorder?', answer: 'Spark compares each item’s inventory position (on hand plus open purchase orders and inbound transfers, less committed sales orders) to a reorder point it recalculates per SKU and per warehouse. Safety stock comes from how far past forecasts missed and how much supplier lead times vary, at the service level you choose.' },
       { question: 'Does Spark connect to Amazon and Shopify?', answer: 'Yes. Spark connects to Shopify, Amazon, WooCommerce, Square, Faire, Etsy, and Meta shops, plus QuickBooks Online, Xero, Zoho Books, ShipStation, and Flexport, with no per-connection fee on any plan.' },
       { question: 'Does Spark charge per user?', answer: 'No. Every Spark plan, including Free under $250K annual revenue, includes unlimited users, unlimited SKUs, and unlimited warehouses.' },
@@ -650,7 +650,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
         title: 'Know when to reorder, by text',
         body: 'Spark watches on hand, open purchase orders and committed orders against every reorder point. Text with Sparki tells you when an item needs ordering, answers questions about stock from your phone, and you approve the drafted PO with one reply.',
         incumbent: 'Shopify suggests building low-stock alerts yourself in Shopify Flow.',
-        spark: 'Live reorder and stockout alerts on every plan, plus Text with Sparki on paid plans ($99/mo and up).',
+        spark: 'Live reorder and stockout alerts on every plan, plus Text with Sparki on paid plans ($149/mo and up).',
       },
       {
         number: '05',
@@ -674,9 +674,9 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
       { category: 'Suppliers', competitor: 'Cannot be exported from Stocky. Currency and terms are saved per PO, not on the supplier.', spark: 'Created from your PO history, with default terms, lead times and price books.', lean: 'spark' },
       { category: 'Demand forecasting', competitor: 'Sidekick suggestions and custom reports.', spark: 'Demand ESP per-SKU forecasts with backtested model choice, stockout correction, seasonality and A to D trust grades.', lean: 'spark' },
       { category: 'Reorder points and safety stock', competitor: 'Min and max set by hand in metafields.', spark: 'Calculated per SKU and location from forecast error and lead time variability.', lean: 'spark' },
-      { category: 'Reorder alerts', competitor: 'Build your own in Shopify Flow.', spark: 'Live alerts on every plan and Text with Sparki from $99/mo.', lean: 'spark' },
+      { category: 'Reorder alerts', competitor: 'Build your own in Shopify Flow.', spark: 'Live alerts on every plan and Text with Sparki from $149/mo.', lean: 'spark' },
       { category: 'Purchase orders, receiving and transfers', competitor: 'Native in Shopify admin at no extra cost.', spark: 'Full PO lifecycle, receiving exceptions and bin moves included on every plan.', lean: 'tradeoff' },
-      { category: 'Price', competitor: 'Included with Shopify.', spark: 'Free under $250K annual revenue; paid plans $99 to $1,099/mo by revenue band, each with a 14-day trial.', lean: 'competitor' },
+      { category: 'Price', competitor: 'Included with Shopify.', spark: 'Free under $250K annual revenue; paid plans $149 to $1,999/mo by revenue band (or 30% off annually), each with a 14-day trial.', lean: 'competitor' },
     ],
     stayReasons: [],
     switchReasons: [
@@ -729,7 +729,7 @@ export const competitorConfigs: Record<CompetitorKey, CompetitorConfig> = {
       { question: 'What should I export from Stocky?', answer: 'Export your purchase orders, including supplier, order and received dates, items, quantities and costs, using Stocky’s built-in reports. Shopify cannot import historical purchase orders and suppliers cannot be exported directly, so the purchase order export is the record of who you buy from and how long they take.' },
       { question: 'Can Spark import my Stocky purchase orders?', answer: 'Yes. Hand the export to Sparki in app, or to your own AI assistant through Spark MCP. Spark maps and validates the file, shows you the proposed import, and writes the orders as closed history once you approve. It creates the suppliers they name and measures each supplier’s real lead time, which feeds reorder points.' },
       { question: 'How is Demand ESP different from Shopify’s reorder suggestions?', answer: 'Demand ESP forecasts every SKU from its own history. It backtests several models per SKU and keeps the one that predicted best, adds back sales lost to stockouts, and handles seasonality, new items and promotions. Each forecast gets an A to D trust grade, and safety stock is sized from the forecast’s past errors.' },
-      { question: 'Which Spark plan replaces Stocky?', answer: 'Every Spark plan includes the full platform: Demand ESP forecasts, purchase orders, receiving, transfers, and bin moves. Brands under $250K annual revenue are free with a limited Sparki allowance; paid monthly plans start at $99/mo ($250K to $1M) and $199/mo ($1M to $5M) with full Sparki AI, Text with Sparki, and a 14-day free trial.' },
+      { question: 'Which Spark plan replaces Stocky?', answer: 'Every Spark plan includes the full platform: Demand ESP forecasts, purchase orders, receiving, transfers, and bin moves. Brands under $250K annual revenue are free with a limited Sparki allowance; paid plans start at $149/mo ($250K to $1M) and $249/mo ($1M to $2M) with full Sparki AI, Text with Sparki, and a 14-day free trial.' },
       { question: 'Does Spark keep Shopify stock levels in sync?', answer: 'Yes. Spark connects to Shopify, imports your products and order history, and keeps inventory levels in sync across your Shopify locations. It also connects to Amazon, WooCommerce, Square, Faire, Etsy, QuickBooks Online and Xero.' },
     ],
     ctaOptions: {

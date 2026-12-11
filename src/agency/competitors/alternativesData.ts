@@ -36,10 +36,10 @@ export const alternativeOptions: Record<AlternativeKey, AlternativeOption> = {
     key: 'spark',
     name: 'Spark Inventory',
     bestFor: 'Product businesses that want each purchase order planned from a demand forecast.',
-    pricing: 'Free under $250K annual revenue. Paid plans from $99 to $1,099 a month by revenue band.',
+    pricing: 'Free under $250K annual revenue. Paid plans from $149 to $1,999 a month monthly (or 30% off annually for a limited time).',
     users: 'Unlimited users on every plan.',
     planning: 'Per-SKU demand forecasts, seasonal curves, and draft purchase orders on every plan.',
-    note: 'Sparki, or your own AI assistant over MCP, maps and validates your import for approval, with no onboarding fee. On paid plans ($99/mo and up), text Sparki to approve a draft purchase order from your phone.',
+    note: 'Sparki, or your own AI assistant over MCP, maps and validates your import for approval, with no onboarding fee. On paid plans ($149/mo and up), text Sparki to approve a draft purchase order from your phone.',
     sourceUrl: `${SITE_URL}/pricing/`,
   },
   zoho: {

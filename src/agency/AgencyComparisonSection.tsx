@@ -50,7 +50,7 @@ const rows = [
   },
   {
     category: "Support",
-    spark: "Sparki AI help on every plan, email support from $99/mo, and priority human escalation as you scale.",
+    spark: "Sparki AI help on every plan, with guided onboarding and priority support on every paid plan (from $149/mo).",
     others: "Compare support channels, escalation options, onboarding help, and cancellation terms.",
   },
 ];
