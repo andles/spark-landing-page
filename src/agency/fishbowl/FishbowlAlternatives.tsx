@@ -18,13 +18,13 @@ const rows = [
     category: "Starting price",
     inflow: "Lite is $99 a month billed annually, for 2 team members and 1 location.",
     fishbowl: "Essentials is $229 a month billed annually, for 2 users.",
-    spark: "Free forecasting for one user. Solo is $99 a month with unlimited users.",
+    spark: "Free under $250K annual revenue. Paid plans start at $149 a month ($250K to $1M) with all features and unlimited users.",
   },
   {
     category: "Users",
     inflow: "2, 5, 10, or 20 team members by plan.",
     fishbowl: "2, 5, or 10 users on Essentials, Growth, and Scale.",
-    spark: "Unlimited users on every paid plan.",
+    spark: "Unlimited users on every plan.",
   },
   {
     category: "Demand forecasting",
@@ -36,7 +36,7 @@ const rows = [
     category: "Manufacturing",
     inflow: "A manufacturing package added to any plan, from $69 a month.",
     fishbowl: "Not in Fishbowl Inventory plans. Fishbowl Advanced Manufacturing is quoted from $675 a month.",
-    spark: "Multi-level BOMs and manufacturing orders on Scale.",
+    spark: "Multi-level BOMs and manufacturing orders included on every plan.",
   },
   {
     category: "Getting started",
@@ -70,8 +70,9 @@ export default function FishbowlAlternatives() {
               <p className="mt-3 text-base leading-7 text-[#b8bfcc]">
                 Common Fishbowl competitors include Spark Inventory, inFlow, Cin7, and Zoho Inventory. Spark is built
                 around the buying decision: it forecasts demand for every SKU, weighs stock on hand and incoming purchase
-                orders against supplier lead times, and prepares draft purchase orders your team approves. Forecasting is
-                free for one user, and every paid plan includes unlimited users.
+                orders against supplier lead times, and prepares draft purchase orders your team approves. Businesses under
+                $250K annual revenue run the full platform free (with a limited Sparki allowance), paid plans start at $149 a month,
+                and every plan includes unlimited users.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {competitorLinks.map((link) => (

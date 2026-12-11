@@ -113,9 +113,9 @@ const HOME_SCHEMA: Record<string, unknown>[] = [
     offers: {
       '@type': 'AggregateOffer',
       lowPrice: '0',
-      highPrice: '749',
+      highPrice: '1999',
       priceCurrency: 'USD',
-      offerCount: '4',
+      offerCount: '7',
       url: `${SITE_URL}/pricing/`,
     },
   },
@@ -435,7 +435,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/small-business-inventory-software',
     title: 'Inventory Software for Small Business, Free to Start | Spark',
     description:
-      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free for one user, paid from $99.',
+      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free under $250K revenue, paid from $149/mo.',
     lastModified: '2026-11-09',
     schema: [buildFaqPageSchema(`${SITE_URL}/small-business-inventory-software/#faq`, smallBusinessFaqs)],
   },
@@ -461,7 +461,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/reorder-in-chatgpt',
     title: 'Know What to Reorder in ChatGPT, Free | Spark Inventory',
     description:
-      'Ask ChatGPT what to reorder this week. Spark answers from your own sales and stock. Free for one user, no credit card.',
+      'Ask ChatGPT what to reorder this week. Spark answers from your own sales and stock. Free under $250K revenue, no credit card.',
     noindex: true,
   },
   {
@@ -476,8 +476,8 @@ export const routeMeta: RouteMeta[] = [
     path: '/pricing',
     title: 'Spark Inventory Pricing | Plans and Migration',
     description:
-      'Spark Inventory pricing: Free for one user, Solo $99/mo, Operate $349/mo, Scale $749/mo. Unlimited users on paid plans and no SKU limits.',
-    lastModified: '2026-10-19',
+      'Spark Inventory pricing: Free under $250K annual revenue, then $149 to $1,999/mo monthly (or 30% off annually for a limited time). Every feature, unlimited users, and no SKU limits on every plan.',
+    lastModified: '2026-12-09',
     schema: [
       {
         '@type': 'Product',
@@ -488,9 +488,9 @@ export const routeMeta: RouteMeta[] = [
         offers: {
           '@type': 'AggregateOffer',
           lowPrice: '0',
-          highPrice: '749',
+          highPrice: '1999',
           priceCurrency: 'USD',
-          offerCount: '4',
+          offerCount: '7',
           url: `${SITE_URL}/pricing/`,
         },
       },

@@ -37,7 +37,7 @@ export const chatgptAdFaqs: Faq[] = [
   {
     question: 'Is it really free?',
     answer:
-      'Yes. Spark has a free plan for one user, with no credit card. You create the account in the browser window that opens when you first connect from ChatGPT.',
+      'Yes. Spark is free under $250K in annual revenue, with unlimited users, all product features, and a limited monthly Sparki allowance, with no credit card. You create the account in the browser window that opens when you first connect from ChatGPT.',
   },
   {
     question: 'What data does Spark need?',

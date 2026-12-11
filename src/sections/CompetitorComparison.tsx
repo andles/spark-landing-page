@@ -19,7 +19,7 @@ const competitors: Competitor[] = [
     ],
     sparkAdvantages: [
       'Transparent, predictable pricing from day one',
-      'Email support on Operate; priority escalation on Scale',
+      'Priority support on every paid plan (from $149/mo)',
       'AI-native platform with simpler onboarding',
     ],
   },
@@ -31,7 +31,7 @@ const competitors: Competitor[] = [
       'Check coverage for your commerce and fulfillment tools',
     ],
     sparkAdvantages: [
-      'Free monthly forecasting with predictable order bands',
+      'Free under $250K revenue; every feature on every plan',
       'B2B customer and vendor portals included',
       'Full e-commerce and fulfillment stack built in',
     ],

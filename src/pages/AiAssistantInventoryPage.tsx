@@ -19,7 +19,7 @@ const CTA_OPTIONS = { source: 'chatgpt-inventory-management' } as const;
 
 // Visitors from ChatGPT ads arrive expecting "free" (Nov 2026). Say it in the
 // first screen, next to the buttons, not only in the small print.
-const heroFacts = ['Free for one user', 'No credit card', 'You choose read-only or write access'];
+const heroFacts = ['Free under $250K revenue', 'No credit card', 'You choose read-only or write access'];
 
 const primaryButton =
   'inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-8 text-sm font-semibold text-white transition-transform hover:scale-[1.02]';

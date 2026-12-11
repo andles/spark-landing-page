@@ -261,11 +261,11 @@ export function PurchaseOrderTemplatePage() {
 
           <footer className="px-6 py-20 text-center md:px-8 lg:py-24 print:hidden">
             <ScrollReveal className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free for one user</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free under $250K revenue</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Stop filling in purchase orders by hand</h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Spark forecasts every SKU and recommends what to reorder each month. Paid plans turn those into draft purchase orders you approve.</p>
               <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-2 text-left text-sm text-white/70 sm:items-center">
-                {['Free: per-SKU Demand ESP forecasts and seasonal curves', 'Free: stock-risk reports and monthly reorder recommendations', 'Solo ($99/mo): continuous forecasts, live alerts and Text with Sparki'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
+                {['Free under $250K: full platform, Demand ESP forecasts, and draft POs with starter Sparki', 'Unlimited users, SKUs, and warehouses on every plan', 'Paid (from $149/mo): full Sparki AI, Text with Sparki, and 14-day free trial'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
               </ul>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="https://app.sparkinventory.com/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-7 text-sm font-semibold">Start Free <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>

@@ -38,7 +38,7 @@ export default function FishbowlOffer() {
             Free until your Fishbowl contract ends.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-[#9da7b8] lg:text-lg">
-            The ongoing Free plan gives any operator a monthly forecast. The Fishbowl bridge goes further: run Spark alongside your current system at no charge through the end of your contract.
+            Businesses under $250K in annual revenue can already run Spark free. The Fishbowl bridge goes further: run Spark alongside your current system at no charge through the end of your contract, regardless of revenue band.
           </p>
         </ScrollReveal>
 

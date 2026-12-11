@@ -377,7 +377,7 @@ export const articleSignupUrl = (slug: string) => {
 function articleIntroCta(slug: string): string {
   return (
     '<aside class="soro-cta-intro" aria-label="Try Spark Inventory">' +
-    'Spark Inventory forecasts demand for every SKU and tells you what to reorder. Free for one user. ' +
+    'Spark Inventory forecasts demand for every SKU and tells you what to reorder. Free under $250K annual revenue. ' +
     `<a href="${esc(articleSignupUrl(slug))}">Start free</a>` +
     '</aside>'
   );
@@ -390,7 +390,7 @@ function articleEndCta(slug: string): string {
     '<p class="soro-cta-eyebrow">Put this into practice</p>' +
     '<h2 id="soro-cta-end-heading">Run these numbers on your own sales history</h2>' +
     '<p>Connect your store or accounting system, or import a spreadsheet. Spark forecasts each item from its own history, ' +
-    'flags what will run short, and recommends what to reorder and when. Free is an ongoing plan for one user, not a trial.</p>' +
+    'flags what will run short, and recommends what to reorder and when. Free under $250K annual revenue includes every feature and unlimited users, with no trial time limit.</p>' +
     '<p class="soro-cta-actions">' +
     `<a class="soro-cta-button" href="${esc(articleSignupUrl(slug))}">Start free</a>` +
     `<a class="soro-cta-secondary" href="${secondary.href}">${esc(secondary.label)}</a>` +

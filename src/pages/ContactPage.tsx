@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Mail, MapPin, User, MessageSquare } from 'lucide-react';
 import { Container, Button } from '../components';
 import { Header, Footer } from '../sections';
 import { useTheme } from '../context/theme';
 
-function ContactPageClassic() {
+function ContactPageClassic({ initialSubject }: { initialSubject: string }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
+    subject: initialSubject,
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -200,11 +200,11 @@ function ContactPageClassic() {
   );
 }
 
-function ContactPageNextGen() {
+function ContactPageNextGen({ initialSubject }: { initialSubject: string }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
+    subject: initialSubject,
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -397,5 +397,12 @@ function ContactPageNextGen() {
 
 export function ContactPage() {
   const { theme } = useTheme();
-  return theme === 'nextgen' ? <ContactPageNextGen /> : <ContactPageClassic />;
+  const [searchParams] = useSearchParams();
+  const isEnterprisePricing =
+    searchParams.get('revenue_band') === '40m_plus' || searchParams.get('plan') === '40m_plus';
+  const initialSubject = isEnterprisePricing ? 'Enterprise pricing ($40M+ annual revenue)' : '';
+
+  return theme === 'nextgen'
+    ? <ContactPageNextGen initialSubject={initialSubject} />
+    : <ContactPageClassic initialSubject={initialSubject} />;
 }

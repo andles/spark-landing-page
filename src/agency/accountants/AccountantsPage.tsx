@@ -383,7 +383,7 @@ function ManufacturingAndAdvisorySection() {
               For manufacturing clients
             </h2>
             <p className="mt-3 text-[#b8bfcc] leading-relaxed">
-              Multi-level bills of materials, manufacturing orders, and component availability on the Scale plan. Raw
+              Multi-level bills of materials, manufacturing orders, and component availability on every plan. Raw
               materials, sub-assemblies, and finished goods are tracked in the same system as the rest of the
               client's stock, so component consumption is recorded rather than estimated.
             </p>
@@ -402,8 +402,8 @@ function ManufacturingAndAdvisorySection() {
             </h2>
             <p className="mt-3 text-[#b8bfcc] leading-relaxed">
               Spark forecasts demand per SKU and recommends what to reorder and when. That gives you a concrete basis
-              for cash and purchasing conversations with clients. The free forecasting plan is an easy first step:
-              it shows dead stock, days of supply, and a monthly buying plan from the data the client already has.
+              for cash and purchasing conversations with clients. Businesses under $250K in annual revenue run the full platform free,
+              showing dead stock, days of supply, and reorder recommendations from the data the client already has.
             </p>
             <a href="/pricing/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:underline">
               See plans and pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />

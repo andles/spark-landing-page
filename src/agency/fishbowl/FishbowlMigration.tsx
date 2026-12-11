@@ -90,7 +90,7 @@ const cards = [
     description:
       "Sparki in app or your own AI assistant over MCP handles the repeatable migration work. When your operation needs judgment, the Spark team can work through it with you while you get started.",
     complaint: "Steep learning curve, and support that doesn't pick up.",
-    features: ["Free monthly forecast", "Agentic onboarding", "Talk to a human"],
+    features: ["Free under $250K revenue", "Agentic onboarding", "Talk to a human"],
   },
 ];
 

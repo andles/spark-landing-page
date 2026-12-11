@@ -14,7 +14,7 @@ import { CHATGPT_PLUGIN_URL, SPARK_MCP_URL, assistantPrompts } from "../content/
 // #claude on the assistant page (assistant_install_clicked, claude), and copying
 // the server URL below is an mcp_url_copied.
 
-const facts = ["Free for one user", "No credit card", "You approve every change"];
+const facts = ["Free under $250K revenue", "No credit card", "You approve every change"];
 
 export default function AssistantConnectorSection() {
   return (

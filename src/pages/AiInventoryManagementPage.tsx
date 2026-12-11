@@ -19,7 +19,7 @@ const primaryButton =
 const secondaryButton =
   'inline-flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-8 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]';
 
-const heroFacts = ['A forecast for every SKU', 'Draft orders you approve', 'Free for one user'];
+const heroFacts = ['A forecast for every SKU', 'Draft orders you approve', 'Free under $250K revenue'];
 
 export function AiInventoryManagementPage() {
   const { signupUrl, bookUrl } = useCtaLinks(CTA_OPTIONS);

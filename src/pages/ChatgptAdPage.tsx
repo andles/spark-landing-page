@@ -169,7 +169,7 @@ export function ChatgptAdPage() {
 function HeroFacts() {
   return (
     <>
-      <p className="mt-3 text-center text-sm text-[#9aa3b2] lg:text-left">Free for one user. No credit card.</p>
+      <p className="mt-3 text-center text-sm text-[#9aa3b2] lg:text-left">Free under $250K revenue. No credit card.</p>
       <p className="mt-1 hidden text-xs text-white/50 sm:block sm:text-center lg:text-left">{chatgptAdDataSources}.</p>
     </>
   );

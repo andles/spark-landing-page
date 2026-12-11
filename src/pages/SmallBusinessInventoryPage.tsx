@@ -6,16 +6,16 @@ import AgencyHeader from '../agency/AgencyHeader';
 import AgencyFooter from '../agency/AgencyFooter';
 import BookACallButton from '../agency/BookACallButton';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
-import { useCtaLinks } from '../agency/ctaLinks';
-import { pricingTiers } from '../agency/pricingData';
+import { buildBandCtaHref, useCtaLinks } from '../agency/ctaLinks';
+import { revenueBands } from '../agency/pricingData';
 import { ALTERNATIVES_CHECKED, alternativeOptions, type AlternativeKey } from '../agency/competitors/alternativesData';
 import { smallBusinessChecklist, smallBusinessFaqs } from '../content/smallBusiness';
 
 const heroFacts = [
-  'Free for one user',
-  'Paid plans from $99 a month',
-  'Unlimited users on paid plans',
-  'No SKU or warehouse limits',
+  'Free under $250K revenue',
+  'Paid plans from $149 a month',
+  'All features on every plan',
+  'Unlimited users, SKUs, and locations',
 ];
 
 const capabilities = [
@@ -57,7 +57,7 @@ const capabilities = [
   {
     icon: MessageSquareText,
     title: 'Run it by text',
-    body: 'From Solo up, Sparki texts you when an item will run short and lets you approve the drafted order with a reply.',
+    body: 'On paid plans ($149/mo and up), Sparki texts you when an item will run short and lets you approve the drafted order with a reply.',
     href: '/text-with-sparki/',
     link: 'Text with Sparki',
   },
@@ -134,34 +134,45 @@ export function SmallBusinessInventoryPage() {
         <section aria-labelledby="plans-heading" className="px-6 py-16 md:px-8 lg:py-24">
           <div className="mx-auto max-w-[1180px]">
             <ScrollReveal className="max-w-3xl">
-              <p className="text-sm font-semibold text-cyan-300">Grow into it</p>
-              <h2 id="plans-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Start free, upgrade when you are ready to act</h2>
-              <p className="mt-4 text-base leading-7 text-[#b8bfcc]">Free is an ongoing plan, not a trial. Paid plans include a 14-day free trial and unlimited users.</p>
+              <p className="text-sm font-semibold text-cyan-300">Priced by revenue</p>
+              <h2 id="plans-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Every feature included, free under $250K</h2>
+              <p className="mt-4 text-base leading-7 text-[#b8bfcc]">Start free under $250K annual revenue with a limited Sparki allowance, then scale by revenue with full Sparki AI and a 14-day free trial. Unlimited users on every plan.</p>
             </ScrollReveal>
             <ScrollReveal staggerChildren={80} className="mt-10 grid gap-4 md:grid-cols-3">
-              {pricingTiers.map((tier, index) => (
-                <RevealItem key={tier.name} index={index}>
+              {revenueBands.slice(0, 3).map((band, index) => (
+                <RevealItem key={band.id} index={index}>
                   <article className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-[#0a0d14] p-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">{tier.promise}</p>
-                    <h3 className="mt-3 text-xl font-semibold">{tier.name}</h3>
-                    <p className="mt-1 text-2xl font-bold">{tier.price}<span className="text-sm font-medium text-[#8b95a8]">{tier.period ?? ''}</span></p>
-                    <p className="mt-1 text-xs text-[#8b95a8]">{tier.users === 'Unlimited' ? 'Unlimited users' : tier.users}</p>
-                    <p className="mt-4 text-sm leading-6 text-[#aeb6c3]">{tier.description}</p>
-                    <ul className="mt-4 space-y-2 text-sm text-[#c9d1dc]">
-                      {tier.features.map((feature) => (
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">{band.trialLabel}</p>
+                    <h3 className="mt-3 text-xl font-semibold">{band.label} revenue</h3>
+                    <p className="mt-1 text-2xl font-bold">{band.price}<span className="text-sm font-medium text-[#8b95a8]">{band.period ?? ''}</span></p>
+                    <p className="mt-1 text-xs text-[#8b95a8]">Unlimited users, SKUs, and locations</p>
+                    <ul className="mt-4 flex-1 space-y-2 text-sm text-[#c9d1dc]">
+                      {[
+                        'Demand ESP forecasts, purchasing, warehousing, and BOMs',
+                        band.sparkiAccess,
+                        `${band.onboarding} · ${band.support}`,
+                      ].map((feature) => (
                         <li key={feature} className="flex gap-2">
                           <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
                           {feature}
                         </li>
                       ))}
                     </ul>
+                    <a
+                      href={buildBandCtaHref(band, signupUrl)}
+                      data-plan={band.signupPlan}
+                      data-revenue-band={band.id}
+                      className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full border border-white/15 px-4 text-xs font-semibold text-white transition-colors hover:border-cyan-300/45 hover:text-cyan-200"
+                    >
+                      {band.ctaLabel}
+                    </a>
                   </article>
                 </RevealItem>
               ))}
             </ScrollReveal>
             <p className="mt-6 text-sm text-[#8b95a8]">
-              Manufacturers can start Scale at $749 a month for bills of materials and production planning.{' '}
-              <Link to="/pricing/" className="font-semibold text-cyan-200 underline-offset-4 hover:underline">Compare every plan.</Link>
+              Over $2M in annual revenue? Monthly tiers continue at $399, $599, $1,099, $1,999, and custom above $40M (with 30% off annually for a limited time), with every feature and manufacturing BOMs included.{' '}
+              <Link to="/pricing/" className="font-semibold text-cyan-200 underline-offset-4 hover:underline">See all revenue tiers.</Link>
             </p>
           </div>
         </section>
