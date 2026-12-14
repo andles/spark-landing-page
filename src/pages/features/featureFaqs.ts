@@ -129,11 +129,11 @@ export const textWithSparkiFaqs: Faq[] = [
   },
   {
     question: 'Can Sparki change my data without asking?',
-    answer: 'No. On an alert, reply 1 with its code to approve the change it names. For anything Sparki drafts, it texts you a short code, and nothing happens until you reply YES with that code. Deleting, cancelling, issuing an invoice, or messaging someone outside your team always needs YES. A draft expires after 15 minutes. If the item changed before you confirmed, nothing is done.',
+    answer: 'No. On an alert, reply yes to approve the change it names, or no to dismiss it. For anything Sparki drafts, it texts you the full change, and nothing happens until you reply yes. Deleting, cancelling, issuing an invoice, or messaging someone outside your team is never done on the first yes: Sparki texts the full details and waits for another. If a reply could mean more than one item, Sparki asks which one. A draft expires after 15 minutes. If the item changed before you confirmed, nothing is done.',
   },
   {
     question: 'Which texts does Sparki send?',
-    answer: 'Urgent alerts as they happen, a morning brief at 8 AM, an evening wrap at 6 PM, and a weekly pulse on Mondays, all in your local time. You choose which ones you get, the topics you want alerts about, your quiet hours, and the most texts per day.',
+    answer: 'Urgent alerts as they happen, a morning brief at 8 AM, an evening wrap at 6 PM, and a weekly pulse on Mondays, all in your local time. You choose which ones you get, the topics you want alerts about, your quiet hours, and the most texts per day. Texts are SMS, and Sparki can also send MMS picture messages, such as a product photo or a sales chart, when you ask for one.',
   },
   {
     question: 'Who can use Text with Sparki?',

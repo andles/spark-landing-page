@@ -1,13 +1,13 @@
 // Sections for the Text with Sparki page. Message wording follows the product's own
-// SMS templates (server Areas/SmsAssistant): codes are a letter and a digit,
-// and nothing changes until the owner confirms by code (1 on an alert, YES on a draft).
+// SMS templates (server Areas/SmsAssistant): since 2026-12-01 texts carry no codes, and
+// nothing changes until the owner replies yes to that exact change.
 import ScrollReveal, { RevealItem } from '../../agency/ScrollReveal';
 
 const scheduledTexts = [
   {
     label: 'Urgent alerts',
     when: 'As they happen',
-    body: 'Alert: A7: Classic Tee, Black, M will run out before the next delivery. Reply A7 for details, 1 A7 to approve, 2 A7 to dismiss, or ask me anything.',
+    body: 'Alert: Reorder 48 Blue Mug 12oz from Kiln Co. Reply yes to approve it or no to dismiss it. Reply details for more, or ask me anything.',
   },
   {
     label: 'Morning brief',
@@ -23,6 +23,11 @@ const scheduledTexts = [
     label: 'Weekly pulse',
     when: 'Mondays at 8 AM',
     body: 'Weekly pulse: signals raised last week, what you handled by text, and what is still open.',
+  },
+  {
+    label: 'Pictures when you ask',
+    when: 'Coming soon',
+    body: 'Ask to see an item and Sparki can text back its product photo, or a small chart of how it’s selling.',
   },
 ];
 
@@ -57,19 +62,17 @@ export function SparkiScheduleSection() {
 }
 
 const replies = [
-  { text: 'A7', meaning: 'Show the details behind alert A7.' },
-  { text: '1 A7', meaning: 'Approve it.' },
-  { text: '2 A7', meaning: 'Dismiss it.' },
-  { text: 'YES B3', meaning: 'Confirm the change Sparki drafted as B3.' },
-  { text: 'NO B3', meaning: 'Skip it. Nothing changes.' },
+  { text: 'DETAILS', meaning: 'Show the details behind an alert.' },
+  { text: 'YES', meaning: 'Approve the alert, or create the change Sparki drafted.' },
+  { text: 'NO', meaning: 'Dismiss it, or skip the draft. Nothing changes.' },
   { text: 'MORE', meaning: 'Send the rest of a long answer.' },
   { text: 'NEW', meaning: 'Start a fresh conversation.' },
 ];
 
 const guardrails = [
-  { title: 'Nothing changes until you confirm', body: 'Reply 1 with an alert’s code to approve the change it names. Anything Sparki drafts for you, and anything that deletes, cancels, issues an invoice, or messages someone outside your team, runs only when you reply YES with its code.' },
-  { title: 'It checks which one you mean', body: 'When a request could match more than one item, Sparki asks before drafting anything.' },
-  { title: 'Codes expire', body: 'A drafted change has to be confirmed within 15 minutes. If the item changed in the meantime, nothing is done.' },
+  { title: 'Nothing changes until you confirm', body: 'Reply yes to an alert to approve the change it names. Anything Sparki drafts for you runs only when you reply yes to it. Anything that deletes, cancels, issues an invoice, or messages someone outside your team is never done on the first yes: Sparki texts the full details and waits for another.' },
+  { title: 'It checks which one you mean', body: 'When a request or a yes could mean more than one item, Sparki asks which one in words and changes nothing until you say.' },
+  { title: 'Drafts expire', body: 'A drafted change has to be confirmed within 15 minutes. If the item changed in the meantime, nothing is done.' },
   { title: 'Quiet hours and a daily limit', body: 'Set the hours Sparki stays quiet and the most texts it sends per day. Replies to your own texts never count against it.' },
   { title: 'Owners and admins only', body: 'Sparki answers the account owners and admins who turned it on, from the phone number they verified.' },
   { title: 'One record', body: 'Text conversations show up in Spark’s chat history, and anything drafted by text is marked that way in the Action Center.' },
@@ -84,7 +87,7 @@ export function SparkiControlSection() {
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Reply to act</p>
           <h2 id="solo-control-heading" className="mt-3 text-2xl font-semibold text-white sm:text-3xl">A few characters do the work</h2>
           <p className="mt-3 text-sm leading-7 text-[#9da8b9]">
-            Ask in plain words, or answer an alert with its code. Every item Sparki texts you has a short code, like A7.
+            Ask in plain words, or answer an alert with a word. No codes to copy.
           </p>
         </ScrollReveal>
         <div className="mt-8 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">

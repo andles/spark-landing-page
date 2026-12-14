@@ -64,7 +64,7 @@ export const youtubeVideos: Record<YouTubeVideoKey, YouTubeVideo[]> = {
     {
       youtubeId: 'pjbzNf9D6vY',
       pagePath: '/text-with-sparki',
-      name: 'Meet Spark Solo: Inventory Work by Text | Spark Inventory',
+      name: 'Meet Text with Sparki: Inventory Work by Text | Spark Inventory',
       description:
         'Your inventory work, by text. Supplier updates, purchase orders, reorder decisions, and Demand ESP signals in one conversation. Review the next move on your phone, then hand work off to Spark or your AI assistant.',
       uploadDate: '2026-10-19',
