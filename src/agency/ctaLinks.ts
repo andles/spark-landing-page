@@ -22,6 +22,22 @@ import type { SignupPlanSlug } from "./pricingData";
 export const SIGNUP_URL_BASE =
   import.meta.env.VITE_SIGNUP_URL_BASE?.trim() || "https://app.sparkinventory.com/sign-up";
 
+/**
+ * The app page that opens Messages with "Hi Sparki, I'd like to get started"
+ * typed in (a QR code on a computer), so a visitor can sign up over text.
+ */
+export const TEXT_SPARKI_URL_BASE = "https://app.sparkinventory.com/text-sparki";
+
+/**
+ * Sign-up by text ships hidden. Build with VITE_TEXT_SPARKI_SIGNUP=true once the
+ * app has SMS_SIGNUP_ENABLED on in production (carrier approval of the Text
+ * with Sparki campaign). Read at build time, so the prerendered HTML matches.
+ */
+export const TEXT_SPARKI_SIGNUP_ENABLED = import.meta.env.VITE_TEXT_SPARKI_SIGNUP?.trim() === "true";
+
+/** Attribution for a text sign-up started from the site rather than from an ad. */
+const TEXT_SPARKI_DEFAULTS: Record<string, string> = { utm_source: "website", utm_medium: "cta" };
+
 /** Attribution params preserved across the landing, booking, and signup flow. */
 const FORWARDED_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "li_fat_id", "oppref"];
 
@@ -37,6 +53,8 @@ export interface CtaLinkOptions {
 export interface CtaLinks {
   bookUrl: string;
   signupUrl: string;
+  /** The app's text-to-sign-up page. Show it only when TEXT_SPARKI_SIGNUP_ENABLED. */
+  textSparkiUrl: string;
 }
 
 export interface SignupIntent {
@@ -74,9 +92,14 @@ export function buildCtaUrls(search: string = "", opts: CtaLinkOptions = {}): Ct
   const signupQs = signupParams.toString();
   const bookUrlBase = opts.bookUrlBase?.trim() || CALENDLY_URL;
 
+  // The text page turns campaign tags into a ref code in the prefilled text, so
+  // a visit from an ad keeps the ad's tags and a plain visit is tagged as the site.
+  const textParams = new URLSearchParams(hasIncomingUtms ? params : { ...TEXT_SPARKI_DEFAULTS, ...params });
+
   return {
     bookUrl: qs ? `${bookUrlBase}?${qs}` : bookUrlBase,
     signupUrl: signupQs ? `${SIGNUP_URL_BASE}?${signupQs}` : SIGNUP_URL_BASE,
+    textSparkiUrl: `${TEXT_SPARKI_URL_BASE}?${textParams.toString()}`,
   };
 }
 

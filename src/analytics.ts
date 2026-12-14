@@ -440,13 +440,13 @@ export function captureExampleAnswerViewed(): void {
 
 // The call-to-action a clicked link stands for, if any.
 // - Calendly or /book-a-call: a demo request.
-// - The app's sign-up or Shopify trial page: a sign-up.
+// - The app's sign-up, Shopify trial or text-to-sign-up page: a sign-up.
 // - The Spark Inventory listing in ChatGPT's plugin directory: a ChatGPT install, not a sign-up yet.
 // - The "Connect Claude" button, which jumps to the connector instructions on the same page
 //   (Claude has no install link; the visitor copies the server URL, see mcp_url_copied).
 export function ctaForLink(url: URL, pageOrigin: string): { event: CtaEvent; assistant?: AssistantName } | undefined {
   if (url.hostname === 'calendly.com' || (url.origin === pageOrigin && url.pathname === '/book-a-call')) return { event: 'demo_clicked' };
-  if (url.hostname === 'app.sparkinventory.com' && ['/sign-up', '/shopify-trial'].includes(url.pathname)) return { event: 'signup_clicked' };
+  if (url.hostname === 'app.sparkinventory.com' && ['/sign-up', '/shopify-trial', '/text-sparki'].includes(url.pathname)) return { event: 'signup_clicked' };
   if (url.hostname === 'chatgpt.com' && url.pathname.startsWith('/plugins/')) return { event: 'assistant_install_clicked', assistant: 'chatgpt' };
   if (url.origin === pageOrigin && url.hash === '#claude') return { event: 'assistant_install_clicked', assistant: 'claude' };
   return undefined;
