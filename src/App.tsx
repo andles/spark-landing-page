@@ -89,6 +89,8 @@ const DeleteAccountPage = lazy(() => R.DeleteAccountPage().then((m) => ({ defaul
 const ContactPage = lazy(() => R.ContactPage().then((m) => ({ default: m.ContactPage })));
 const WholesalePriceCalculatorPage = lazy(() => R.WholesalePriceCalculatorPage().then((m) => ({ default: m.WholesalePriceCalculatorPage })));
 const PerpetualVsPeriodicInventoryPage = lazy(() => R.PerpetualVsPeriodicInventoryPage().then((m) => ({ default: m.PerpetualVsPeriodicInventoryPage })));
+const WhatIsABackorderPage = lazy(() => R.WhatIsABackorderPage().then((m) => ({ default: m.WhatIsABackorderPage })));
+const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
 const SmsProgramPage = lazy(() => R.SmsProgramPage().then((m) => ({ default: m.SmsProgramPage })));
@@ -204,6 +206,8 @@ function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/wholesale-price-calculator" element={<WholesalePriceCalculatorPage />} />
             <Route path="/perpetual-vs-periodic-inventory" element={<PerpetualVsPeriodicInventoryPage />} />
+            <Route path="/what-is-a-backorder" element={<WhatIsABackorderPage />} />
+            <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/sms-program" element={<SmsProgramPage />} />
