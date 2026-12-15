@@ -32,6 +32,8 @@ import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
+import { wholesalePriceFaqs } from '../content/wholesalePrice';
+import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
 import { barcodeFaqs } from '../content/upcBarcode';
 import { grnFaqs } from '../content/goodsReceivedNote';
@@ -1184,6 +1186,48 @@ export const routeMeta: RouteMeta[] = [
     title: 'Contact Us | Spark Inventory',
     description: 'Get in touch with the SPARK team for sales, support, or partnership questions.',
     webPageType: 'ContactPage',
+  },
+  {
+    path: '/wholesale-price-calculator',
+    title: 'Wholesale Price Calculator: From Cost or Retail Price | Spark',
+    description:
+      'Free wholesale price calculator: set a wholesale price from unit cost and target margin, or work back from retail price and the retailer margin. Keystone included.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/wholesale-price-calculator/#calculator`,
+        name: 'Wholesale Price Calculator',
+        url: `${SITE_URL}/wholesale-price-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/wholesale-price-calculator/#faq`, wholesalePriceFaqs),
+    ],
+  },
+  {
+    path: '/perpetual-vs-periodic-inventory',
+    title: 'Perpetual vs Periodic Inventory System (with Calculator) | Spark',
+    description:
+      'Perpetual vs periodic inventory systems compared: how each records stock, COGS and shrinkage, with a calculator that runs one period through both.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/perpetual-vs-periodic-inventory/#calculator`,
+        name: 'Perpetual vs Periodic Inventory Calculator',
+        url: `${SITE_URL}/perpetual-vs-periodic-inventory/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/perpetual-vs-periodic-inventory/#faq`, systemFaqs),
+    ],
   },
   {
     path: '/tools',
