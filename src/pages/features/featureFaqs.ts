@@ -114,7 +114,7 @@ export const demandForecastingFaqs: Faq[] = [
   },
   {
     question: 'Is there a free plan?',
-    answer: 'Yes. Businesses under $250K in annual revenue get the full Spark platform free (including per-SKU forecasts, purchasing, warehousing, manufacturing BOMs, and unlimited users) with a limited monthly Sparki allowance. Paid plans start at $149 a month based on annual revenue (or 30% off annually for a limited time), unlock full Sparki AI and Text with Sparki, and include a 14-day free trial.',
+    answer: 'Yes. Businesses under $150K in annual revenue get the full Spark platform free (including per-SKU forecasts, purchasing, warehousing, manufacturing BOMs, and unlimited users) with a limited monthly Sparki allowance. Paid plans start at $149 a month based on annual revenue (or 30% off annually for a limited time), unlock full Sparki AI and Text with Sparki, and include a 14-day free trial.',
   },
 ];
 

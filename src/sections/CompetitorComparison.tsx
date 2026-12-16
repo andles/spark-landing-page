@@ -31,7 +31,7 @@ const competitors: Competitor[] = [
       'Check coverage for your commerce and fulfillment tools',
     ],
     sparkAdvantages: [
-      'Free under $250K revenue; every feature on every plan',
+      'Free under $150K revenue; every feature on every plan',
       'B2B customer and vendor portals included',
       'Full e-commerce and fulfillment stack built in',
     ],

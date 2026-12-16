@@ -4,7 +4,7 @@ export const STANDARD_ANNUAL_DISCOUNT_PERCENT = 20;
 export const ANNUAL_DISCOUNT_PERCENT = 30;
 export type SignupPlanSlug =
   | 'free'
-  | '250k_1m'
+  | '150k_1m'
   | '1m_2m'
   | '2m_5m'
   | '5m_10m'
@@ -13,8 +13,8 @@ export type SignupPlanSlug =
   | '40m_plus'
   | 'custom';
 export type RevenueBandId =
-  | 'under_250k'
-  | '250k_1m'
+  | 'under_150k'
+  | '150k_1m'
   | '1m_2m'
   | '2m_5m'
   | '5m_10m'
@@ -88,15 +88,15 @@ export const trialLifecycleSteps: readonly TrialLifecycleStep[] = [
     timing: 'Day 15',
     title: 'Stay free or add a card',
     description:
-      'Under $250K rolls onto Free ($0/mo, limited Sparki) automatically. Over $250K, add a card for your matched plan or pause cleanly.',
+      'Under $150K rolls onto Free ($0/mo, limited Sparki) automatically. Over $150K, add a card for your matched plan or pause cleanly.',
   },
 ] as const;
 
 export const revenueBands: readonly RevenueBand[] = [
   {
-    id: 'under_250k',
-    label: 'Under $250K',
-    shortLabel: '<$250K',
+    id: 'under_150k',
+    label: 'Under $150K',
+    shortLabel: '<$150K',
     price: '$0',
     numericPrice: 0,
     annualPrice: '$0',
@@ -112,9 +112,9 @@ export const revenueBands: readonly RevenueBand[] = [
     signupPlan: 'free',
   },
   {
-    id: '250k_1m',
-    label: '$250K - $1M',
-    shortLabel: '$250K-$1M',
+    id: '150k_1m',
+    label: '$150K - $1M',
+    shortLabel: '$150K-$1M',
     price: '$149',
     numericPrice: 149,
     annualPrice: '$104',
@@ -128,7 +128,7 @@ export const revenueBands: readonly RevenueBand[] = [
     trialLabel: '14-day free trial · No card required',
     ctaLabel: 'Start 14-day free trial',
     ctaKind: 'signup',
-    signupPlan: '250k_1m',
+    signupPlan: '150k_1m',
   },
   {
     id: '1m_2m',
@@ -319,12 +319,12 @@ export const pricingFaqs = [
   {
     question: "How does Spark's revenue-based pricing work?",
     answer:
-      'Every paid plan includes the complete Spark Inventory platform: demand forecasting, purchasing, warehousing, mobile scanning, manufacturing BOMs, B2B wholesale, accounting sync, full API and MCP access, guided onboarding, priority support, unlimited users, and unlimited SKUs, with zero add-on modules. Your price matches your trailing 12-month revenue band, starting free under $250K.',
+      'Every paid plan includes the complete Spark Inventory platform: demand forecasting, purchasing, warehousing, mobile scanning, manufacturing BOMs, B2B wholesale, accounting sync, full API and MCP access, guided onboarding, priority support, unlimited users, and unlimited SKUs, with zero add-on modules. Your price matches your trailing 12-month revenue band, starting free under $150K.',
   },
   {
-    question: 'Is the Free plan under $250K a time-limited trial?',
+    question: 'Is the Free plan under $150K a time-limited trial?',
     answer:
-      'No. Everyone starts with a 14-day full-access trial with no credit card required, and accounts under $250K in trailing 12-month revenue roll automatically onto the Free plan at $0/mo with no time limit. You keep full forecasting, purchasing, warehousing, manufacturing workflows, and unlimited users, with a limited monthly Sparki AI allowance in app.',
+      'No. Everyone starts with a 14-day full-access trial with no credit card required, and accounts under $150K in trailing 12-month revenue roll automatically onto the Free plan at $0/mo with no time limit. You keep full forecasting, purchasing, warehousing, manufacturing workflows, and unlimited users, with a limited monthly Sparki AI allowance in app.',
   },
   {
     question: 'What does limited Sparki mean on the Free plan?',
@@ -339,7 +339,7 @@ export const pricingFaqs = [
   {
     question: 'How does the 14-day free trial work, and do I need a credit card?',
     answer:
-      'Everyone signs up and drops into 14 days of full Spark and full Sparki AI without entering a credit card. Once your 14 days are up, Spark shows your calculated plan based on trailing 12-month revenue. If you are under $250K, you continue on Free ($0/mo) automatically with no card needed. If you are at $250K or above, you add a card to keep running on your matched monthly or annual plan; otherwise your workspace pauses cleanly with zero charges.',
+      'Everyone signs up and drops into 14 days of full Spark and full Sparki AI without entering a credit card. Once your 14 days are up, Spark shows your calculated plan based on trailing 12-month revenue. If you are under $150K, you continue on Free ($0/mo) automatically with no card needed. If you are at $150K or above, you add a card to keep running on your matched monthly or annual plan; otherwise your workspace pauses cleanly with zero charges.',
   },
   {
     question: 'Do you charge per user, SKU, order, integration, or warehouse?',
@@ -354,7 +354,7 @@ export const pricingFaqs = [
   {
     question: 'Can I pay monthly or annually?',
     answer:
-      'Yes. Pay month to month with no long-term lock-in, or choose annual billing to lock in our limited-time 30% annual discount (up from our standard 20% annual discount, starting at $104/mo billed annually for $250K to $1M).',
+      'Yes. Pay month to month with no long-term lock-in, or choose annual billing to lock in our limited-time 30% annual discount (up from our standard 20% annual discount, starting at $104/mo billed annually for $150K to $1M).',
   },
   {
     question: 'How does pricing work for 3PLs managing multiple client accounts?',

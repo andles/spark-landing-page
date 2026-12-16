@@ -24,7 +24,7 @@ import pricingPageRaw from '../pages/PricingPage.tsx?raw';
 
 const ALLOWLISTED_PLANS: readonly SignupPlanSlug[] = [
   'free',
-  '250k_1m',
+  '150k_1m',
   '1m_2m',
   '2m_5m',
   '5m_10m',
@@ -37,8 +37,8 @@ const ALLOWLISTED_PLANS: readonly SignupPlanSlug[] = [
 describe('revenue-tiered pricingData', () => {
   it('defines all 8 revenue bands in ascending order with unique 1-to-1 signupPlan slugs', () => {
     expect(revenueBands.map((band) => [band.id, band.price, band.period, band.signupPlan])).toEqual([
-      ['under_250k', '$0', '/mo', 'free'],
-      ['250k_1m', '$149', '/mo', '250k_1m'],
+      ['under_150k', '$0', '/mo', 'free'],
+      ['150k_1m', '$149', '/mo', '150k_1m'],
       ['1m_2m', '$249', '/mo', '1m_2m'],
       ['2m_5m', '$399', '/mo', '2m_5m'],
       ['5m_10m', '$599', '/mo', '5m_10m'],
@@ -50,7 +50,7 @@ describe('revenue-tiered pricingData', () => {
     const signupPlans = revenueBands.map((band) => band.signupPlan);
     expect(new Set(signupPlans).size).toBe(revenueBands.length);
 
-    expect(freeRevenueBand.id).toBe('under_250k');
+    expect(freeRevenueBand.id).toBe('under_150k');
     expect(freeRevenueBand.isFree).toBe(true);
     expect(paidRevenueBands).toHaveLength(7);
     expect(DEFAULT_PAID_BAND_ID).toBe('2m_5m');
@@ -105,7 +105,7 @@ describe('revenue-tiered pricingData', () => {
       .toLowerCase();
     expect(combined).toContain('no credit card');
     expect(combined).toContain('calculates');
-    expect(combined).toContain('$250k');
+    expect(combined).toContain('$150k');
     expect(combined).toContain('pause');
   });
 });
