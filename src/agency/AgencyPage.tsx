@@ -14,7 +14,8 @@ import AgencyPricingSection from "./AgencyPricingSection";
 import AgencyFAQ from "./AgencyFAQ";
 import AgencyCTASection from "./AgencyCTASection";
 import AgencyFooter from "./AgencyFooter";
-import { YouTubeVideoSection } from "../components/YouTubeEmbed";
+import MarketingVideo from "./MarketingVideo";
+import { foundationsVideo } from "./foundationsVideo";
 import { BlogGuidesSection } from "../components/BlogGuidesSection";
 import { ARTICLE_GUIDES } from "../blog/soro";
 import { useScrollToHashOnMount } from "../hooks/useScrollToHash";
@@ -66,7 +67,16 @@ export default function AgencyPage() {
         <AgencyTrustBar />
         <AgencyStats />
         <AgentOnboardingSection />
-        <YouTubeVideoSection videoKey="foundations" />
+        <section id="foundations" aria-label={foundationsVideo.name} className="relative scroll-mt-20 bg-[#06080d] px-6 py-12 md:px-8 lg:py-16">
+          <MarketingVideo
+            className="mx-auto max-w-[900px]"
+            mp4Src={foundationsVideo.mp4Src}
+            posterSrc={foundationsVideo.posterSrc}
+            captionsSrc={foundationsVideo.captionsSrc}
+            videoLabel={foundationsVideo.name}
+            title={foundationsVideo.name}
+          />
+        </section>
         <GmailOrderCaptureSection />
         <AgencyCoreCapabilities />
         <AgencyWhySpark />
