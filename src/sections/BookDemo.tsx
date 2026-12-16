@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button, Container } from '../components';
 import { useTheme } from '../context/theme';
+import { CALENDLY_URL } from '../agency/calendly';
 
 /* ────────────────────────────────────────────
  * Shared submit handler used by every form instance
@@ -26,7 +27,7 @@ async function submitDemoForm(
     console.error('Form submission error:', error);
   }
 
-  window.open('https://calendly.com/jason-sparkinventory/30min', '_blank');
+  window.open(CALENDLY_URL, '_blank');
   setIsSubmitting(false);
 }
 

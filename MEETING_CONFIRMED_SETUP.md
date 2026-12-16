@@ -10,8 +10,8 @@ Do this once in the Calendly dashboard. It applies to every landing page variant
 because they all book through the same event.
 
 1. Calendly, go to **Event Types**.
-2. Open the event used by the site: the 30 minute meeting at
-   `calendly.com/jason-sparkinventory/30min`.
+2. Open the event used by the site: the 20 minute intro at
+   `calendly.com/andy-sparkinventory/spark-inventory-intro`.
 3. Open its settings and find the **Confirmation Page** option (it appears while
    editing the event, sometimes labeled "On confirmation" or under the booking
    page options).
