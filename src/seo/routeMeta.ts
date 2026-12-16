@@ -35,6 +35,8 @@ import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
 import { wholesalePriceFaqs } from '../content/wholesalePrice';
+import { backorderFaqs } from '../content/backorder';
+import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
 import { barcodeFaqs } from '../content/upcBarcode';
@@ -1274,6 +1276,46 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/perpetual-vs-periodic-inventory/#faq`, systemFaqs),
+    ],
+  },
+  {
+    path: '/what-is-a-backorder',
+    title: 'What Is a Backorder? Meaning, Timing and How to Manage It | Spark',
+    description:
+      'What a backorder is, what backordered means for shoppers and sellers, how long backorders take, and a free estimator for how much ships now and when the rest ships.',
+    lastModified: '2026-12-15',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/what-is-a-backorder/#calculator`,
+        name: 'Backorder Estimator',
+        url: `${SITE_URL}/what-is-a-backorder/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/what-is-a-backorder/#faq`, backorderFaqs),
+    ],
+  },
+  {
+    path: '/purchase-requisition-template',
+    title: 'Free Purchase Requisition Template (Excel, PDF) | Spark',
+    description:
+      'Free purchase requisition template and form: request items with quantities, estimated costs and a reason, get approval, then issue a purchase order. Excel and PDF.',
+    lastModified: '2026-12-15',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/purchase-requisition-template/#template`,
+        name: 'Purchase Requisition Template',
+        url: `${SITE_URL}/templates/purchase-requisition-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/purchase-requisition-template/#faq`, requisitionFaqs),
     ],
   },
   {

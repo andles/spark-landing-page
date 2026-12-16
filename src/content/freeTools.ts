@@ -40,10 +40,12 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/purchase-order-template/', label: 'Purchase order template', description: 'Excel and PDF purchase order', group: 'template' },
   { href: '/sales-order-template/', label: 'Sales order template', description: 'Excel and PDF sales order', group: 'template' },
   { href: '/packing-slip-template/', label: 'Packing slip template', description: 'Excel and PDF packing slip', group: 'template' },
+  { href: '/purchase-requisition-template/', label: 'Purchase requisition template', description: 'Excel and PDF requisition form with approval', group: 'template' },
   { href: '/goods-received-note-template/', label: 'Goods received note template', description: 'Excel and PDF GRN', group: 'template' },
   { href: '/bill-of-materials-template/', label: 'Bill of materials template', description: 'Excel BOM with cost per unit', group: 'template' },
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },
   { href: '/perpetual-vs-periodic-inventory/', label: 'Perpetual vs periodic inventory', description: 'The two systems compared, with a calculator', group: 'guide' },
+  { href: '/what-is-a-backorder/', label: 'What is a backorder?', description: 'Backorders explained, with a ship date estimator', group: 'guide' },
   { href: '/cycle-counting/', label: 'Cycle counting', description: 'Guide and cycle count planner', group: 'guide' },
   { href: '/research/stockouts-hidden-demand/', label: 'Stockout research', description: 'How much demand stockouts hide', group: 'guide' },
 ];
