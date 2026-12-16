@@ -9,6 +9,7 @@ import { buildCompetitorFaqSchema } from '../agency/competitors/competitorData';
 import { homeFaqs } from '../agency/homeFaqs';
 import { pricingFaqs } from '../agency/pricingData';
 import { toolsServicesFaqs } from '../pages/features/toolsServicesData';
+import { foundationsVideo } from '../agency/foundationsVideo';
 import { fishbowlVideo } from '../agency/fishbowl/fishbowlVideo';
 import { inventoryReorderWalkthroughTranscript } from '../content/inventoryReorderWalkthrough';
 import { eoqFaqs } from '../content/eoq';
@@ -98,6 +99,19 @@ export const MEETING_CONFIRMED_CONVERSION_SNIPPET = `<!-- Event snippet for Sign
 
 const HOME_SCHEMA: Record<string, unknown>[] = [
   {
+    '@type': 'VideoObject',
+    '@id': `${SITE_URL}/#video`,
+    name: foundationsVideo.name,
+    description: foundationsVideo.description,
+    thumbnailUrl: [`${SITE_URL}${foundationsVideo.posterSrc}`],
+    contentUrl: `${SITE_URL}${foundationsVideo.mp4Src}`,
+    uploadDate: foundationsVideo.uploadDate,
+    duration: foundationsVideo.duration,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#webpage` },
+  },
+  {
     '@type': 'SoftwareApplication',
     '@id': `${SITE_URL}/#software`,
     name: 'Spark Inventory',
@@ -144,7 +158,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'AI Inventory Management Software | Spark Inventory',
     description:
       'Spark Inventory plans every reorder, drafts purchase orders for your approval, and connects sales, warehousing, and accounting in one system.',
-    lastModified: '2026-11-30',
+    lastModified: foundationsVideo.uploadDate,
     schema: HOME_SCHEMA,
   },
   {
