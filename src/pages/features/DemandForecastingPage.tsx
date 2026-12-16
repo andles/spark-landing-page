@@ -154,7 +154,7 @@ export function DemandForecastingPage() {
       )}
       closingNote={(
         <>
-          The Free plan (under $250K annual revenue) includes the full Spark platform with a limited Sparki allowance. Paid plans start at $149/mo based on revenue (or 30% off annually for a limited time), add full Sparki AI and Text with Sparki, and include a 14-day free trial.{' '}
+          The Free plan (under $150K annual revenue) includes the full Spark platform with a limited Sparki allowance. Paid plans start at $149/mo based on revenue (or 30% off annually for a limited time), add full Sparki AI and Text with Sparki, and include a 14-day free trial.{' '}
           <Link to="/pricing/" className="font-semibold text-cyan-200 underline-offset-4 hover:underline">See pricing.</Link>
         </>
       )}

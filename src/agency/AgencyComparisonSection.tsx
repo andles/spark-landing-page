@@ -20,7 +20,7 @@ const linkClass =
 const rows = [
   {
     category: "Pricing",
-    spark: "Free under $250K annual revenue, then simple monthly tiers by revenue with unlimited users, unlimited SKUs, and every feature included.",
+    spark: "Free under $150K annual revenue, then simple monthly tiers by revenue with unlimited users, unlimited SKUs, and every feature included.",
     others: "Check user, SKU, warehouse, and connection limits, plus the cost of growing beyond them.",
   },
   {

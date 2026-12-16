@@ -105,7 +105,7 @@ describe('revenue-tiered pricingData', () => {
       .toLowerCase();
     expect(combined).toContain('no credit card');
     expect(combined).toContain('calculates');
-    expect(combined).toContain('$250k');
+    expect(combined).toContain('$150k');
     expect(combined).toContain('pause');
   });
 });

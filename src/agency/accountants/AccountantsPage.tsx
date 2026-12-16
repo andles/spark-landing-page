@@ -402,7 +402,7 @@ function ManufacturingAndAdvisorySection() {
             </h2>
             <p className="mt-3 text-[#b8bfcc] leading-relaxed">
               Spark forecasts demand per SKU and recommends what to reorder and when. That gives you a concrete basis
-              for cash and purchasing conversations with clients. Businesses under $250K in annual revenue run the full platform free,
+              for cash and purchasing conversations with clients. Businesses under $150K in annual revenue run the full platform free,
               showing dead stock, days of supply, and reorder recommendations from the data the client already has.
             </p>
             <a href="/pricing/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:underline">

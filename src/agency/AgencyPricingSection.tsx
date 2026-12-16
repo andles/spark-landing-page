@@ -130,7 +130,7 @@ function UnifiedPricingEstimatorCard({
   const displayPrice = isDiscountedPaidBand ? selectedBand.annualPrice! : selectedBand.price;
 
   const contextLabel = selectedBand.isFree
-    ? 'After your 14-day full trial · Under $250K annual revenue'
+    ? 'After your 14-day full trial · Under $150K annual revenue'
     : isContactBand
       ? 'For $40M+ annual revenue · Tailored rollout & SLA'
       : `After your 14-day free trial · ${selectedBand.label} annual revenue`;
@@ -156,7 +156,7 @@ function UnifiedPricingEstimatorCard({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-cyan-300/25 bg-cyan-300/[0.08] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-cyan-200">
-                    $0/mo ongoing under $250K
+                    $0/mo ongoing under $150K
                   </span>
                   <span className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#b8bfcc]">
                     All features on all paid plans
@@ -303,7 +303,7 @@ function UnifiedPricingEstimatorCard({
               <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
                 {[
                   'Full Spark + full Sparki AI unlocked on day one',
-                  'Stays $0/mo automatically if you are under $250K',
+                  'Stays $0/mo automatically if you are under $150K',
                   'Zero surprise charges: pauses at day 14 without a card',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[13px] leading-5 text-[#d4ded4]">
@@ -369,7 +369,7 @@ function CompactIncludedStrip() {
               All features included
             </p>
             <h3 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Included on every tier, including Free under $250K
+              Included on every tier, including Free under $150K
             </h3>
           </div>
           <Link
@@ -666,11 +666,11 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
                 className="block bg-gradient-to-r from-lime-200 via-cyan-200 to-violet-300 bg-clip-text text-transparent sm:inline"
                 style={{ fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif", fontStyle: 'italic', fontWeight: 400 }}
               >
-                Free forever under $250K.
+                Free forever under $150K.
               </span>
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#9aa3b2] sm:text-lg">
-              Everyone drops into 14 days of full Spark and Sparki AI without a credit card. Spark calculates your revenue tier automatically from your connected channels: stay $0/mo under $250K, or add a card at day 14 to keep running.
+              Everyone drops into 14 days of full Spark and Sparki AI without a credit card. Spark calculates your revenue tier automatically from your connected channels: stay $0/mo under $150K, or add a card at day 14 to keep running.
             </p>
           </ScrollReveal>
         )}

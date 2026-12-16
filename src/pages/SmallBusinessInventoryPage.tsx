@@ -12,7 +12,7 @@ import { ALTERNATIVES_CHECKED, alternativeOptions, type AlternativeKey } from '.
 import { smallBusinessChecklist, smallBusinessFaqs } from '../content/smallBusiness';
 
 const heroFacts = [
-  'Free under $250K revenue',
+  'Free under $150K revenue',
   'Paid plans from $149 a month',
   'All features on every plan',
   'Unlimited users, SKUs, and locations',
@@ -135,8 +135,8 @@ export function SmallBusinessInventoryPage() {
           <div className="mx-auto max-w-[1180px]">
             <ScrollReveal className="max-w-3xl">
               <p className="text-sm font-semibold text-cyan-300">Priced by revenue</p>
-              <h2 id="plans-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Every feature included, free under $250K</h2>
-              <p className="mt-4 text-base leading-7 text-[#b8bfcc]">Start free under $250K annual revenue with a limited Sparki allowance, then scale by revenue with full Sparki AI and a 14-day free trial. Unlimited users on every plan.</p>
+              <h2 id="plans-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Every feature included, free under $150K</h2>
+              <p className="mt-4 text-base leading-7 text-[#b8bfcc]">Start free under $150K annual revenue with a limited Sparki allowance, then scale by revenue with full Sparki AI and a 14-day free trial. Unlimited users on every plan.</p>
             </ScrollReveal>
             <ScrollReveal staggerChildren={80} className="mt-10 grid gap-4 md:grid-cols-3">
               {revenueBands.slice(0, 3).map((band, index) => (

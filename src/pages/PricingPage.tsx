@@ -25,7 +25,7 @@ const planSignals = [
   {
     icon: Database,
     title: 'No card upfront, zero surprise charges',
-    body: 'Try everything free for 14 days while Spark calculates your revenue tier. Under $250K continues at $0/mo automatically; above $250K, add a card at day 14 (monthly or 30% off annually) or pause cleanly.',
+    body: 'Try everything free for 14 days while Spark calculates your revenue tier. Under $150K continues at $0/mo automatically; above $150K, add a card at day 14 (monthly or 30% off annually) or pause cleanly.',
   },
 ] as const;
 
@@ -50,11 +50,11 @@ export function PricingPage() {
                 className="block bg-gradient-to-r from-lime-200 via-cyan-200 to-violet-300 bg-clip-text pb-[0.1em] text-xl text-transparent sm:text-4xl"
                 style={{ fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif", fontStyle: 'italic', fontWeight: 400 }}
               >
-                Start 14 days free. Free forever under $250K.
+                Start 14 days free. Free forever under $150K.
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#b8bfcc] sm:text-base sm:leading-7">
-              Everyone drops into a 14-day full-access trial with no credit card required. As you sync orders, Spark calculates your trailing 12-month revenue tier automatically: roll straight onto Free ($0/mo, limited Sparki) under $250K, or add a card at day 14 for your matched plan with all features included (monthly or limited-time 30% off annual).
+              Everyone drops into a 14-day full-access trial with no credit card required. As you sync orders, Spark calculates your trailing 12-month revenue tier automatically: roll straight onto Free ($0/mo, limited Sparki) under $150K, or add a card at day 14 for your matched plan with all features included (monthly or limited-time 30% off annual).
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={signupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-lime-300 px-8 text-sm font-semibold text-[#071009] transition-all hover:scale-[1.02] hover:bg-lime-200">
@@ -65,7 +65,7 @@ export function PricingPage() {
               </a>
             </div>
             <div className="mx-auto mt-5 hidden max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/45 sm:flex">
-              {['14 days free, no card required', 'Free ongoing under $250K', 'Limited-time 30% off annual'].map((item) => (
+              {['14 days free, no card required', 'Free ongoing under $150K', 'Limited-time 30% off annual'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2"><CircleCheck className="h-3.5 w-3.5 text-lime-300" aria-hidden="true" />{item}</span>
               ))}
             </div>
