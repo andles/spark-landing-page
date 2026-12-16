@@ -21,11 +21,10 @@
 // On sm+ it renders nothing, and the shared showcase is the only mockup.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useRef, useState, useEffect, useCallback } from "react";
+import { originalShowcase, type ShowcaseMedia } from "./showcaseMedia";
 import DashboardMockup from "./dashboard/DashboardMockup";
 
-const HERO_VIDEO_POSTER = "/media/hero-original-final-poster.webp";
-
-export default function MobileHeroShowcase() {
+export default function MobileHeroShowcase({ media = originalShowcase }: { media?: ShowcaseMedia }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -56,21 +55,24 @@ export default function MobileHeroShowcase() {
       <div className="relative rounded-xl overflow-hidden border border-white/[0.08] bg-[#0c1019] aspect-video">
         <video
           ref={videoRef}
-          poster={HERO_VIDEO_POSTER}
+          poster={media.poster}
           preload="none"
           playsInline
           controls={started}
           onEnded={() => setStarted(false)}
           className="w-full h-full object-cover"
         >
-          <source src="/media/hero-original-brand-v3.webm" type="video/webm" />
-          <source src="/media/hero-original-brand-v3.mp4" type="video/mp4" />
+          <source src={media.source + ".webm"} type="video/webm" />
+          <source src={media.source + ".mp4"} type="video/mp4" />
+          {media.captions && (
+            <track kind="captions" src={media.captions} srcLang="en" label="English" />
+          )}
         </video>
         {!started && (
           <button
             type="button"
             onClick={handlePlay}
-            aria-label="Play demo video"
+            aria-label={`Play ${media.durationSeconds}-second demo video`}
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 active:bg-black/40 transition-colors"
           >
             <span className="flex items-center justify-center w-14 h-14 rounded-full bg-black/50 border border-white/25 backdrop-blur-sm">
@@ -78,8 +80,11 @@ export default function MobileHeroShowcase() {
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            <span className="text-white text-xs font-semibold tracking-wide drop-shadow">
-              Watch the 75 second demo
+            <span className={media.captions
+              ? "absolute bottom-1.5 rounded-full bg-black/80 px-3 py-0.5 text-xs font-semibold text-white"
+              : "text-white text-xs font-semibold tracking-wide drop-shadow"
+            }>
+              Watch the {media.durationSeconds}-second demo
             </span>
           </button>
         )}

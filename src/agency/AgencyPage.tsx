@@ -14,10 +14,12 @@ import AgencyPricingSection from "./AgencyPricingSection";
 import AgencyFAQ from "./AgencyFAQ";
 import AgencyCTASection from "./AgencyCTASection";
 import AgencyFooter from "./AgencyFooter";
-import { YouTubeVideoSection } from "../components/YouTubeEmbed";
+import MarketingVideo from "./MarketingVideo";
+import { foundationsVideo } from "./foundationsVideo";
 import { BlogGuidesSection } from "../components/BlogGuidesSection";
 import { ARTICLE_GUIDES } from "../blog/soro";
 import { useScrollToHashOnMount } from "../hooks/useScrollToHash";
+import { homepageShowcase } from "./showcaseMedia";
 import MobileHeroShowcase from "./MobileHeroShowcase";
 import HeroVideoShowcase from "./HeroVideoShowcase";
 import { ArrowRight } from "lucide-react";
@@ -42,8 +44,8 @@ export default function AgencyPage() {
         <AgencyHero />
         <section aria-label="Spark product experience" className="bg-[#06080d] px-6 pb-14 lg:pb-20">
           <div className="mx-auto max-w-[1100px]">
-            <MobileHeroShowcase />
-            <HeroVideoShowcase />
+            <MobileHeroShowcase media={homepageShowcase} />
+            <HeroVideoShowcase media={homepageShowcase} />
             <div className="mt-6 flex flex-col items-start justify-between gap-5 rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">3 minute product walkthrough</p>
@@ -65,7 +67,16 @@ export default function AgencyPage() {
         <AgencyTrustBar />
         <AgencyStats />
         <AgentOnboardingSection />
-        <YouTubeVideoSection videoKey="foundations" />
+        <section id="foundations" aria-label={foundationsVideo.name} className="relative scroll-mt-20 bg-[#06080d] px-6 py-12 md:px-8 lg:py-16">
+          <MarketingVideo
+            className="mx-auto max-w-[900px]"
+            mp4Src={foundationsVideo.mp4Src}
+            posterSrc={foundationsVideo.posterSrc}
+            captionsSrc={foundationsVideo.captionsSrc}
+            videoLabel={foundationsVideo.name}
+            title={foundationsVideo.name}
+          />
+        </section>
         <GmailOrderCaptureSection />
         <AgencyCoreCapabilities />
         <AgencyWhySpark />

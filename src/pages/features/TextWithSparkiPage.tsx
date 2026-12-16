@@ -16,11 +16,11 @@ const features = [
   },
   {
     title: 'Confirm With One Reply',
-    description: 'Every drafted change comes with a short code. Reply YES with the code to create it, or NO to skip it.',
+    description: 'Sparki shows each drafted change in full. Reply yes to create it, or no to skip it.',
   },
   {
     title: 'Urgent Alerts',
-    description: 'The signals that need you now arrive by text, with a code to see the details, approve, or dismiss. Open items get one reminder.',
+    description: 'The signals that need you now arrive by text. Reply details to see more, yes to approve, or no to dismiss. Open items get one reminder.',
   },
   {
     title: 'Morning Brief and Evening Wrap',
@@ -50,7 +50,7 @@ export function TextWithSparkiPage() {
       title="Text with Sparki"
       heroOutcome="Run Your Inventory by Text"
       subtitle="Spark Inventory’s AI assistant, by text"
-      description="Text Sparki, Spark Inventory’s AI assistant, a question and get the answer. Get urgent alerts and a daily brief. Draft a purchase order from the parking lot and confirm it with one reply. Nothing changes until you confirm it with its code."
+      description="Text Sparki, Spark Inventory’s AI assistant, a question and get the answer. Get urgent alerts and a daily brief. Draft a purchase order from the parking lot and confirm it with one reply. Nothing changes until you confirm it."
       capabilityLabel="your inventory by text"
       icon={MessageSquareText}
       gradientFrom="from-cyan-500"
@@ -82,7 +82,7 @@ export function TextWithSparkiPage() {
       ctaSource="text-with-sparki"
       prevCategory={{ name: 'Signals & Automation', href: '/features/signals-automation/' }}
       nextCategory={{ name: 'Mobile App', href: '/features/mobile/' }}
-      closingNote={<>Text with Sparki is included on paid plans (from $149 a month) for account owners and admins with a US mobile number. See the <a href="/sms-program/" className="underline hover:text-white">SMS program terms</a>.</>}
+      closingNote={<>Text with Sparki is included on paid plans (from $149 a month) for account owners and admins with a US mobile number. See the <a href="/sms-program/" className="underline hover:text-white">SMS and MMS program terms</a>.</>}
     />
   );
 }

@@ -4,6 +4,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { VariantProvider } from './context/VariantContext';
 import { useVariant } from './context/variant';
 import { routeImports } from './routePreload';
+// Include the feature in the inline styles for the prerendered first paint.
+import './blog/blogUpdate.css';
 
 // Every page, including the default homepage, is lazy-loaded so an inner-page
 // visit does not download the much larger homepage experience.
@@ -66,6 +68,8 @@ const LeadTimeCalculatorPage = lazy(() => R.LeadTimeCalculatorPage().then((m) =>
 const SalesOrderTemplatePage = lazy(() => R.SalesOrderTemplatePage().then((m) => ({ default: m.SalesOrderTemplatePage })));
 const FillRateCalculatorPage = lazy(() => R.FillRateCalculatorPage().then((m) => ({ default: m.FillRateCalculatorPage })));
 const StockToSalesRatioCalculatorPage = lazy(() => R.StockToSalesRatioCalculatorPage().then((m) => ({ default: m.StockToSalesRatioCalculatorPage })));
+const UpcBarcodeGeneratorPage = lazy(() => R.UpcBarcodeGeneratorPage().then((m) => ({ default: m.UpcBarcodeGeneratorPage })));
+const FifoLifoCalculatorPage = lazy(() => R.FifoLifoCalculatorPage().then((m) => ({ default: m.FifoLifoCalculatorPage })));
 const DaysInventoryOutstandingCalculatorPage = lazy(() => R.DaysInventoryOutstandingCalculatorPage().then((m) => ({ default: m.DaysInventoryOutstandingCalculatorPage })));
 const InventoryWriteOffCalculatorPage = lazy(() => R.InventoryWriteOffCalculatorPage().then((m) => ({ default: m.InventoryWriteOffCalculatorPage })));
 const GoodsReceivedNoteTemplatePage = lazy(() => R.GoodsReceivedNoteTemplatePage().then((m) => ({ default: m.GoodsReceivedNoteTemplatePage })));
@@ -85,6 +89,9 @@ const ConnectAssistantPage = lazy(() => R.ConnectAssistantPage().then((m) => ({ 
 const SupportPage = lazy(() => R.SupportPage().then((m) => ({ default: m.SupportPage })));
 const DeleteAccountPage = lazy(() => R.DeleteAccountPage().then((m) => ({ default: m.DeleteAccountPage })));
 const ContactPage = lazy(() => R.ContactPage().then((m) => ({ default: m.ContactPage })));
+const WholesalePriceCalculatorPage = lazy(() => R.WholesalePriceCalculatorPage().then((m) => ({ default: m.WholesalePriceCalculatorPage })));
+const PerpetualVsPeriodicInventoryPage = lazy(() => R.PerpetualVsPeriodicInventoryPage().then((m) => ({ default: m.PerpetualVsPeriodicInventoryPage })));
+const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
 const SmsProgramPage = lazy(() => R.SmsProgramPage().then((m) => ({ default: m.SmsProgramPage })));
 const ChewOnThisWebinarPage = lazy(R.ChewOnThisWebinarPage);
@@ -155,6 +162,7 @@ function App() {
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/whats-new-in-spark" element={<BlogPage productUpdate />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/what-is-inventory-management" element={<InventoryManagementGuidePage />} />
             <Route path="/reorder-point-calculator" element={<ReorderPointCalculatorPage />} />
@@ -178,6 +186,8 @@ function App() {
             <Route path="/sales-order-template" element={<SalesOrderTemplatePage />} />
             <Route path="/fill-rate-calculator" element={<FillRateCalculatorPage />} />
             <Route path="/stock-to-sales-ratio-calculator" element={<StockToSalesRatioCalculatorPage />} />
+            <Route path="/upc-barcode-generator" element={<UpcBarcodeGeneratorPage />} />
+            <Route path="/fifo-lifo-calculator" element={<FifoLifoCalculatorPage />} />
             <Route path="/days-inventory-outstanding-calculator" element={<DaysInventoryOutstandingCalculatorPage />} />
             <Route path="/inventory-write-off-calculator" element={<InventoryWriteOffCalculatorPage />} />
             <Route path="/goods-received-note-template" element={<GoodsReceivedNoteTemplatePage />} />
@@ -195,6 +205,9 @@ function App() {
             <Route path="/support" element={<SupportPage />} />
             <Route path="/delete-account" element={<DeleteAccountPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/wholesale-price-calculator" element={<WholesalePriceCalculatorPage />} />
+            <Route path="/perpetual-vs-periodic-inventory" element={<PerpetualVsPeriodicInventoryPage />} />
+            <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/sms-program" element={<SmsProgramPage />} />
             <Route path="/chew-on-this-webinar" element={<ChewOnThisWebinarPage />} />

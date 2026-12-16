@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { updatePath, whatsNew } from '../blog/whatsNew';
 import { buildFaqSchema } from '../agency/campaignFaqs';
 import { buildAccountantFaqSchema } from '../agency/accountants/accountantFaqs';
 import { buildCharityFaqSchema } from '../agency/charity/charityFaqs';
@@ -8,6 +9,7 @@ import { buildCompetitorFaqSchema } from '../agency/competitors/competitorData';
 import { homeFaqs } from '../agency/homeFaqs';
 import { pricingFaqs } from '../agency/pricingData';
 import { toolsServicesFaqs } from '../pages/features/toolsServicesData';
+import { foundationsVideo } from '../agency/foundationsVideo';
 import { fishbowlVideo } from '../agency/fishbowl/fishbowlVideo';
 import { inventoryReorderWalkthroughTranscript } from '../content/inventoryReorderWalkthrough';
 import { eoqFaqs } from '../content/eoq';
@@ -32,6 +34,10 @@ import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
+import { wholesalePriceFaqs } from '../content/wholesalePrice';
+import { systemFaqs } from '../content/perpetualPeriodic';
+import { costingFaqs } from '../content/fifoLifo';
+import { barcodeFaqs } from '../content/upcBarcode';
 import { grnFaqs } from '../content/goodsReceivedNote';
 import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
@@ -56,6 +62,8 @@ import {
 export const SITE_URL = 'https://sparkinventory.com';
 
 export interface RouteMeta {
+  socialImage?: { path: string; width: number; height: number; alt: string };
+  socialType?: 'website' | 'article';
   path: string;
   title: string;
   description: string;
@@ -90,6 +98,19 @@ export const MEETING_CONFIRMED_CONVERSION_SNIPPET = `<!-- Event snippet for Sign
 </script>`;
 
 const HOME_SCHEMA: Record<string, unknown>[] = [
+  {
+    '@type': 'VideoObject',
+    '@id': `${SITE_URL}/#video`,
+    name: foundationsVideo.name,
+    description: foundationsVideo.description,
+    thumbnailUrl: [`${SITE_URL}${foundationsVideo.posterSrc}`],
+    contentUrl: `${SITE_URL}${foundationsVideo.mp4Src}`,
+    uploadDate: foundationsVideo.uploadDate,
+    duration: foundationsVideo.duration,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#webpage` },
+  },
   {
     '@type': 'SoftwareApplication',
     '@id': `${SITE_URL}/#software`,
@@ -137,7 +158,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'AI Inventory Management Software | Spark Inventory',
     description:
       'Spark Inventory plans every reorder, drafts purchase orders for your approval, and connects sales, warehousing, and accounting in one system.',
-    lastModified: '2026-11-30',
+    lastModified: foundationsVideo.uploadDate,
     schema: HOME_SCHEMA,
   },
   {
@@ -513,11 +534,41 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/blog',
-    title: 'Inventory Management Blog | Spark Inventory',
-    description:
-      'Practical guides to demand planning, purchasing, multichannel inventory, stockouts, overstock, and smarter inventory operations from Spark.',
-    lastModified: '2026-08-27',
+    title: 'Inventory Operations Blog | Spark Inventory',
+    description: 'What’s new in Spark Inventory, plus practical guides to demand planning, purchasing and multichannel inventory operations.',
+    lastModified: whatsNew.date,
     webPageType: 'CollectionPage',
+  },
+  {
+    path: updatePath.slice(0, -1),
+    title: whatsNew.title,
+    description: whatsNew.description,
+    lastModified: whatsNew.date,
+    socialType: 'article',
+    socialImage: {
+      path: whatsNew.poster, width: 1920, height: 1080,
+      alt: 'What’s new in Spark? Sparki recommends ordering 240 cans of Yuzu Fizz by Tuesday.',
+    },
+    schema: [
+      {
+        '@type': 'BlogPosting', '@id': SITE_URL + updatePath + '#article',
+        headline: 'Big sale next week. Enough stock?',
+        description: whatsNew.description, url: SITE_URL + updatePath,
+        mainEntityOfPage: SITE_URL + updatePath,
+        datePublished: whatsNew.date, dateModified: whatsNew.date,
+        image: SITE_URL + whatsNew.poster,
+        author: { '@type': 'Organization', name: 'Spark Inventory', url: SITE_URL + '/' },
+        publisher: { '@id': SITE_URL + '/#organization' },
+        isPartOf: { '@type': 'Blog', url: SITE_URL + '/blog/' },
+        video: { '@id': SITE_URL + updatePath + '#video' },
+      },
+      {
+        '@type': 'VideoObject', '@id': SITE_URL + updatePath + '#video',
+        name: whatsNew.title, description: whatsNew.description,
+        thumbnailUrl: SITE_URL + whatsNew.poster, contentUrl: SITE_URL + whatsNew.video,
+        duration: 'PT1M4S', uploadDate: whatsNew.date,
+      },
+    ],
   },
   {
     path: '/what-is-inventory-management',
@@ -939,6 +990,48 @@ export const routeMeta: RouteMeta[] = [
     ],
   },
   {
+    path: '/fifo-lifo-calculator',
+    title: 'FIFO and LIFO Calculator, with Weighted Average Cost | Spark',
+    description:
+      'Free FIFO and LIFO calculator: cost of goods sold and ending inventory under FIFO, LIFO and weighted average from your purchases and units sold, with the method explained.',
+    lastModified: '2026-12-09',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/fifo-lifo-calculator/#calculator`,
+        name: 'FIFO and LIFO Calculator',
+        url: `${SITE_URL}/fifo-lifo-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/fifo-lifo-calculator/#faq`, costingFaqs),
+    ],
+  },
+  {
+    path: '/upc-barcode-generator',
+    title: 'Free UPC Barcode Generator (UPC-A and EAN-13) | Spark',
+    description:
+      'Free UPC barcode generator: type a UPC or EAN number, get the check digit and a scannable UPC-A or EAN-13 barcode to download as PNG or SVG. No watermark.',
+    lastModified: '2026-12-09',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/upc-barcode-generator/#calculator`,
+        name: 'UPC Barcode Generator',
+        url: `${SITE_URL}/upc-barcode-generator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/upc-barcode-generator/#faq`, barcodeFaqs),
+    ],
+  },
+  {
     path: '/days-inventory-outstanding-calculator',
     title: 'Days Inventory Outstanding (DIO) Calculator and Formula | Spark',
     description:
@@ -1140,6 +1233,56 @@ export const routeMeta: RouteMeta[] = [
     title: 'Contact Us | Spark Inventory',
     description: 'Get in touch with the SPARK team for sales, support, or partnership questions.',
     webPageType: 'ContactPage',
+  },
+  {
+    path: '/wholesale-price-calculator',
+    title: 'Wholesale Price Calculator: From Cost or Retail Price | Spark',
+    description:
+      'Free wholesale price calculator: set a wholesale price from unit cost and target margin, or work back from retail price and the retailer margin. Keystone included.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/wholesale-price-calculator/#calculator`,
+        name: 'Wholesale Price Calculator',
+        url: `${SITE_URL}/wholesale-price-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/wholesale-price-calculator/#faq`, wholesalePriceFaqs),
+    ],
+  },
+  {
+    path: '/perpetual-vs-periodic-inventory',
+    title: 'Perpetual vs Periodic Inventory System (with Calculator) | Spark',
+    description:
+      'Perpetual vs periodic inventory systems compared: how each records stock, COGS and shrinkage, with a calculator that runs one period through both.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/perpetual-vs-periodic-inventory/#calculator`,
+        name: 'Perpetual vs Periodic Inventory Calculator',
+        url: `${SITE_URL}/perpetual-vs-periodic-inventory/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/perpetual-vs-periodic-inventory/#faq`, systemFaqs),
+    ],
+  },
+  {
+    path: '/tools',
+    title: 'Free Inventory Tools: Calculators and Templates | Spark',
+    description:
+      'Free inventory calculators and templates: reorder point, safety stock, EOQ, turnover, DIO, FIFO and LIFO, UPC barcodes, purchase orders, packing slips and more.',
+    lastModified: '2026-12-10',
+    webPageType: 'CollectionPage',
   },
   {
     path: '/sitemap',

@@ -133,7 +133,7 @@ export function DemandForecastingPage() {
                 <MessageSquareText className="h-6 w-6 text-cyan-300" aria-hidden="true" />
                 <h2 id="sparki-heading" className="mt-4 text-2xl font-semibold text-white">Act on the forecast by text</h2>
                 <p className="mt-3 text-sm leading-7 text-[#9da8b9]">
-                  When the forecast says an item will run short, Sparki can text you the alert and the drafted purchase order. Reply YES with its code to create it. Text with Sparki is included on paid plans (from $149/mo).
+                  When the forecast says an item will run short, Sparki can text you the alert and the drafted purchase order. Reply yes to create it. Text with Sparki is included on paid plans (from $149/mo).
                 </p>
                 <Link to="/text-with-sparki/" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-100">See Text with Sparki <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>

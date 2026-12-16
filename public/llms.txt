@@ -43,6 +43,7 @@
 
 ## Learn
 
+- [Free inventory tools](https://sparkinventory.com/tools/): Every free Spark calculator and template in one place.
 - [Inventory reorder walkthrough](https://sparkinventory.com/inventory-reorder-walkthrough/)
 - [What is inventory management?](https://sparkinventory.com/what-is-inventory-management/)
 - [Reorder point formula and calculator](https://sparkinventory.com/reorder-point-calculator/): Reorder point = (average daily demand × average lead time) + safety stock, with a worked example, three safety stock methods, and a free calculator.
@@ -50,6 +51,8 @@
 - [EOQ calculator](https://sparkinventory.com/eoq-calculator/)
 - [Inventory turnover calculator](https://sparkinventory.com/inventory-turnover-calculator/)
 - [Days inventory outstanding calculator](https://sparkinventory.com/days-inventory-outstanding-calculator/): DIO = average inventory ÷ cost of goods sold × days, with inventory turnover and the cash conversion cycle (DIO + DSO − DPO).
+- [FIFO and LIFO calculator](https://sparkinventory.com/fifo-lifo-calculator/): Cost of goods sold and ending inventory under FIFO, LIFO and weighted average cost from beginning inventory, each purchase and units sold (periodic method).
+- [UPC barcode generator](https://sparkinventory.com/upc-barcode-generator/): Free UPC-A and EAN-13 barcode generator with check digit calculation, PNG and SVG download, drawn in the browser.
 - [Sell-through rate calculator](https://sparkinventory.com/sell-through-rate-calculator/): Sell-through rate = units sold ÷ (beginning inventory + units received) × 100, with a worked example.
 - [Weeks of supply calculator](https://sparkinventory.com/weeks-of-supply-calculator/): Weeks of supply = units on hand ÷ average weekly sales, plus days of supply and order size to a target.
 - [Markup calculator](https://sparkinventory.com/markup-calculator/): Markup % = (price − cost) ÷ cost × 100, with margin, price to a target margin, and a markup to margin chart.
@@ -62,6 +65,8 @@
 - [Fill rate calculator](https://sparkinventory.com/fill-rate-calculator/): Unit, line and order fill rate = shipped complete on the first shipment ÷ ordered × 100, side by side, with how fill rate differs from service level.
 - [Stock to sales ratio calculator](https://sparkinventory.com/stock-to-sales-ratio-calculator/): Stock-to-sales = beginning-of-month inventory ÷ monthly sales; inventory-to-sales = average inventory ÷ monthly sales, plus planned beginning-of-month stock from a target ratio.
 - [Inventory write-off calculator](https://sparkinventory.com/inventory-write-off-calculator/): Write-off = units × unit cost; write-down to net realizable value = units × (cost − (selling price − costs to sell)), with the journal entry and five reasons stock gets written off.
+- [Wholesale price calculator](https://sparkinventory.com/wholesale-price-calculator/): Wholesale price = cost ÷ (1 − margin); retail = wholesale ÷ (1 − retailer margin), or work back from MSRP.
+- [Perpetual vs periodic inventory](https://sparkinventory.com/perpetual-vs-periodic-inventory/): How perpetual and periodic inventory systems record stock, COGS and shrinkage, with a one-period calculator.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.
