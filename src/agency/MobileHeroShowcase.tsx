@@ -72,7 +72,7 @@ export default function MobileHeroShowcase({ media = originalShowcase }: { media
           <button
             type="button"
             onClick={handlePlay}
-            aria-label="Play demo video"
+            aria-label={`Play ${media.durationSeconds}-second demo video`}
             className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 active:bg-black/40 transition-colors"
           >
             <span className="flex items-center justify-center w-14 h-14 rounded-full bg-black/50 border border-white/25 backdrop-blur-sm">
@@ -80,7 +80,10 @@ export default function MobileHeroShowcase({ media = originalShowcase }: { media
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            <span className="text-white text-xs font-semibold tracking-wide drop-shadow">
+            <span className={media.captions
+              ? "absolute bottom-1.5 rounded-full bg-black/80 px-3 py-0.5 text-xs font-semibold text-white"
+              : "text-white text-xs font-semibold tracking-wide drop-shadow"
+            }>
               Watch the {media.durationSeconds}-second demo
             </span>
           </button>

@@ -139,7 +139,8 @@ export default function HeroVideoShowcase({ media = originalShowcase }: { media?
 
   return (
     <div ref={showcaseRef} className="dash-parallax mt-10 lg:mt-14 max-w-[1100px] mx-auto w-full hidden sm:block">
-      <div className="dash-enter relative w-full">
+      {/* Reserve a control strip so the gradient never covers native captions. */}
+      <div className={`dash-enter relative w-full ${media.captions ? "pb-16" : ""}`}>
 
         {/* Tablet playback needs a landscape frame independent of the stacked
             dashboard's height. Desktop keeps the dashboard transition. */}
@@ -192,7 +193,7 @@ export default function HeroVideoShowcase({ media = originalShowcase }: { media?
               onLoadedMetadata={() =>
                 videoRef.current && setDuration(videoRef.current.duration)
               }
-              className="w-full h-full object-contain bg-[#0c1019]"
+              className={`block w-full object-contain bg-[#0c1019] ${media.captions ? "h-[calc(100%-4rem)]" : "h-full"}`}
             >
               <source src={media.source + ".webm"} type="video/webm" />
               <source src={media.source + ".mp4"} type="video/mp4" />
@@ -201,9 +202,15 @@ export default function HeroVideoShowcase({ media = originalShowcase }: { media?
               )}
             </video>
 
-            {/* Controls: gradient scrim + progress bar + time + mute */}
+            {/* Keep the original overlay on pages without a caption track. */}
             {(phase === "video" || phase === "fading") && (
-              <div className="absolute bottom-0 left-0 right-0 px-4 pb-4 pt-14 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none">
+              <div
+                className={`absolute inset-x-0 bottom-0 px-4 pointer-events-none ${
+                  media.captions
+                    ? "h-16 bg-[#0c1019] pt-2"
+                    : "pb-4 pt-14 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+                }`}
+              >
 
                 {/* Progress bar */}
                 <div
