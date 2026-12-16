@@ -75,7 +75,7 @@ export function SignalsAutomationPage() {
       ctaSource="features-signals-automation"
       prevCategory={{ name: 'Mobile', href: '/features/mobile/' }}
       nextCategory={{ name: 'Wholesale & Suppliers', href: '/features/wholesale-suppliers/' }}
-      closingNote={<>Run your inventory by text with <a href="/text-with-sparki/" className="underline hover:text-white">Text with Sparki</a>, included on the Solo plan and up. See the <a href="/sms-program/" className="underline hover:text-white">SMS program terms</a>.</>}
+      closingNote={<>Run your inventory by text with <a href="/text-with-sparki/" className="underline hover:text-white">Text with Sparki</a>, included on paid plans (from $149 a month). See the <a href="/sms-program/" className="underline hover:text-white">SMS program terms</a>.</>}
     />
   );
 }
