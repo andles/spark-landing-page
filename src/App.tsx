@@ -4,6 +4,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { VariantProvider } from './context/VariantContext';
 import { useVariant } from './context/variant';
 import { routeImports } from './routePreload';
+// Include the feature in the inline styles for the prerendered first paint.
+import './blog/blogUpdate.css';
 
 // Every page, including the default homepage, is lazy-loaded so an inner-page
 // visit does not download the much larger homepage experience.
@@ -160,6 +162,7 @@ function App() {
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/whats-new-in-spark" element={<BlogPage productUpdate />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/what-is-inventory-management" element={<InventoryManagementGuidePage />} />
             <Route path="/reorder-point-calculator" element={<ReorderPointCalculatorPage />} />
