@@ -12,6 +12,7 @@
 //   load while preserving autoplay when a visitor reaches it.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useState, useEffect, useRef, useCallback } from "react";
+import { originalShowcase, type ShowcaseMedia } from "./showcaseMedia";
 import DashboardMockup from "./dashboard/DashboardMockup";
 
 function formatTime(s: number): string {
@@ -41,10 +42,11 @@ function IconSound() {
   );
 }
 
-export default function HeroVideoShowcase() {
+export default function HeroVideoShowcase({ media = originalShowcase }: { media?: ShowcaseMedia }) {
   // "loading" → video mounted, buffering (mockup shows) | "video" → playing |
   // "fading" → cross-fading back to mockup | "done" → mockup + replay btn
   const [phase, setPhase] = useState<"loading" | "video" | "fading" | "done">("loading");
+  const [captionsOn, setCaptionsOn] = useState(false);
   const [muted, setMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -109,6 +111,14 @@ export default function HeroVideoShowcase() {
     videoRef.current.play().catch(() => {});
   }, []);
 
+  const toggleCaptions = () => {
+    const track = videoRef.current?.querySelector("track")?.track;
+    if (!track) return;
+    const enabled = track.mode !== "showing";
+    track.mode = enabled ? "showing" : "disabled";
+    setCaptionsOn(enabled);
+  };
+
   const toggleMute = useCallback(() => {
     setMuted((m) => {
       const next = !m;
@@ -135,7 +145,7 @@ export default function HeroVideoShowcase() {
             dashboard's height. Desktop keeps the dashboard transition. */}
         <div className={`transition-opacity duration-700 ${phase === "video" ? "opacity-0" : "opacity-100"}`}>
           <img
-            src="/media/hero-original-final-poster.webp"
+            src={media.poster}
             alt="Spark product demo"
             width={1920}
             height={1080}
@@ -184,8 +194,11 @@ export default function HeroVideoShowcase() {
               }
               className="w-full h-full object-contain bg-[#0c1019]"
             >
-              <source src="/media/hero-original-brand-v3.webm" type="video/webm" />
-              <source src="/media/hero-original-brand-v3.mp4" type="video/mp4" />
+              <source src={media.source + ".webm"} type="video/webm" />
+              <source src={media.source + ".mp4"} type="video/mp4" />
+              {media.captions && (
+                <track kind="captions" src={media.captions} srcLang="en" label="English" />
+              )}
             </video>
 
             {/* Controls: gradient scrim + progress bar + time + mute */}
@@ -222,6 +235,17 @@ export default function HeroVideoShowcase() {
                     <span className="text-white/40">-{formatTime(remaining)}</span>
                   </span>
 
+                  {media.captions && (
+                    <button
+                      type="button"
+                      aria-label="English captions"
+                      aria-pressed={captionsOn}
+                      className="ml-auto mr-2 rounded border border-white/50 bg-black/60 px-2 py-1 text-xs font-bold text-white aria-pressed:bg-white aria-pressed:text-black"
+                      onClick={toggleCaptions}
+                    >
+                      CC
+                    </button>
+                  )}
                   <button
                     onClick={toggleMute}
                     className="flex items-center justify-center w-7 h-7 rounded-full bg-white/10 border border-white/15 hover:bg-white/20 transition-colors duration-200"
