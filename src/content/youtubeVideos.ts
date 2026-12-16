@@ -12,7 +12,6 @@ export type YouTubeVideoKey =
   | 'threePL'
   | 'wholesale'
   | 'customerReturns'
-  | 'foundations'
   | 'aiAssistant'
   | 'purchasing'
   | 'warehousing'
@@ -102,17 +101,6 @@ export const youtubeVideos: Record<YouTubeVideoKey, YouTubeVideo[]> = {
         'Start from the original sales order, record the returned units, review the return, and receive them into a warehouse location so on-hand stock updates.',
       uploadDate: '2026-10-19',
       duration: 'PT32S',
-    },
-  ],
-  foundations: [
-    {
-      youtubeId: 'Lw32t5H0aAw',
-      pagePath: '/',
-      name: 'Getting Started with Spark Inventory | Foundations',
-      description:
-        'Getting started with Spark Inventory. Choose the tools you use, bring in your records, and select your goal. Foundations shows the steps for that goal.',
-      uploadDate: '2026-10-19',
-      duration: 'PT42S',
     },
   ],
   // Titles, descriptions, dates and lengths below were read from each video's
