@@ -403,9 +403,14 @@ function articleEndCta(slug: string): string {
 export function renderBlogIndex(html: string, articles: SoroArticle[]): string {
   if (!articles.length) return html;
   const items = articles
-    .map((article) => `<li><a href="${articlePath(article.slug)}">${esc(article.title)}</a>${article.excerpt ? `<p>${esc(article.excerpt)}</p>` : ''}</li>`)
+    .map(({ slug, title, excerpt, image, publishedDate }) => {
+      const thumbnail = image ? `<img src="${esc(image)}" alt="" width="144" height="103" loading="lazy">` : '';
+      const date = publishedDate ? `<time datetime="${publishedDate}">${formatArticleDate(publishedDate)}</time>` : '';
+      const text = `<div><h3>${esc(title)}</h3>${excerpt ? `<p>${esc(excerpt)}</p>` : ''}${date}</div>`;
+      return `<li><a href="${articlePath(slug)}">${thumbnail}${text}<span aria-hidden="true">↗</span></a></li>`;
+    })
     .join('');
-  return html.replace(SORO_MOUNT, `<div id="soro-blog"><ul>${items}</ul></div>`);
+  return html.replace(SORO_MOUNT, () => `<div id="soro-blog"><ul>${items}</ul></div>`);
 }
 
 /** Appends every article URL to the prerendered sitemap. */

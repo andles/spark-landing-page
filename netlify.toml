@@ -163,11 +163,11 @@
   status = 301
 
 # Soro blog articles live at /blog/<slug>/. They have no file of their own:
-# they are served from the prerendered /blog/ page, which the edge function
+# they use the prerendered article template, which the edge function
 # netlify/edge-functions/soro-blog.ts turns into the article on each request.
 [[redirects]]
   from = "/blog/:slug"
-  to = "/blog/index.html"
+  to = "/blog-article.html"
   status = 200
 
 # Only the two genuinely client-only route families use the SPA shell.

@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { updatePath, whatsNew } from '../blog/whatsNew';
 import { buildFaqSchema } from '../agency/campaignFaqs';
 import { buildAccountantFaqSchema } from '../agency/accountants/accountantFaqs';
 import { buildCharityFaqSchema } from '../agency/charity/charityFaqs';
@@ -60,6 +61,8 @@ import {
 export const SITE_URL = 'https://sparkinventory.com';
 
 export interface RouteMeta {
+  socialImage?: { path: string; width: number; height: number; alt: string };
+  socialType?: 'website' | 'article';
   path: string;
   title: string;
   description: string;
@@ -517,11 +520,41 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/blog',
-    title: 'Inventory Management Blog | Spark Inventory',
-    description:
-      'Practical guides to demand planning, purchasing, multichannel inventory, stockouts, overstock, and smarter inventory operations from Spark.',
-    lastModified: '2026-08-27',
+    title: 'Inventory Operations Blog | Spark Inventory',
+    description: 'What’s new in Spark Inventory, plus practical guides to demand planning, purchasing and multichannel inventory operations.',
+    lastModified: whatsNew.date,
     webPageType: 'CollectionPage',
+  },
+  {
+    path: updatePath.slice(0, -1),
+    title: whatsNew.title,
+    description: whatsNew.description,
+    lastModified: whatsNew.date,
+    socialType: 'article',
+    socialImage: {
+      path: whatsNew.poster, width: 1920, height: 1080,
+      alt: 'What’s new in Spark? Sparki recommends ordering 240 cans of Yuzu Fizz by Tuesday.',
+    },
+    schema: [
+      {
+        '@type': 'BlogPosting', '@id': SITE_URL + updatePath + '#article',
+        headline: 'Big sale next week. Enough stock?',
+        description: whatsNew.description, url: SITE_URL + updatePath,
+        mainEntityOfPage: SITE_URL + updatePath,
+        datePublished: whatsNew.date, dateModified: whatsNew.date,
+        image: SITE_URL + whatsNew.poster,
+        author: { '@type': 'Organization', name: 'Spark Inventory', url: SITE_URL + '/' },
+        publisher: { '@id': SITE_URL + '/#organization' },
+        isPartOf: { '@type': 'Blog', url: SITE_URL + '/blog/' },
+        video: { '@id': SITE_URL + updatePath + '#video' },
+      },
+      {
+        '@type': 'VideoObject', '@id': SITE_URL + updatePath + '#video',
+        name: whatsNew.title, description: whatsNew.description,
+        thumbnailUrl: SITE_URL + whatsNew.poster, contentUrl: SITE_URL + whatsNew.video,
+        duration: 'PT1M4S', uploadDate: whatsNew.date,
+      },
+    ],
   },
   {
     path: '/what-is-inventory-management',
