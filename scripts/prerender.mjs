@@ -110,12 +110,13 @@ for (const route of routeMeta) {
   if (bareLinks.length) {
     throw new Error(`${route.path} links to redirecting bare paths; add a trailing slash: ${[...new Set(bareLinks)].join(', ')}`);
   }
-  const socialImage = `${SITE_URL}/spark-demand-esp-social-v1.jpg`;
+  const socialImage = SITE_URL + (route.socialImage?.path ?? '/spark-demand-esp-social-v1.jpg');
+  const imageAlt = esc(route.socialImage?.alt ?? 'Spark Inventory: AI Inventory Management That Plans Every Reorder. Powered by Demand ESP.');
   const schemaGraph = buildSchemaGraph(route);
 
   const headTags = [
     `<meta name="robots" content="${robotsContent(route, previewNoindex)}">`,
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${route.socialType ?? 'website'}">`,
     '<meta property="og:site_name" content="Spark Inventory">',
     '<meta property="og:locale" content="en_US">',
     `<meta property="og:title" content="${esc(route.title)}">`,
@@ -123,14 +124,14 @@ for (const route of routeMeta) {
     `<meta property="og:url" content="${canonical}">`,
     `<meta property="og:image" content="${socialImage}">`,
     '<meta property="og:image:type" content="image/jpeg">',
-    '<meta property="og:image:width" content="1200">',
-    '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="Spark Inventory: AI Inventory Management That Plans Every Reorder. Powered by Demand ESP.">',
+    `<meta property="og:image:width" content="${route.socialImage?.width ?? 1200}">`,
+    `<meta property="og:image:height" content="${route.socialImage?.height ?? 630}">`,
+    `<meta property="og:image:alt" content="${imageAlt}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(route.title)}">`,
     `<meta name="twitter:description" content="${esc(route.description)}">`,
     `<meta name="twitter:image" content="${socialImage}">`,
-    '<meta name="twitter:image:alt" content="Spark Inventory: AI Inventory Management That Plans Every Reorder. Powered by Demand ESP.">',
+    `<meta name="twitter:image:alt" content="${imageAlt}">`,
     `<script id="route-jsonld" type="application/ld+json">${jsonLd(schemaGraph)}</script>`,
     // Per-route raw head HTML (e.g. a Google Ads event snippet). Injected
     // verbatim, last, so it runs after the global gtag base tag.
@@ -152,6 +153,16 @@ for (const route of routeMeta) {
       : join(dist, route.path.slice(1), 'index.html');
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html);
+
+  // Soro injects each article into an empty mount. Render that route separately
+  // so article readers never receive the pinned update or the index controls.
+  if (route.path === '/blog') {
+    const articleApp = await renderToString(createApp('/blog/article-template'));
+    if (!articleApp.includes('<div id="soro-blog"></div>') || !html.includes(appHtml)) {
+      throw new Error('Missing blog article template or Soro mount');
+    }
+    writeFileSync(join(dist, 'blog-article.html'), html.replace(appHtml, () => articleApp));
+  }
   console.log(`prerendered ${route.path} (${Math.round(appHtml.length / 1024)} kB) → ${outPath}`);
 }
 
