@@ -46,6 +46,8 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },
   { href: '/perpetual-vs-periodic-inventory/', label: 'Perpetual vs periodic inventory', description: 'The two systems compared, with a calculator', group: 'guide' },
   { href: '/what-is-a-backorder/', label: 'What is a backorder?', description: 'Backorders explained, with a ship date estimator', group: 'guide' },
+  { href: '/fefo-stock-rotation/', label: 'FEFO stock rotation', description: 'FEFO vs FIFO, with a lot picking planner', group: 'guide' },
+  { href: '/bin-location/', label: 'Bin location system', description: 'Bin naming guide and code generator', group: 'guide' },
   { href: '/cycle-counting/', label: 'Cycle counting', description: 'Guide and cycle count planner', group: 'guide' },
   { href: '/research/stockouts-hidden-demand/', label: 'Stockout research', description: 'How much demand stockouts hide', group: 'guide' },
 ];
