@@ -15,6 +15,7 @@ import {
   type RevenueBandId,
 } from './pricingData';
 import { buildBandCtaHref, useCtaLinks, withSignupIntent } from './ctaLinks';
+import { capturePricingBandSelected } from '../analytics';
 
 const HOME_PRICING_CTA_OPTIONS = { source: 'home_pricing' } as const;
 const PRICING_PAGE_CTA_OPTIONS = { source: 'pricing_page' } as const;
@@ -138,7 +139,7 @@ function UnifiedPricingEstimatorCard({
       : `After your 14-day free trial · ${selectedBand.label} annual revenue`;
 
   const day15Outcome = selectedBand.isFree
-    ? 'Rolls straight onto Free ($0/mo) after day 14. Still no credit card required.'
+    ? 'During the 14-day trial, Spark checks your revenue from the sales channels you connect. While you stay under $150K a year, you stay on Free: no card, no charge.'
     : isContactBand
       ? 'Start a 14-day cardless trial today, or scope a custom rollout and SLA with our team.'
       : isAnnual && selectedBand.annualTotal && selectedBand.annualSavings
@@ -292,7 +293,7 @@ function UnifiedPricingEstimatorCard({
                 className="mt-5 text-[1.65rem] leading-[1.08] tracking-[-0.03em] text-white"
                 style={{ fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif" }}
               >
-                Everyone starts with 14 days free
+                {selectedBand.isFree ? 'Start free. Stay free under $150K.' : 'Everyone starts with 14 days free'}
               </h3>
               <p className="mt-3 text-sm leading-6 text-[#b8c4b8]">
                 No need to lock in a bracket today. Drop into the full platform right away and let Spark calculate your post-trial plan from your live sales history.
@@ -342,9 +343,14 @@ function UnifiedPricingEstimatorCard({
                   data-billing={hasExplicitBilling || explicitBand ? billingCycle : undefined}
                   className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-lime-200 bg-lime-300 px-5 text-center text-sm font-semibold text-[#071009] transition-all duration-300 hover:bg-lime-200"
                 >
-                  Start 14-day free trial
+                  {selectedBand.isFree ? 'Start free' : 'Start 14-day free trial'}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+              )}
+              {selectedBand.isFree && (
+                <p className="mt-2.5 text-center text-xs font-medium leading-5 text-lime-100/90">
+                  Free for businesses under $150K a year. No card, no time limit.
+                </p>
               )}
               {!isContactBand && (
                 <a
@@ -640,6 +646,10 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
     rawBilling === 'monthly' ? 'monthly' : rawBilling === 'annual' ? 'annual' : undefined;
   const billingCycle: BillingCycle = userBillingCycle ?? urlBilling ?? 'annual';
   const hasExplicitBilling = userBillingCycle !== null || urlBilling !== undefined;
+  const selectBand = (bandId: RevenueBandId) => {
+    setUserSelectedBandId(bandId);
+    capturePricingBandSelected(bandId);
+  };
 
   return (
     <section
@@ -683,7 +693,7 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
           explicitBand={explicitBand}
           billingCycle={billingCycle}
           hasExplicitBilling={hasExplicitBilling}
-          onSelectBand={setUserSelectedBandId}
+          onSelectBand={selectBand}
           onChangeBillingCycle={setUserBillingCycle}
         />
         <TrialLifecycleStrip />
@@ -695,7 +705,7 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
               signupUrl={signupUrl}
               selectedBandId={selectedBand.id}
               billingCycle={billingCycle}
-              onSelectBand={setUserSelectedBandId}
+              onSelectBand={selectBand}
             />
           </>
         ) : (

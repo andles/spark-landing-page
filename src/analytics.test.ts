@@ -629,3 +629,17 @@ describe('integrations detail drawer', () => {
     expect(filter({ event: 'integration_drawer_signup_clicked', properties: { ...properties, $cookieless_mode: true } })?.properties).toMatchObject(properties);
   });
 });
+
+describe('pricing band selection', () => {
+  it('reports the picked revenue band, including on cookieless visits', async () => {
+    const analytics = await loadAnalytics();
+    window.location.pathname = '/pricing/';
+    analytics.capturePricingBandSelected('under_150k');
+    const properties = { route: '/pricing', revenue_band: 'under_150k' };
+    expect(sdk.capture).toHaveBeenCalledWith('pricing_band_selected', properties);
+    const filter = sdk.init.mock.calls[0][1].before_send;
+    expect(filter({ event: 'pricing_band_selected', properties })?.properties).toMatchObject(properties);
+    document.cookie = '';
+    expect(filter({ event: 'pricing_band_selected', properties: { ...properties, $cookieless_mode: true } })?.properties).toMatchObject(properties);
+  });
+});
