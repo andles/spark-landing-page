@@ -53,8 +53,8 @@ describe('revenue-tiered pricingData', () => {
     expect(freeRevenueBand.id).toBe('under_150k');
     expect(freeRevenueBand.isFree).toBe(true);
     expect(paidRevenueBands).toHaveLength(7);
-    expect(DEFAULT_PAID_BAND_ID).toBe('2m_5m');
-    expect(paidRevenueBands.some((band) => band.id === DEFAULT_PAID_BAND_ID && band.popular)).toBe(true);
+    // The calculator opens on the smallest paid band, closest to most visitors.
+    expect(DEFAULT_PAID_BAND_ID).toBe(paidRevenueBands[0].id);
 
     for (const band of revenueBands) {
       expect(ALLOWLISTED_PLANS).toContain(band.signupPlan);

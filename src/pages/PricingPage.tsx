@@ -7,7 +7,7 @@ import AgencyPricingSection from '../agency/AgencyPricingSection';
 import CapterraReview from '../agency/CapterraReview';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { useCtaLinks } from '../agency/ctaLinks';
-import { pricingFaqs } from '../agency/pricingData';
+import { paidRevenueBands, pricingFaqs } from '../agency/pricingData';
 import { comparisonPages } from '../agency/competitors/comparisonPages';
 import { useScrollToHashOnMount } from '../hooks/useScrollToHash';
 
@@ -30,6 +30,7 @@ const planSignals = [
 ] as const;
 
 const PRICING_HERO_CTA_OPTIONS = { source: 'pricing_page' } as const;
+const entryBand = paidRevenueBands[0];
 
 export function PricingPage() {
   const { signupUrl } = useCtaLinks(PRICING_HERO_CTA_OPTIONS);
@@ -54,7 +55,7 @@ export function PricingPage() {
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-[#b8bfcc] sm:text-base sm:leading-7">
-              Everyone drops into a 14-day full-access trial with no credit card required. As you sync orders, Spark calculates your trailing 12-month revenue tier automatically: roll straight onto Free ($0/mo, limited Sparki) under $150K, or add a card at day 14 for your matched plan with all features included (monthly or limited-time 30% off annual).
+              Every plan has every feature. You pay by yearly revenue, not by user or SKU: free under $150K a year, then from {entryBand.price}/mo, or {entryBand.annualPrice}/mo billed annually. Prices are in US dollars. Try it all free for 14 days, no card needed.
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={signupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-lime-300 px-8 text-sm font-semibold text-[#071009] transition-all hover:scale-[1.02] hover:bg-lime-200">

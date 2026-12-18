@@ -11,6 +11,8 @@ import type { PostHog } from 'posthog-js';
 // status, the server's error code and its 4xx message with emails scrubbed.
 const signupFailureProperties = ['reason', 'status', 'server_code', 'server_message'];
 const integrationProperties = ['integration', 'category', 'stack', 'source_page'];
+// Which revenue band a pricing visitor picked: a band id from pricingData.
+const pricingProperties = ['revenue_band'];
 const integrationEvents = ['integration_viewed', 'integration_stack_selected', 'integration_drawer_signup_clicked', 'integration_onboarding_requested', 'integration_onboarding_call_clicked'] as const;
 // Keep this capture contract aligned with the other Spark frontend. Only public
 // route labels and deliberately selected properties may leave the browser.
@@ -33,6 +35,8 @@ const allowedProperties = new Set([
   // connector's slug and category, the visitor's other live tools as slugs,
   // and the route they came from. Free text never goes in these.
   ...integrationProperties,
+  // The pricing calculator band a visitor picked (see capturePricingBandSelected).
+  ...pricingProperties,
   // Why a signup_failed registration was refused (see captureSignupFailed).
   ...signupFailureProperties,
   // Scroll depth and time on page. $prev_pageview_pathname is rewritten to a
@@ -50,7 +54,7 @@ export const attributionParams = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid',
 ] as const;
 attributionParams.forEach((key) => allowedProperties.add(key));
-const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$identify', '$groupidentify', 'signup_completed', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', ...integrationEvents]);
+const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$identify', '$groupidentify', 'signup_completed', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', 'pricing_band_selected', ...integrationEvents]);
 // Cookieless capture (before a banner choice, and after a rejection) only
 // counts visits. PostHog hashes the request IP with $raw_user_agent, $host and
 // $timezone, so those must survive or the event is dropped at ingestion. The
@@ -58,8 +62,8 @@ const allowedEvents = new Set(['$pageview', '$pageleave', '$web_vitals', '$ident
 // not from storage, so ad clicks, UTM sources and search or social referrals
 // stay attributable without a cookie. Without the referrer PostHog has no
 // channel for a session and reports it as Unknown.
-const cookielessProperties = new Set(['token', 'route', 'signup_source', 'assistant', 'missing_path', ...signupFailureProperties, ...integrationProperties, '$raw_user_agent', '$timezone', '$referrer', '$referring_domain', ...attributionParams]);
-const cookielessEvents = new Set(['$pageview', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', ...integrationEvents]);
+const cookielessProperties = new Set(['token', 'route', 'signup_source', 'assistant', 'missing_path', ...signupFailureProperties, ...integrationProperties, ...pricingProperties, '$raw_user_agent', '$timezone', '$referrer', '$referring_domain', ...attributionParams]);
+const cookielessEvents = new Set(['$pageview', 'signup_clicked', 'demo_clicked', 'assistant_install_clicked', 'mcp_url_copied', 'meeting_booked', 'page_not_found', 'example_answer_viewed', 'signup_failed', 'pricing_band_selected', ...integrationEvents]);
 const meetingBookedKey = 'spark:meeting_booked';
 const internalDeviceKey = 'spark:analytics_internal';
 // Same-origin route to PostHog so ad blockers do not drop events. The Netlify
@@ -436,6 +440,15 @@ export function captureSignupFailed(details: {
 export function captureExampleAnswerViewed(): void {
   const route = analyticsRoute(window.location.pathname);
   withAnalytics((posthog) => posthog.capture('example_answer_viewed', { route }));
+}
+
+// Sent when a visitor picks a revenue band in the pricing calculator or tier
+// table, so we can see which bands people look at, the free one included.
+// revenueBand is a band id from the page's own list, never visitor text.
+// Counted in cookieless mode too, like the CTA clicks.
+export function capturePricingBandSelected(revenueBand: string): void {
+  const route = analyticsRoute(window.location.pathname);
+  withAnalytics((posthog) => posthog.capture('pricing_band_selected', { route, revenue_band: revenueBand }));
 }
 
 // The call-to-action a clicked link stands for, if any.

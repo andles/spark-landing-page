@@ -31,8 +31,12 @@ describe('AgencyPricingSection', () => {
     expect(html).toContain('20%');
     expect(html).toContain('30% off');
     expect(html).toContain('Limited time');
-    expect(html).toContain('$399');
-    expect(html).toContain('$279');
+    // Opens on the smallest paid band: $149 monthly, $104 billed annually.
+    expect(html).toContain('$149');
+    expect(html).toContain('$104');
+    expect(html).toContain('All prices in US dollars (USD).');
+    expect(html).toContain('Book a demo');
+    expect(html).not.toContain('Most popular');
 
     expect(html).toContain(
       'href="https://app.sparkinventory.com/sign-up?source=home_pricing&utm_content=home_pricing"',
