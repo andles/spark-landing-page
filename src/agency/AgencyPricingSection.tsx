@@ -99,6 +99,7 @@ function TrialLifecycleStrip() {
 
 function UnifiedPricingEstimatorCard({
   signupUrl,
+  bookUrl,
   selectedBand,
   explicitBand,
   billingCycle,
@@ -107,6 +108,7 @@ function UnifiedPricingEstimatorCard({
   onChangeBillingCycle,
 }: {
   signupUrl: string;
+  bookUrl: string;
   selectedBand: RevenueBand;
   explicitBand: RevenueBand | undefined;
   billingCycle: BillingCycle;
@@ -204,11 +206,6 @@ function UnifiedPricingEstimatorCard({
                   <p className={`text-xs font-medium ${selectedBand.isFree ? 'text-cyan-200/90' : 'text-lime-200/90'}`}>
                     {contextLabel}
                   </p>
-                  {selectedBand.popular && (
-                    <span className="rounded-full border border-lime-300/30 bg-lime-300/10 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-lime-200">
-                      Most popular band
-                    </span>
-                  )}
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">
                   {isDiscountedPaidBand && (
@@ -234,6 +231,7 @@ function UnifiedPricingEstimatorCard({
                   )}
                 </div>
                 <p className="mt-1.5 text-xs leading-5 text-[#9aa3b2] sm:text-[13px]">{day15Outcome}</p>
+                <p className="mt-1 text-[11px] leading-4 text-white/45">All prices in US dollars (USD).</p>
               </div>
 
               <div className="mt-5 grid grid-cols-3 overflow-hidden rounded-2xl border border-white/[0.08] bg-black/25">
@@ -346,6 +344,16 @@ function UnifiedPricingEstimatorCard({
                 >
                   Start 14-day free trial
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              {!isContactBand && (
+                <a
+                  href={bookUrl}
+                  data-cta="book_demo"
+                  className="mt-2.5 flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/15 px-4 text-center text-xs font-semibold text-white/85 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  Prefer a walkthrough? Book a demo
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
               <p className="mt-3 text-center text-[11px] leading-4 text-white/55">
@@ -500,9 +508,7 @@ function RevenueBandsTable({
                   ? band.isFree
                     ? 'bg-cyan-300/[0.08]'
                     : 'bg-lime-300/[0.07]'
-                  : band.popular
-                    ? 'bg-lime-300/[0.03]'
-                    : '';
+                  : '';
                 return (
                   <tr
                     key={band.id}
@@ -511,11 +517,6 @@ function RevenueBandsTable({
                   >
                     <th className="sticky left-0 z-10 bg-[#090c13] px-5 py-4 text-sm font-semibold text-white">
                       <span>{band.label}</span>
-                      {band.popular && (
-                        <span className="ml-2 rounded-full border border-lime-300/30 bg-lime-300/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-lime-200">
-                          Popular
-                        </span>
-                      )}
                     </th>
                     <td className="px-4 py-4 font-mono text-sm font-bold text-white">
                       {showAnnualRow ? (
@@ -619,7 +620,7 @@ const getClientSearch = () => window.location.search;
 const getServerSearch = () => '';
 
 export default function AgencyPricingSection({ detailed = false }: { detailed?: boolean }) {
-  const { signupUrl } = useCtaLinks(detailed ? PRICING_PAGE_CTA_OPTIONS : HOME_PRICING_CTA_OPTIONS);
+  const { signupUrl, bookUrl } = useCtaLinks(detailed ? PRICING_PAGE_CTA_OPTIONS : HOME_PRICING_CTA_OPTIONS);
   const [userSelectedBandId, setUserSelectedBandId] = useState<RevenueBandId | null>(null);
   const [userBillingCycle, setUserBillingCycle] = useState<BillingCycle | null>(null);
   const search = useSyncExternalStore(subscribeToSearch, getClientSearch, getServerSearch);
@@ -675,9 +676,9 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
           </ScrollReveal>
         )}
 
-        <TrialLifecycleStrip />
         <UnifiedPricingEstimatorCard
           signupUrl={signupUrl}
+          bookUrl={bookUrl}
           selectedBand={selectedBand}
           explicitBand={explicitBand}
           billingCycle={billingCycle}
@@ -685,6 +686,7 @@ export default function AgencyPricingSection({ detailed = false }: { detailed?: 
           onSelectBand={setUserSelectedBandId}
           onChangeBillingCycle={setUserBillingCycle}
         />
+        <TrialLifecycleStrip />
 
         {detailed ? (
           <>

@@ -34,7 +34,6 @@ export interface RevenueBand {
   annualSavings?: string;
   period?: string;
   isFree?: boolean;
-  popular?: boolean;
   sparkiAccess: string;
   support: string;
   onboarding: string;
@@ -160,7 +159,6 @@ export const revenueBands: readonly RevenueBand[] = [
     annualTotal: '$3,348',
     annualSavings: '$1,440',
     period: '/mo',
-    popular: true,
     sparkiAccess: 'Full Sparki AI + Text with Sparki',
     support: 'Priority support + Sparki',
     onboarding: 'Guided onboarding + agent import',
@@ -244,7 +242,7 @@ export const revenueBands: readonly RevenueBand[] = [
 
 export const freeRevenueBand: RevenueBand = revenueBands[0];
 export const paidRevenueBands: readonly RevenueBand[] = revenueBands.slice(1);
-export const DEFAULT_PAID_BAND_ID: RevenueBandId = '2m_5m';
+export const DEFAULT_PAID_BAND_ID: RevenueBandId = '150k_1m';
 
 export const includedFeatureGroups: readonly SharedFeatureGroup[] = [
   {
