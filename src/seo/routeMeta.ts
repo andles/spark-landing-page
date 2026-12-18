@@ -38,6 +38,8 @@ import { wholesalePriceFaqs } from '../content/wholesalePrice';
 import { backorderFaqs } from '../content/backorder';
 import { fefoFaqs } from '../content/fefo';
 import { binFaqs } from '../content/binLocation';
+import { retailMethodFaqs } from '../content/retailMethod';
+import { reconciliationFaqs } from '../content/reconciliation';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1341,6 +1343,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/bin-location/#faq`, binFaqs),
+    ],
+  },
+  {
+    path: '/retail-inventory-method-calculator',
+    title: 'Retail Inventory Method Calculator and Formula | Spark',
+    description:
+      'Free retail inventory method calculator: the cost-to-retail ratio, ending inventory at cost and cost of goods sold, with markdowns and the conventional (lower of cost or market) method.',
+    lastModified: '2026-12-18',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/retail-inventory-method-calculator/#calculator`,
+        name: 'Retail Inventory Method Calculator',
+        url: `${SITE_URL}/retail-inventory-method-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/retail-inventory-method-calculator/#faq`, retailMethodFaqs),
+    ],
+  },
+  {
+    path: '/inventory-reconciliation',
+    title: 'Inventory Reconciliation: How to Reconcile Inventory (Free Sheet) | Spark',
+    description:
+      'How to reconcile inventory records to a physical count, step by step, with a free variance sheet for units, dollars, and net and gross variance.',
+    lastModified: '2026-12-18',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/inventory-reconciliation/#calculator`,
+        name: 'Inventory Reconciliation Variance Sheet',
+        url: `${SITE_URL}/inventory-reconciliation/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-reconciliation/#faq`, reconciliationFaqs),
     ],
   },
   {
