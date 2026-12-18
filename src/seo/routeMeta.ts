@@ -36,6 +36,8 @@ import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
 import { wholesalePriceFaqs } from '../content/wholesalePrice';
 import { backorderFaqs } from '../content/backorder';
+import { fefoFaqs } from '../content/fefo';
+import { binFaqs } from '../content/binLocation';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1297,6 +1299,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/what-is-a-backorder/#faq`, backorderFaqs),
+    ],
+  },
+  {
+    path: '/fefo-stock-rotation',
+    title: 'FEFO vs FIFO: First Expired, First Out Stock Rotation | Spark',
+    description:
+      'What FEFO (first expired, first out) means, how it differs from FIFO stock rotation, and a free planner that shows which lots to pick and which will expire on the shelf.',
+    lastModified: '2026-12-17',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/fefo-stock-rotation/#calculator`,
+        name: 'FEFO Stock Rotation Planner',
+        url: `${SITE_URL}/fefo-stock-rotation/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/fefo-stock-rotation/#faq`, fefoFaqs),
+    ],
+  },
+  {
+    path: '/bin-location',
+    title: 'Bin Location System: How to Name Warehouse Bins | Spark',
+    description:
+      'What a bin location is, how to set up a bin location naming system, and a free generator that builds every bin code for your aisles, racks, shelves and bins as a CSV.',
+    lastModified: '2026-12-17',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/bin-location/#calculator`,
+        name: 'Bin Location Code Generator',
+        url: `${SITE_URL}/bin-location/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/bin-location/#faq`, binFaqs),
     ],
   },
   {

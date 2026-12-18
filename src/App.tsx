@@ -92,6 +92,8 @@ const ContactPage = lazy(() => R.ContactPage().then((m) => ({ default: m.Contact
 const WholesalePriceCalculatorPage = lazy(() => R.WholesalePriceCalculatorPage().then((m) => ({ default: m.WholesalePriceCalculatorPage })));
 const PerpetualVsPeriodicInventoryPage = lazy(() => R.PerpetualVsPeriodicInventoryPage().then((m) => ({ default: m.PerpetualVsPeriodicInventoryPage })));
 const WhatIsABackorderPage = lazy(() => R.WhatIsABackorderPage().then((m) => ({ default: m.WhatIsABackorderPage })));
+const FefoStockRotationPage = lazy(() => R.FefoStockRotationPage().then((m) => ({ default: m.FefoStockRotationPage })));
+const BinLocationPage = lazy(() => R.BinLocationPage().then((m) => ({ default: m.BinLocationPage })));
 const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
@@ -210,6 +212,8 @@ function App() {
             <Route path="/wholesale-price-calculator" element={<WholesalePriceCalculatorPage />} />
             <Route path="/perpetual-vs-periodic-inventory" element={<PerpetualVsPeriodicInventoryPage />} />
             <Route path="/what-is-a-backorder" element={<WhatIsABackorderPage />} />
+            <Route path="/fefo-stock-rotation" element={<FefoStockRotationPage />} />
+            <Route path="/bin-location" element={<BinLocationPage />} />
             <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />

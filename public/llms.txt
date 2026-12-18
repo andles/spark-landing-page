@@ -68,6 +68,8 @@
 - [Wholesale price calculator](https://sparkinventory.com/wholesale-price-calculator/): Wholesale price = cost ÷ (1 − margin); retail = wholesale ÷ (1 − retailer margin), or work back from MSRP.
 - [Perpetual vs periodic inventory](https://sparkinventory.com/perpetual-vs-periodic-inventory/): How perpetual and periodic inventory systems record stock, COGS and shrinkage, with a one-period calculator.
 - [What is a backorder?](https://sparkinventory.com/what-is-a-backorder/): Backorder meaning for shoppers and sellers, how long backorders take, and an estimator for units shipped now and the backorder ship date.
+- [FEFO stock rotation](https://sparkinventory.com/fefo-stock-rotation/): First expired, first out vs FIFO, with a planner that shows which lots to pick and which will expire before they sell.
+- [Bin location system](https://sparkinventory.com/bin-location/): How to name warehouse bin locations, with a generator that builds every code for your layout and downloads it as a CSV.
 - [Purchase requisition template](https://sparkinventory.com/purchase-requisition-template/): Free purchase requisition form for Excel and PDF: items, quantities, estimated costs, reason and approval.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
