@@ -16,6 +16,7 @@ export interface FreeTool {
 }
 
 export const freeTools: readonly FreeTool[] = [
+  { href: '/retail-inventory-method-calculator/', label: 'Retail inventory method calculator', description: 'Ending inventory at cost from retail prices', group: 'calculator' },
   { href: '/reorder-point-calculator/', label: 'Reorder point calculator', description: 'When to reorder, with lead time and safety stock', group: 'calculator', featured: true, footerLabel: 'Reorder Point' },
   { href: '/safety-stock-calculator/', label: 'Safety stock calculator', description: 'Safety stock from service level and Z score', group: 'calculator', featured: true, footerLabel: 'Safety Stock' },
   { href: '/eoq-calculator/', label: 'EOQ calculator', description: 'Economic order quantity and ordering cost', group: 'calculator', featured: true, footerLabel: 'EOQ' },
@@ -48,6 +49,7 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/what-is-a-backorder/', label: 'What is a backorder?', description: 'Backorders explained, with a ship date estimator', group: 'guide' },
   { href: '/fefo-stock-rotation/', label: 'FEFO stock rotation', description: 'FEFO vs FIFO, with a lot picking planner', group: 'guide' },
   { href: '/bin-location/', label: 'Bin location system', description: 'Bin naming guide and code generator', group: 'guide' },
+  { href: '/inventory-reconciliation/', label: 'Inventory reconciliation', description: 'Reconciliation steps and a variance sheet', group: 'guide' },
   { href: '/cycle-counting/', label: 'Cycle counting', description: 'Guide and cycle count planner', group: 'guide' },
   { href: '/research/stockouts-hidden-demand/', label: 'Stockout research', description: 'How much demand stockouts hide', group: 'guide' },
 ];
