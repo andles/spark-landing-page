@@ -40,6 +40,8 @@ import { fefoFaqs } from '../content/fefo';
 import { binFaqs } from '../content/binLocation';
 import { retailMethodFaqs } from '../content/retailMethod';
 import { reconciliationFaqs } from '../content/reconciliation';
+import { stockLedgerFaqs } from '../content/stockLedger';
+import { kanbanFaqs } from '../content/kanban';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1385,6 +1387,48 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/inventory-reconciliation/#faq`, reconciliationFaqs),
+    ],
+  },
+  {
+    path: '/stock-ledger',
+    title: 'Stock Ledger: Format, Columns and Free Ledger Builder | Spark',
+    description:
+      'What a stock ledger is, the columns it needs, and a free builder that keeps a running balance in units and value at average cost and downloads as a CSV.',
+    lastModified: '2026-12-22',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/stock-ledger/#calculator`,
+        name: 'Stock Ledger Builder',
+        url: `${SITE_URL}/stock-ledger/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/stock-ledger/#faq`, stockLedgerFaqs),
+    ],
+  },
+  {
+    path: '/kanban-inventory',
+    title: 'Kanban Inventory System and Two-Bin Calculator | Spark',
+    description:
+      'How a kanban inventory system and the two-bin method work, with a free calculator for the number of kanban cards and the size of each bin.',
+    lastModified: '2026-12-22',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/kanban-inventory/#calculator`,
+        name: 'Kanban Card and Two-Bin Calculator',
+        url: `${SITE_URL}/kanban-inventory/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/kanban-inventory/#faq`, kanbanFaqs),
     ],
   },
   {

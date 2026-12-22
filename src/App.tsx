@@ -96,6 +96,8 @@ const FefoStockRotationPage = lazy(() => R.FefoStockRotationPage().then((m) => (
 const BinLocationPage = lazy(() => R.BinLocationPage().then((m) => ({ default: m.BinLocationPage })));
 const RetailInventoryMethodCalculatorPage = lazy(() => R.RetailInventoryMethodCalculatorPage().then((m) => ({ default: m.RetailInventoryMethodCalculatorPage })));
 const InventoryReconciliationPage = lazy(() => R.InventoryReconciliationPage().then((m) => ({ default: m.InventoryReconciliationPage })));
+const StockLedgerPage = lazy(() => R.StockLedgerPage().then((m) => ({ default: m.StockLedgerPage })));
+const KanbanInventoryPage = lazy(() => R.KanbanInventoryPage().then((m) => ({ default: m.KanbanInventoryPage })));
 const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
@@ -218,6 +220,8 @@ function App() {
             <Route path="/bin-location" element={<BinLocationPage />} />
             <Route path="/retail-inventory-method-calculator" element={<RetailInventoryMethodCalculatorPage />} />
             <Route path="/inventory-reconciliation" element={<InventoryReconciliationPage />} />
+            <Route path="/stock-ledger" element={<StockLedgerPage />} />
+            <Route path="/kanban-inventory" element={<KanbanInventoryPage />} />
             <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />

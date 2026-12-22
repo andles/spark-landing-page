@@ -50,6 +50,8 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/fefo-stock-rotation/', label: 'FEFO stock rotation', description: 'FEFO vs FIFO, with a lot picking planner', group: 'guide' },
   { href: '/bin-location/', label: 'Bin location system', description: 'Bin naming guide and code generator', group: 'guide' },
   { href: '/inventory-reconciliation/', label: 'Inventory reconciliation', description: 'Reconciliation steps and a variance sheet', group: 'guide' },
+  { href: '/stock-ledger/', label: 'Stock ledger', description: 'Ledger format and a running-balance builder', group: 'guide' },
+  { href: '/kanban-inventory/', label: 'Kanban inventory system', description: 'Kanban card and two-bin calculator', group: 'guide' },
   { href: '/cycle-counting/', label: 'Cycle counting', description: 'Guide and cycle count planner', group: 'guide' },
   { href: '/research/stockouts-hidden-demand/', label: 'Stockout research', description: 'How much demand stockouts hide', group: 'guide' },
 ];
