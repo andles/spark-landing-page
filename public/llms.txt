@@ -72,6 +72,8 @@
 - [Bin location system](https://sparkinventory.com/bin-location/): How to name warehouse bin locations, with a generator that builds every code for your layout and downloads it as a CSV.
 - [Retail inventory method calculator](https://sparkinventory.com/retail-inventory-method-calculator/): Cost-to-retail ratio, ending inventory at cost and COGS, with markdowns and the conventional (lower of cost or market) variant.
 - [Inventory reconciliation](https://sparkinventory.com/inventory-reconciliation/): How to reconcile stock records to a count, with a variance sheet for units, dollars, and net and gross variance.
+- [Stock ledger](https://sparkinventory.com/stock-ledger/): Stock ledger format and columns, with a builder that keeps a running balance in units and value at average cost and downloads as CSV.
+- [Kanban inventory system](https://sparkinventory.com/kanban-inventory/): How kanban and the two-bin method work, with a calculator for the number of kanban cards and the bin size.
 - [Purchase requisition template](https://sparkinventory.com/purchase-requisition-template/): Free purchase requisition form for Excel and PDF: items, quantities, estimated costs, reason and approval.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
