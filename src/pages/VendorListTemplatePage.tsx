@@ -5,6 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { defaultWeights, scoreVendors, vendorFaqs } from '../content/vendorScorecard';
+import { fieldClass, rowLabelClass, rowWideClass, removeButtonWideClass } from '../components/toolForm';
 
 export const VENDOR_LIST_TEMPLATE_XLSX = '/templates/vendor-list-template.xlsx';
 
@@ -26,7 +27,6 @@ const exampleVendors: DraftVendor[] = [
   { key: 2, name: 'Bay Traders', onTime: '82', quality: '97', lead: '7', price: '3.90' },
   { key: 3, name: 'Summit Packaging', onTime: '91', quality: '94', lead: '10', price: '4.05' },
 ];
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 const num = (value: string) => (value === '' ? Number.NaN : Number(value));
 
@@ -40,16 +40,16 @@ function VendorScorecard() {
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Vendors, same item</p>
-        <div className="mt-3 space-y-3">
+        <div className="@container mt-3 space-y-3">
           {vendors.map((v, index) => (
-            <fieldset key={v.key} className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[1.4fr_0.6fr_0.6fr_0.6fr_0.6fr_auto]">
+            <fieldset key={v.key} className={rowWideClass}>
               <legend className="sr-only">Vendor {index + 1}</legend>
-              <label className="col-span-2 block sm:col-span-1"><span className="text-[11px] text-white/45">Vendor</span><input aria-label={`Vendor ${index + 1} name`} value={v.name} onChange={(e) => setVendor(v.key, 'name', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">On-time %</span><input aria-label={`Vendor ${index + 1} on-time %`} type="number" min={0} max={100} inputMode="decimal" value={v.onTime} onChange={(e) => setVendor(v.key, 'onTime', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Quality %</span><input aria-label={`Vendor ${index + 1} quality %`} type="number" min={0} max={100} inputMode="decimal" value={v.quality} onChange={(e) => setVendor(v.key, 'quality', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Lead (days)</span><input aria-label={`Vendor ${index + 1} lead time`} type="number" min={1} inputMode="decimal" value={v.lead} onChange={(e) => setVendor(v.key, 'lead', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Unit $</span><input aria-label={`Vendor ${index + 1} unit price`} type="number" min={0} step="0.01" inputMode="decimal" value={v.price} onChange={(e) => setVendor(v.key, 'price', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <button type="button" onClick={() => setVendors((c) => c.filter((x) => x.key !== v.key))} aria-label={`Remove vendor ${index + 1}`} className="flex h-9 w-9 items-center justify-center self-end justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+              <label className="block col-span-6 @lg:col-span-4"><span className={rowLabelClass}>Vendor</span><input aria-label={`Vendor ${index + 1} name`} value={v.name} onChange={(e) => setVendor(v.key, 'name', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-3 @lg:col-span-2"><span className={rowLabelClass}>On-time %</span><input aria-label={`Vendor ${index + 1} on-time %`} type="number" min={0} max={100} inputMode="decimal" value={v.onTime} onChange={(e) => setVendor(v.key, 'onTime', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-4 @lg:col-span-2"><span className={rowLabelClass}>Quality %</span><input aria-label={`Vendor ${index + 1} quality %`} type="number" min={0} max={100} inputMode="decimal" value={v.quality} onChange={(e) => setVendor(v.key, 'quality', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-3 @lg:col-span-2"><span className={rowLabelClass}>Lead (days)</span><input aria-label={`Vendor ${index + 1} lead time`} type="number" min={1} inputMode="decimal" value={v.lead} onChange={(e) => setVendor(v.key, 'lead', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-4 @lg:col-span-2"><span className={rowLabelClass}>Unit $</span><input aria-label={`Vendor ${index + 1} unit price`} type="number" min={0} step="0.01" inputMode="decimal" value={v.price} onChange={(e) => setVendor(v.key, 'price', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <button type="button" onClick={() => setVendors((c) => c.filter((x) => x.key !== v.key))} aria-label={`Remove vendor ${index + 1}`} className={removeButtonWideClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
             </fieldset>
           ))}
           <button type="button" onClick={() => { setVendors((c) => [...c, { key: nextKey, name: '', onTime: '', quality: '', lead: '', price: '' }]); setNextKey((k) => k + 1); }} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/[0.08]"><Plus className="h-4 w-4" aria-hidden="true" /> Add vendor</button>

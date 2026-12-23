@@ -503,3 +503,13 @@ html {
 .soro-article > .soro-cta-end .soro-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
 .soro-article > .soro-cta-end a.soro-cta-button { display: inline-flex; height: 3rem; align-items: center; border-radius: 9999px; background: linear-gradient(to right, #06b6d4, #8b5cf6); padding: 0 1.75rem; color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
 .soro-article > .soro-cta-end a.soro-cta-secondary { font-size: 0.875rem; font-weight: 600; }
+
+/* Select chevron for tool page fields (see src/components/toolForm.ts). */
+.tool-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.6rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+  padding-right: 2rem;
+}
