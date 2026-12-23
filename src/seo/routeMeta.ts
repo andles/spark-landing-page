@@ -42,6 +42,8 @@ import { retailMethodFaqs } from '../content/retailMethod';
 import { reconciliationFaqs } from '../content/reconciliation';
 import { stockLedgerFaqs } from '../content/stockLedger';
 import { kanbanFaqs } from '../content/kanban';
+import { priceListFaqs } from '../content/priceList';
+import { vendorFaqs } from '../content/vendorScorecard';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1429,6 +1431,44 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/kanban-inventory/#faq`, kanbanFaqs),
+    ],
+  },
+  {
+    path: '/price-list-template',
+    title: 'Free Price List Template (Excel, CSV) for Wholesale | Spark',
+    description:
+      'Free price list template for wholesale and B2B: SKUs, units, list prices, a customer discount and quantity break prices. Build it online or download the Excel file.',
+    lastModified: '2026-12-23',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/price-list-template/#template`,
+        name: 'Price List Template',
+        url: `${SITE_URL}/templates/price-list-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/price-list-template/#faq`, priceListFaqs),
+    ],
+  },
+  {
+    path: '/vendor-list-template',
+    title: 'Free Vendor List Template and Vendor Scorecard (Excel) | Spark',
+    description:
+      'Free vendor list template with a supplier scorecard: contacts, terms, lead times and minimum orders, plus on-time, quality, lead time and price scores. Excel download.',
+    lastModified: '2026-12-23',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/vendor-list-template/#template`,
+        name: 'Vendor List and Scorecard Template',
+        url: `${SITE_URL}/templates/vendor-list-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/vendor-list-template/#faq`, vendorFaqs),
     ],
   },
   {
