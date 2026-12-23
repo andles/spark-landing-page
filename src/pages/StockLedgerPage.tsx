@@ -5,6 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { buildLedger, ledgerCsv, stockLedgerFaqs, type LedgerEntry } from '../content/stockLedger';
+import { fieldClass, selectClass, rowLabelClass, rowWideClass, removeButtonWideClass } from '../components/toolForm';
 
 // Every card describes behavior already shipped in the Spark monorepo
 // (StockMovementMcpTools.GetStockMovements: the Inventory page's movement log
@@ -29,7 +30,6 @@ const exampleEntries: DraftEntry[] = [
 ];
 
 const usd = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 const num = (value: string) => (value === '' ? Number.NaN : Number(value));
 
@@ -57,21 +57,21 @@ function StockLedgerBuilder() {
   return (
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
-        <div className="grid grid-cols-2 gap-3">
-          <label htmlFor={`${id}-oq`} className="block"><span className="text-sm font-medium text-white/80">Opening quantity</span><input id={`${id}-oq`} type="number" min={0} inputMode="numeric" value={openingQty} onChange={(e) => setOpeningQty(e.target.value)} className={`mt-2 ${inputClass}`} /></label>
-          <label htmlFor={`${id}-oc`} className="block"><span className="text-sm font-medium text-white/80">Opening unit cost ($)</span><input id={`${id}-oc`} type="number" min={0} inputMode="decimal" value={openingCost} onChange={(e) => setOpeningCost(e.target.value)} className={`mt-2 ${inputClass}`} /></label>
+        <div className="grid grid-cols-2 items-end gap-3">
+          <label htmlFor={`${id}-oq`} className="block"><span className="text-sm font-medium text-white/80">Opening quantity</span><input id={`${id}-oq`} type="number" min={0} inputMode="numeric" value={openingQty} onChange={(e) => setOpeningQty(e.target.value)} className={`mt-2 ${fieldClass}`} /></label>
+          <label htmlFor={`${id}-oc`} className="block"><span className="text-sm font-medium text-white/80">Opening unit cost ($)</span><input id={`${id}-oc`} type="number" min={0} inputMode="decimal" value={openingCost} onChange={(e) => setOpeningCost(e.target.value)} className={`mt-2 ${fieldClass}`} /></label>
         </div>
         <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Movements, oldest first</p>
-        <div className="mt-3 space-y-3">
+        <div className="@container mt-3 space-y-3">
           {entries.map((entry, index) => (
-            <fieldset key={entry.key} className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[1fr_0.9fr_0.7fr_0.6fr_0.6fr_auto]">
+            <fieldset key={entry.key} className={rowWideClass}>
               <legend className="sr-only">Movement {index + 1}</legend>
-              <label className="block"><span className="text-[11px] text-white/45">Date</span><input aria-label={`Movement ${index + 1} date`} type="date" value={entry.date} onChange={(e) => setEntry(entry.key, 'date', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Reference</span><input aria-label={`Movement ${index + 1} reference`} value={entry.reference} onChange={(e) => setEntry(entry.key, 'reference', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Type</span><select aria-label={`Movement ${index + 1} type`} value={entry.kind} onChange={(e) => setEntry(entry.key, 'kind', e.target.value)} className={`mt-1 ${inputClass}`}><option value="in">Receipt (in)</option><option value="out">Issue (out)</option></select></label>
-              <label className="block"><span className="text-[11px] text-white/45">Quantity</span><input aria-label={`Movement ${index + 1} quantity`} type="number" min={1} inputMode="numeric" value={entry.quantity} onChange={(e) => setEntry(entry.key, 'quantity', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Unit cost ($)</span><input aria-label={`Movement ${index + 1} unit cost`} type="number" min={0} inputMode="decimal" disabled={entry.kind === 'out'} placeholder={entry.kind === 'out' ? 'Average' : ''} value={entry.kind === 'out' ? '' : entry.unitCost} onChange={(e) => setEntry(entry.key, 'unitCost', e.target.value)} className={`mt-1 ${inputClass} disabled:opacity-50`} /></label>
-              <button type="button" onClick={() => setEntries((c) => c.filter((e) => e.key !== entry.key))} aria-label={`Remove movement ${index + 1}`} className="col-span-2 flex h-9 w-9 items-center justify-center self-end justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white sm:col-span-1"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+              <label className="block col-span-6 @lg:col-span-4"><span className={rowLabelClass}>Date</span><input aria-label={`Movement ${index + 1} date`} type="date" value={entry.date} onChange={(e) => setEntry(entry.key, 'date', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-3 @lg:col-span-4"><span className={rowLabelClass}>Reference</span><input aria-label={`Movement ${index + 1} reference`} value={entry.reference} onChange={(e) => setEntry(entry.key, 'reference', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-4 @lg:col-span-4"><span className={rowLabelClass}>Type</span><select aria-label={`Movement ${index + 1} type`} value={entry.kind} onChange={(e) => setEntry(entry.key, 'kind', e.target.value)} className={`mt-1 ${selectClass}`}><option value="in">Receipt (in)</option><option value="out">Issue (out)</option></select></label>
+              <label className="block col-span-3 @lg:col-span-6"><span className={rowLabelClass}>Quantity</span><input aria-label={`Movement ${index + 1} quantity`} type="number" min={1} inputMode="numeric" value={entry.quantity} onChange={(e) => setEntry(entry.key, 'quantity', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-4 @lg:col-span-7"><span className={rowLabelClass}>Unit cost ($)</span><input aria-label={`Movement ${index + 1} unit cost`} type="number" min={0} inputMode="decimal" disabled={entry.kind === 'out'} placeholder={entry.kind === 'out' ? 'Average' : ''} value={entry.kind === 'out' ? '' : entry.unitCost} onChange={(e) => setEntry(entry.key, 'unitCost', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <button type="button" onClick={() => setEntries((c) => c.filter((e) => e.key !== entry.key))} aria-label={`Remove movement ${index + 1}`} className={removeButtonWideClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
             </fieldset>
           ))}
           <button type="button" onClick={() => { setEntries((c) => [...c, { key: nextKey, date: '', reference: '', kind: 'in', quantity: '', unitCost: '' }]); setNextKey((k) => k + 1); }} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/[0.08]"><Plus className="h-4 w-4" aria-hidden="true" /> Add movement</button>

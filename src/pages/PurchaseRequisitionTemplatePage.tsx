@@ -5,6 +5,8 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculateRequisition, requisitionFaqs, requisitionSteps } from '../content/purchaseRequisition';
+import { fieldClass, rowClass, removeButtonClass } from '../components/toolForm';
+import { ToolTextField } from '../components/ToolTextField';
 
 export const REQUISITION_TEMPLATE_XLSX = '/templates/purchase-requisition-template.xlsx';
 
@@ -28,17 +30,8 @@ const exampleLines: DraftLine[] = [
 ];
 
 const usd = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 
-function TextField({ id, label, value, onChange, type = 'text', placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return (
-    <label htmlFor={id} className="block">
-      <span className="text-xs font-medium text-white/70">{label}</span>
-      <input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={`mt-1.5 ${inputClass}`} />
-    </label>
-  );
-}
 
 function RequisitionBuilder() {
   const id = useId();
@@ -56,36 +49,36 @@ function RequisitionBuilder() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr] print:block">
-      <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
+      <div className="@container min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Fill in your purchase requisition</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-no`} label="Requisition no." value={header.number} onChange={setField('number')} />
-          <TextField id={`${id}-date`} label="Date" type="date" value={header.date} onChange={setField('date')} />
-          <TextField id={`${id}-needed`} label="Date needed" type="date" value={header.needed} onChange={setField('needed')} />
-          <TextField id={`${id}-by`} label="Requested by" value={header.requestedBy} onChange={setField('requestedBy')} />
-          <TextField id={`${id}-dept`} label="Department" value={header.department} onChange={setField('department')} />
-          <TextField id={`${id}-supplier`} label="Suggested supplier" value={header.supplier} onChange={setField('supplier')} />
+        <div className="mt-5 grid grid-cols-2 gap-4 @xl:grid-cols-3">
+          <ToolTextField id={`${id}-no`} label="Requisition no." value={header.number} onChange={setField('number')} />
+          <ToolTextField id={`${id}-date`} label="Date" type="date" value={header.date} onChange={setField('date')} />
+          <ToolTextField id={`${id}-needed`} label="Date needed" type="date" value={header.needed} onChange={setField('needed')} />
+          <ToolTextField id={`${id}-by`} label="Requested by" value={header.requestedBy} onChange={setField('requestedBy')} />
+          <ToolTextField id={`${id}-dept`} label="Department" value={header.department} onChange={setField('department')} />
+          <ToolTextField id={`${id}-supplier`} label="Suggested supplier" value={header.supplier} onChange={setField('supplier')} />
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <TextField id={`${id}-company`} label="Your business" value={header.company} onChange={setField('company')} />
-          <TextField id={`${id}-approver`} label="Approver" value={header.approver} onChange={setField('approver')} />
+        <div className="mt-4 grid gap-4 @lg:grid-cols-2">
+          <ToolTextField id={`${id}-company`} label="Your business" value={header.company} onChange={setField('company')} />
+          <ToolTextField id={`${id}-approver`} label="Approver" value={header.approver} onChange={setField('approver')} />
         </div>
-        <div className="mt-6 space-y-3">
+        <div className="@container mt-6 space-y-3">
           {lines.map((line, index) => (
-            <fieldset key={line.key} className="grid grid-cols-3 gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[0.9fr_1.8fr_0.6fr_0.8fr_auto]">
+            <fieldset key={line.key} className={rowClass}>
               <legend className="sr-only">Line {index + 1}</legend>
-              <input aria-label={`Line ${index + 1} item`} placeholder="Item / SKU" value={line.item} onChange={(e) => setLine(line.key, 'item', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={`col-span-2 sm:col-span-1 ${inputClass}`} />
-              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="numeric" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} estimated unit cost`} placeholder="Unit cost" type="number" min={0} step="0.01" inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={inputClass} />
-              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className="flex h-9 w-9 items-center justify-center justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+              <input aria-label={`Line ${index + 1} item`} placeholder="Item / SKU" value={line.item} onChange={(e) => setLine(line.key, 'item', e.target.value)} className={`col-span-6 @md:col-span-2 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={`col-span-7 @md:col-span-4 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="numeric" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={`col-span-3 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} estimated unit cost`} placeholder="Unit cost" type="number" min={0} step="0.01" inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={`col-span-4 ${fieldClass}`} />
+              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className={removeButtonClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
             </fieldset>
           ))}
           <button type="button" onClick={addLine} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/[0.08]"><Plus className="h-4 w-4" aria-hidden="true" /> Add line</button>
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-[2fr_1fr]">
-          <TextField id={`${id}-reason`} label="Reason for purchase" value={header.reason} onChange={setField('reason')} />
-          <TextField id={`${id}-extra`} label="Tax and shipping, est. ($)" type="number" value={header.extra} onChange={setField('extra')} />
+          <ToolTextField id={`${id}-reason`} label="Reason for purchase" value={header.reason} onChange={setField('reason')} />
+          <ToolTextField id={`${id}-extra`} label="Tax and shipping, est. ($)" type="number" value={header.extra} onChange={setField('extra')} />
         </div>
         <p className="mt-5 text-xs leading-5 text-amber-100/60">The two lines are example values. Nothing you type leaves your browser.</p>
       </div>

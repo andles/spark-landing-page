@@ -110,7 +110,7 @@ function ReorderPointCalculator() {
               <NumberField id={field('leadTimeStdDevDays')} label="Lead time standard deviation" hint="Use 0 if your supplier is consistent." value={values.leadTimeStdDevDays} onChange={set('leadTimeStdDevDays')} suffix="days" />
               <label htmlFor={field('serviceLevel')} className="block sm:col-span-2">
                 <span className="text-sm font-medium text-white/85">Target service level</span>
-                <select id={field('serviceLevel')} value={serviceLevel} onChange={(event) => setServiceLevel(Number(event.target.value))} className="mt-2 w-full rounded-xl border border-white/[0.1] bg-[#06080d] px-4 py-3 text-base text-white outline-none focus:border-cyan-300/50">
+                <select id={field('serviceLevel')} value={serviceLevel} onChange={(event) => setServiceLevel(Number(event.target.value))} className="tool-select mt-2 w-full rounded-xl border border-white/[0.1] bg-[#06080d] px-4 py-3 text-base text-white outline-none [color-scheme:dark] focus:border-cyan-300/50">
                   {serviceLevels.map((level) => <option key={level.value} value={level.value}>{level.label} (Z = {level.z})</option>)}
                 </select>
               </label>

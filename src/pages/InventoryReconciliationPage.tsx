@@ -5,6 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { reconcile, reconciliationFaqs, reconciliationSteps } from '../content/reconciliation';
+import { fieldClass, rowLabelClass, rowWideClass, removeButtonWideClass } from '../components/toolForm';
 
 // Every card describes behavior already shipped in the Spark monorepo
 // (StockMovementMcpTools.AdjustStock mode=count sets a location's on-hand to
@@ -29,7 +30,6 @@ const exampleLines: DraftLine[] = [
 
 const usd = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 const signed = (value: number) => (value > 0 ? `+${usd(value)}` : usd(value));
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 const num = (value: string) => (value === '' ? Number.NaN : Number(value));
 
@@ -43,18 +43,18 @@ function ReconciliationSheet() {
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Record vs count</p>
-        <div className="mt-4 space-y-3">
+        <div className="@container mt-4 space-y-3">
           {lines.map((line, index) => {
             const v = r?.lines[index];
             return (
-              <fieldset key={line.key} className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[1fr_0.7fr_0.7fr_0.7fr_auto]">
+              <fieldset key={line.key} className={rowWideClass}>
                 <legend className="sr-only">Item {index + 1}</legend>
-                <label className="block"><span className="text-[11px] text-white/45">SKU</span><input aria-label={`Item ${index + 1} SKU`} value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-                <label className="block"><span className="text-[11px] text-white/45">On record</span><input aria-label={`Item ${index + 1} on record`} type="number" min={0} inputMode="numeric" value={line.onRecord} onChange={(e) => setLine(line.key, 'onRecord', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-                <label className="block"><span className="text-[11px] text-white/45">Counted</span><input aria-label={`Item ${index + 1} counted`} type="number" min={0} inputMode="numeric" value={line.counted} onChange={(e) => setLine(line.key, 'counted', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-                <label className="block"><span className="text-[11px] text-white/45">Unit cost ($)</span><input aria-label={`Item ${index + 1} unit cost`} type="number" min={0} inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-                <button type="button" onClick={() => setLines((c) => c.filter((l) => l.key !== line.key))} aria-label={`Remove item ${index + 1}`} className="col-span-2 flex h-9 w-9 items-center justify-center self-end justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white sm:col-span-1"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
-                {v && v.units !== 0 ? <p className={`col-span-2 text-xs sm:col-span-5 ${v.units < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>{v.units > 0 ? '+' : ''}{v.units} units, {signed(v.value)}{v.pct !== null ? ` (${v.pct > 0 ? '+' : ''}${v.pct.toFixed(1)}%)` : ''}</p> : null}
+                <label className="block col-span-6 @lg:col-span-3"><span className={rowLabelClass}>SKU</span><input aria-label={`Item ${index + 1} SKU`} value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+                <label className="block col-span-2 @lg:col-span-3"><span className={rowLabelClass}>On record</span><input aria-label={`Item ${index + 1} on record`} type="number" min={0} inputMode="numeric" value={line.onRecord} onChange={(e) => setLine(line.key, 'onRecord', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+                <label className="block col-span-2 @lg:col-span-3"><span className={rowLabelClass}>Counted</span><input aria-label={`Item ${index + 1} counted`} type="number" min={0} inputMode="numeric" value={line.counted} onChange={(e) => setLine(line.key, 'counted', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+                <label className="block col-span-3 @lg:col-span-3"><span className={rowLabelClass}>Unit cost ($)</span><input aria-label={`Item ${index + 1} unit cost`} type="number" min={0} inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+                <button type="button" onClick={() => setLines((c) => c.filter((l) => l.key !== line.key))} aria-label={`Remove item ${index + 1}`} className={removeButtonWideClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+                {v && v.units !== 0 ? <p className={`col-span-7 text-xs @lg:col-span-13 ${v.units < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>{v.units > 0 ? '+' : ''}{v.units} units, {signed(v.value)}{v.pct !== null ? ` (${v.pct > 0 ? '+' : ''}${v.pct.toFixed(1)}%)` : ''}</p> : null}
               </fieldset>
             );
           })}
