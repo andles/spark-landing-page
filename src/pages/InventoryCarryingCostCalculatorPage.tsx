@@ -5,6 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import NumberField from '../agency/CalculatorNumberField';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
+import ToolNextStep from '../agency/ToolNextStep';
 import { calculateCarryingCost, carryingCostFaqs } from '../content/carryingCost';
 
 type Field = 'averageInventoryValue' | 'costOfCapitalPct' | 'storage' | 'service' | 'risk' | 'unitCost' | 'daysHeld';
@@ -144,6 +145,8 @@ export function InventoryCarryingCostCalculatorPage() {
           <section className="px-6 pb-20 md:px-8 lg:pb-28">
             <div className="mx-auto max-w-[1120px]"><CarryingCostCalculator /></div>
           </section>
+
+          <ToolNextStep text="Carrying too much stock? Spark Inventory forecasts every SKU and recommends order sizes that keep carrying cost down without stockouts." />
 
           <section className="border-y border-white/[0.06] bg-white/[0.015] px-6 py-20 md:px-8 lg:py-24">
             <div className="mx-auto grid max-w-[1120px] gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-20">

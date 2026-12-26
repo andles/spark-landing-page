@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
+import ToolNextStep from '../agency/ToolNextStep';
 import { bomFaqs, bomFields, calculateBom } from '../content/billOfMaterials';
 
 export const BOM_TEMPLATE_XLSX = '/templates/bill-of-materials-template.xlsx';
@@ -256,6 +257,8 @@ export function BillOfMaterialsTemplatePage() {
           <section className="px-6 pb-20 md:px-8 lg:pb-28 print:p-0">
             <div className="mx-auto max-w-[1180px]"><BomBuilder /></div>
           </section>
+
+          <ToolNextStep text="Keeping BOMs in a spreadsheet? Spark Inventory uses them to plan builds, consume components and reorder parts before they run out." />
 
           <section className="border-y border-white/[0.06] bg-white/[0.015] px-6 py-20 md:px-8 lg:py-24 print:hidden">
             <div className="mx-auto grid max-w-[1120px] gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-20">
