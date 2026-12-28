@@ -81,9 +81,9 @@ export default function InventoryReorderWalkthroughPage() {
         <section className="px-6 pb-20 md:px-8 lg:pb-28">
           <ScrollReveal className="mx-auto max-w-[1180px]">
             <MarketingVideo
-              mp4Src="/walkthrough/full-reorder-walkthrough.mp4?v=5"
+              mp4Src="/walkthrough/full-reorder-walkthrough.mp4?v=6"
               posterSrc="/walkthrough/full-reorder-walkthrough-poster.png"
-              captionsSrc="/walkthrough/full-reorder-walkthrough.vtt"
+              captionsSrc="/walkthrough/full-reorder-walkthrough.vtt?v=6"
               videoLabel="From demand signal to reviewed purchase order product walkthrough"
               className="rounded-[2rem] border border-white/[0.1] bg-[#090d15] p-2 shadow-[0_35px_100px_rgba(0,0,0,0.45)] sm:p-3"
             />

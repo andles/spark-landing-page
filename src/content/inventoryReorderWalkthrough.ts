@@ -10,5 +10,5 @@ export const inventoryReorderWalkthroughTranscript = [
   'The existing purchase order stays part of the decision. The inbound quantity, expected delivery, supplier, line items, and total are all available for review. That context helps prevent a duplicate order made from an incomplete stock count.',
   'To show the approval step, here is a second captured demo recommendation. Sparki found an item needing replenishment, prepared a purchase order proposal, and showed the vendor, destination, quantity, unit cost, and estimated total before creating anything.',
   'After review, the user selected Create PO. Spark created a draft purchase order with the item and supplier details already filled in. The draft remained under team control. It was not issued or emailed to the vendor.',
-  "The same workflow can begin in Sparki or through Spark's MCP connector. Ask what needs attention, inspect the evidence, and prepare a draft for review. Forecasting is available free, while purchase order workflows are part of Spark's operating plans. See the full walkthrough at sparkinventory.com.",
+  "The same workflow can begin in Sparki or through Spark's MCP connector. Ask what needs attention, inspect the evidence, and prepare a draft for review. See the full walkthrough at sparkinventory.com.",
 ] as const;
