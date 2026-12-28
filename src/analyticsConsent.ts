@@ -36,7 +36,8 @@ function consentValues(): Map<string, string> | undefined {
       return [entry.slice(0, separator), entry.slice(separator + 1)];
     }));
   } catch {
-    // Malformed or expired consent never authorizes collection.
+    // Read as no recorded choice: collection stays off under an opt-in law, and
+    // the opt-out default applies under the US notice.
     return undefined;
   }
 }
