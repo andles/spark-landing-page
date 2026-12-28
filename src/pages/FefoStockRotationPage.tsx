@@ -6,6 +6,7 @@ import AgencyHeader from '../agency/AgencyHeader';
 import NumberField from '../agency/CalculatorNumberField';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { fefoFaqs, rotateStock } from '../content/fefo';
+import { fieldClass, rowLabelClass, rowWideClass, removeButtonWideClass } from '../components/toolForm';
 // Every card describes behavior already shipped in the Spark monorepo
 // (Inventory rows carry TrackingLot and TrackingExpiry; InventoryService and
 // PickListMcpTools pick oldest stock first as earliest expiry, then oldest
@@ -25,7 +26,6 @@ const exampleLots: DraftLot[] = [
   { key: 3, label: 'Lot C', units: '50', received: '2026-12-10', expires: '2027-06-01' },
 ];
 
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 const num = (value: string) => (value === '' ? Number.NaN : Number(value));
 
@@ -48,15 +48,15 @@ function RotationPlanner() {
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Lots on hand</p>
-        <div className="mt-4 space-y-3">
+        <div className="@container mt-4 space-y-3">
           {lots.map((lot, index) => (
-            <fieldset key={lot.key} className="grid grid-cols-2 gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[0.8fr_0.6fr_1fr_1fr_auto]">
+            <fieldset key={lot.key} className={rowWideClass}>
               <legend className="sr-only">Lot {index + 1}</legend>
-              <label className="block"><span className="text-[11px] text-white/45">Lot</span><input aria-label={`Lot ${index + 1} name`} value={lot.label} onChange={(e) => setLot(lot.key, 'label', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Units</span><input aria-label={`Lot ${index + 1} units`} type="number" min={0} inputMode="numeric" value={lot.units} onChange={(e) => setLot(lot.key, 'units', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Received</span><input aria-label={`Lot ${index + 1} received date`} type="date" value={lot.received} onChange={(e) => setLot(lot.key, 'received', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Expires</span><input aria-label={`Lot ${index + 1} expiry date`} type="date" value={lot.expires} onChange={(e) => setLot(lot.key, 'expires', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <button type="button" onClick={() => setLots((c) => c.filter((l) => l.key !== lot.key))} aria-label={`Remove lot ${index + 1}`} className="col-span-2 flex h-9 w-9 items-center justify-center self-end justify-self-end rounded-lg sm:col-span-1 border border-white/[0.1] text-white/50 hover:text-white"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+              <label className="block col-span-3 @lg:col-span-2"><span className={rowLabelClass}>Lot</span><input aria-label={`Lot ${index + 1} name`} value={lot.label} onChange={(e) => setLot(lot.key, 'label', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-3 @lg:col-span-2"><span className={rowLabelClass}>Units</span><input aria-label={`Lot ${index + 1} units`} type="number" min={0} inputMode="numeric" value={lot.units} onChange={(e) => setLot(lot.key, 'units', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-7 @lg:col-span-4"><span className={rowLabelClass}>Received</span><input aria-label={`Lot ${index + 1} received date`} type="date" value={lot.received} onChange={(e) => setLot(lot.key, 'received', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-7 @lg:col-span-4"><span className={rowLabelClass}>Expires</span><input aria-label={`Lot ${index + 1} expiry date`} type="date" value={lot.expires} onChange={(e) => setLot(lot.key, 'expires', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <button type="button" onClick={() => setLots((c) => c.filter((l) => l.key !== lot.key))} aria-label={`Remove lot ${index + 1}`} className={removeButtonWideClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
             </fieldset>
           ))}
           <button type="button" onClick={addLot} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/[0.08]"><Plus className="h-4 w-4" aria-hidden="true" /> Add lot</button>

@@ -5,6 +5,8 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { bomFaqs, bomFields, calculateBom } from '../content/billOfMaterials';
+import { fieldClass } from '../components/toolForm';
+import { ToolTextField } from '../components/ToolTextField';
 
 export const BOM_TEMPLATE_XLSX = '/templates/bill-of-materials-template.xlsx';
 
@@ -46,17 +48,7 @@ const MAX_LINES = 20;
 const money = (value: number, digits = 2) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits });
 const qty = (value: number) => value.toLocaleString('en-US', { maximumFractionDigits: 3 });
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
-const numberInput = `${inputClass} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`;
 
-function TextField({ id, label, value, onChange, type = 'text' }: { id: string; label: string; value: string; onChange: (value: string) => void; type?: string }) {
-  return (
-    <label htmlFor={id} className="block">
-      <span className="text-xs font-medium text-white/70">{label}</span>
-      <input id={id} type={type} min={type === 'number' ? 0 : undefined} step={type === 'number' ? 'any' : undefined} inputMode={type === 'number' ? 'decimal' : undefined} value={value} onChange={(event) => onChange(event.target.value)} className={`mt-1.5 ${type === 'number' ? numberInput : inputClass}`} />
-    </label>
-  );
-}
 
 function BomBuilder() {
   const id = useId();
@@ -87,12 +79,12 @@ function BomBuilder() {
       <div className="rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Finished good</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div className="sm:col-span-2"><TextField id={`${id}-product`} label="Product name" value={header.product} onChange={setField('product')} /></div>
-          <TextField id={`${id}-sku`} label="SKU" value={header.sku} onChange={setField('sku')} />
-          <TextField id={`${id}-rev`} label="Revision" value={header.revision} onChange={setField('revision')} />
-          <TextField id={`${id}-build`} label="Units to build" type="number" value={header.build} onChange={setField('build')} />
+          <div className="sm:col-span-2"><ToolTextField id={`${id}-product`} label="Product name" value={header.product} onChange={setField('product')} /></div>
+          <ToolTextField id={`${id}-sku`} label="SKU" value={header.sku} onChange={setField('sku')} />
+          <ToolTextField id={`${id}-rev`} label="Revision" value={header.revision} onChange={setField('revision')} />
+          <ToolTextField id={`${id}-build`} label="Units to build" type="number" value={header.build} onChange={setField('build')} />
         </div>
-        <div className="mt-4 max-w-xs"><TextField id={`${id}-labor`} label="Labor and overhead per unit ($)" type="number" value={header.labor} onChange={setField('labor')} /></div>
+        <div className="mt-4 max-w-xs"><ToolTextField id={`${id}-labor`} label="Labor and overhead per unit ($)" type="number" value={header.labor} onChange={setField('labor')} /></div>
 
         <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Components per finished unit</p>
         <div className="mt-4 overflow-x-auto">
@@ -112,13 +104,13 @@ function BomBuilder() {
             <tbody>
               {lines.map((line, index) => (
                 <tr key={line.key}>
-                  <td className="py-1.5"><input aria-label={`Component ${index + 1} SKU`} value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={inputClass} placeholder="SKU" /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} description`} value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={inputClass} placeholder="Description" /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} quantity per finished unit`} type="number" inputMode="decimal" min={0} step="any" value={line.quantityPer} onChange={(e) => setLine(line.key, 'quantityPer', e.target.value)} className={numberInput} /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} unit of measure`} value={line.unit} onChange={(e) => setLine(line.key, 'unit', e.target.value)} className={inputClass} /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} unit cost in dollars`} type="number" inputMode="decimal" min={0} step="any" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={numberInput} /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} scrap percent`} type="number" inputMode="decimal" min={0} max={100} step="any" value={line.scrapPct} onChange={(e) => setLine(line.key, 'scrapPct', e.target.value)} className={numberInput} /></td>
-                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} stock on hand`} type="number" inputMode="decimal" min={0} step="any" value={line.onHand} onChange={(e) => setLine(line.key, 'onHand', e.target.value)} className={numberInput} placeholder="Optional" /></td>
+                  <td className="py-1.5"><input aria-label={`Component ${index + 1} SKU`} value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={fieldClass} placeholder="SKU" /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} description`} value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={fieldClass} placeholder="Description" /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} quantity per finished unit`} type="number" inputMode="decimal" min={0} step="any" value={line.quantityPer} onChange={(e) => setLine(line.key, 'quantityPer', e.target.value)} className={fieldClass} /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} unit of measure`} value={line.unit} onChange={(e) => setLine(line.key, 'unit', e.target.value)} className={fieldClass} /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} unit cost in dollars`} type="number" inputMode="decimal" min={0} step="any" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={fieldClass} /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} scrap percent`} type="number" inputMode="decimal" min={0} max={100} step="any" value={line.scrapPct} onChange={(e) => setLine(line.key, 'scrapPct', e.target.value)} className={fieldClass} /></td>
+                  <td className="py-1.5 pl-2"><input aria-label={`Component ${index + 1} stock on hand`} type="number" inputMode="decimal" min={0} step="any" value={line.onHand} onChange={(e) => setLine(line.key, 'onHand', e.target.value)} className={fieldClass} placeholder="Optional" /></td>
                   <td className="py-1.5 pl-2 text-right">
                     <button type="button" onClick={() => removeLine(line.key)} disabled={lines.length <= 1} aria-label={`Remove component ${index + 1}`} className="rounded-lg p-2 text-white/45 hover:text-white disabled:opacity-30"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </td>

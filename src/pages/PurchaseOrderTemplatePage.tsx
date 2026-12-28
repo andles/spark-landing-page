@@ -5,6 +5,8 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculatePurchaseOrder, purchaseOrderFaqs, purchaseOrderFields } from '../content/purchaseOrderTemplate';
+import { fieldClass, rowClass, removeButtonClass } from '../components/toolForm';
+import { ToolTextField } from '../components/ToolTextField';
 
 export const PURCHASE_ORDER_TEMPLATE_XLSX = '/templates/purchase-order-template.xlsx';
 
@@ -34,16 +36,7 @@ const exampleLines: DraftLine[] = [
 ];
 
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 
-function TextField({ id, label, value, onChange, type = 'text', placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return (
-    <label htmlFor={id} className="block">
-      <span className="text-xs font-medium text-white/70">{label}</span>
-      <input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={`mt-1.5 ${inputClass}`} />
-    </label>
-  );
-}
 
 function PurchaseOrderBuilder() {
   const id = useId();
@@ -69,29 +62,29 @@ function PurchaseOrderBuilder() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr] print:block">
-      <div className="rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
+      <div className="@container min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Fill in your purchase order</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-po`} label="PO number" value={header.poNumber} onChange={setField('poNumber')} />
-          <TextField id={`${id}-date`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
-          <TextField id={`${id}-req`} label="Required by" type="date" value={header.requiredBy} onChange={setField('requiredBy')} />
+        <div className="mt-5 grid grid-cols-2 gap-4 @xl:grid-cols-3">
+          <ToolTextField id={`${id}-po`} label="PO number" value={header.poNumber} onChange={setField('poNumber')} />
+          <ToolTextField id={`${id}-date`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
+          <ToolTextField id={`${id}-req`} label="Required by" type="date" value={header.requiredBy} onChange={setField('requiredBy')} />
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <TextField id={`${id}-buyer`} label="Your company" placeholder="Company name and address" value={header.buyer} onChange={setField('buyer')} />
-          <TextField id={`${id}-supplier`} label="Supplier" placeholder="Supplier name and contact" value={header.supplier} onChange={setField('supplier')} />
-          <TextField id={`${id}-ship`} label="Ship to" placeholder="Warehouse or store address" value={header.shipTo} onChange={setField('shipTo')} />
-          <TextField id={`${id}-terms`} label="Payment terms" value={header.terms} onChange={setField('terms')} />
+        <div className="mt-4 grid gap-4 @lg:grid-cols-2">
+          <ToolTextField id={`${id}-buyer`} label="Your company" placeholder="Company name and address" value={header.buyer} onChange={setField('buyer')} />
+          <ToolTextField id={`${id}-supplier`} label="Supplier" placeholder="Supplier name and contact" value={header.supplier} onChange={setField('supplier')} />
+          <ToolTextField id={`${id}-ship`} label="Ship to" placeholder="Warehouse or store address" value={header.shipTo} onChange={setField('shipTo')} />
+          <ToolTextField id={`${id}-terms`} label="Payment terms" value={header.terms} onChange={setField('terms')} />
         </div>
 
-        <div className="mt-6 space-y-3">
+        <div className="@container mt-6 space-y-3">
           {lines.map((line, index) => (
-            <fieldset key={line.key} className="grid grid-cols-[1fr_1fr] gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[0.9fr_1.6fr_0.6fr_0.8fr_auto]">
+            <fieldset key={line.key} className={rowClass}>
               <legend className="sr-only">Line {index + 1}</legend>
-              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="decimal" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} unit cost in dollars`} placeholder="Unit $" type="number" min={0} step="any" inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={inputClass} />
-              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className="flex h-9 w-9 items-center justify-center justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white">
+              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={`col-span-6 @md:col-span-2 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={`col-span-7 @md:col-span-4 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="decimal" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={`col-span-3 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} unit cost in dollars`} placeholder="Unit $" type="number" min={0} step="any" inputMode="decimal" value={line.unitCost} onChange={(e) => setLine(line.key, 'unitCost', e.target.value)} className={`col-span-4 ${fieldClass}`} />
+              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className={removeButtonClass}>
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </fieldset>
@@ -101,13 +94,13 @@ function PurchaseOrderBuilder() {
           </button>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <TextField id={`${id}-tax`} label="Tax rate (%)" type="number" value={taxPct} onChange={setTaxPct} />
-          <TextField id={`${id}-shipping`} label="Shipping ($)" type="number" value={shipping} onChange={setShipping} />
+        <div className="mt-6 grid gap-4 @lg:grid-cols-2">
+          <ToolTextField id={`${id}-tax`} label="Tax rate (%)" type="number" value={taxPct} onChange={setTaxPct} />
+          <ToolTextField id={`${id}-shipping`} label="Shipping ($)" type="number" value={shipping} onChange={setShipping} />
         </div>
         <label htmlFor={`${id}-notes`} className="mt-4 block">
           <span className="text-xs font-medium text-white/70">Notes</span>
-          <textarea id={`${id}-notes`} rows={2} value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${inputClass}`} />
+          <textarea id={`${id}-notes`} rows={2} value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${fieldClass}`} />
         </label>
         <p className="mt-5 text-xs leading-5 text-amber-100/60">The two lines are example values. Nothing you type leaves your browser.</p>
       </div>

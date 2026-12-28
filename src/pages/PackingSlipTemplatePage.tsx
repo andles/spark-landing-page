@@ -5,6 +5,8 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculatePackingSlip, packingSlipFaqs, packingSlipFields } from '../content/packingSlip';
+import { fieldClass, rowClass, removeButtonClass } from '../components/toolForm';
+import { ToolTextField } from '../components/ToolTextField';
 
 export const PACKING_SLIP_TEMPLATE_XLSX = '/templates/packing-slip-template.xlsx';
 
@@ -34,17 +36,8 @@ const exampleLines: DraftLine[] = [
   { key: 2, sku: 'CAR-1L', description: 'Glass carafe, 1 L', ordered: '6', shipped: '4' },
 ];
 
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 
-function TextField({ id, label, value, onChange, type = 'text', placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return (
-    <label htmlFor={id} className="block">
-      <span className="text-xs font-medium text-white/70">{label}</span>
-      <input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={`mt-1.5 ${inputClass}`} />
-    </label>
-  );
-}
 
 function PackingSlipBuilder() {
   const id = useId();
@@ -64,31 +57,31 @@ function PackingSlipBuilder() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr] print:block">
-      <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
+      <div className="@container min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Fill in your packing slip</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-order`} label="Order number" value={header.orderNumber} onChange={setField('orderNumber')} />
-          <TextField id={`${id}-odate`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
-          <TextField id={`${id}-sdate`} label="Ship date" type="date" value={header.shipDate} onChange={setField('shipDate')} />
-          <TextField id={`${id}-via`} label="Ship via" placeholder="Carrier and service" value={header.shipVia} onChange={setField('shipVia')} />
-          <TextField id={`${id}-track`} label="Tracking number" value={header.tracking} onChange={setField('tracking')} />
-          <TextField id={`${id}-box`} label="Box" value={header.box} onChange={setField('box')} />
+        <div className="mt-5 grid grid-cols-2 gap-4 @xl:grid-cols-3">
+          <ToolTextField id={`${id}-order`} label="Order number" value={header.orderNumber} onChange={setField('orderNumber')} />
+          <ToolTextField id={`${id}-odate`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
+          <ToolTextField id={`${id}-sdate`} label="Ship date" type="date" value={header.shipDate} onChange={setField('shipDate')} />
+          <ToolTextField id={`${id}-via`} label="Ship via" placeholder="e.g. UPS Ground" value={header.shipVia} onChange={setField('shipVia')} />
+          <ToolTextField id={`${id}-track`} label="Tracking number" value={header.tracking} onChange={setField('tracking')} />
+          <ToolTextField id={`${id}-box`} label="Box" value={header.box} onChange={setField('box')} />
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-from`} label="From (your business)" placeholder="Name and return address" value={header.sender} onChange={setField('sender')} />
-          <TextField id={`${id}-shipto`} label="Ship to" placeholder="Customer name and address" value={header.shipTo} onChange={setField('shipTo')} />
-          <TextField id={`${id}-billto`} label="Bill to (optional)" placeholder="If different" value={header.billTo} onChange={setField('billTo')} />
+        <div className="mt-4 grid gap-4 @3xl:grid-cols-3">
+          <ToolTextField id={`${id}-from`} label="From (your business)" placeholder="Name and return address" value={header.sender} onChange={setField('sender')} />
+          <ToolTextField id={`${id}-shipto`} label="Ship to" placeholder="Customer name and address" value={header.shipTo} onChange={setField('shipTo')} />
+          <ToolTextField id={`${id}-billto`} label="Bill to (optional)" placeholder="If different" value={header.billTo} onChange={setField('billTo')} />
         </div>
 
-        <div className="mt-6 space-y-3">
+        <div className="@container mt-6 space-y-3">
           {lines.map((line, index) => (
-            <fieldset key={line.key} className="grid grid-cols-[1fr_1fr] gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[0.9fr_1.8fr_0.7fr_0.7fr_auto]">
+            <fieldset key={line.key} className={rowClass}>
               <legend className="sr-only">Line {index + 1}</legend>
-              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} quantity ordered`} placeholder="Ordered" type="number" min={0} inputMode="numeric" value={line.ordered} onChange={(e) => setLine(line.key, 'ordered', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} quantity shipped`} placeholder="Shipped" type="number" min={0} inputMode="numeric" value={line.shipped} onChange={(e) => setLine(line.key, 'shipped', e.target.value)} className={inputClass} />
-              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className="flex h-9 w-9 items-center justify-center justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white">
+              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={`col-span-6 @md:col-span-2 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={`col-span-7 @md:col-span-4 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} quantity ordered`} placeholder="Ordered" type="number" min={0} inputMode="numeric" value={line.ordered} onChange={(e) => setLine(line.key, 'ordered', e.target.value)} className={`col-span-3 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} quantity shipped`} placeholder="Shipped" type="number" min={0} inputMode="numeric" value={line.shipped} onChange={(e) => setLine(line.key, 'shipped', e.target.value)} className={`col-span-4 ${fieldClass}`} />
+              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className={removeButtonClass}>
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </fieldset>
@@ -99,7 +92,7 @@ function PackingSlipBuilder() {
         </div>
         <label htmlFor={`${id}-notes`} className="mt-4 block">
           <span className="text-xs font-medium text-white/70">Notes</span>
-          <textarea id={`${id}-notes`} rows={2} placeholder="Gift message, handling notes or return instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${inputClass}`} />
+          <textarea id={`${id}-notes`} rows={2} placeholder="Gift message, handling notes or return instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${fieldClass}`} />
         </label>
         <p className="mt-5 text-xs leading-5 text-amber-100/60">The two lines are example values. Nothing you type leaves your browser.</p>
       </div>
