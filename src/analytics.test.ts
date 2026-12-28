@@ -268,6 +268,32 @@ describe('US notice banner (CookieYes ccpa law)', () => {
     expect(sdk.init.mock.calls[0][1].before_send(snapshot)).toBeNull();
   });
 
+  it('keeps Global Privacy Control as an opt-out even after an explicit Accept', async () => {
+    const analytics = await loadAnalytics();
+    usNotice();
+    vi.stubGlobal('navigator', { globalPrivacyControl: true });
+    window.location.pathname = '/pricing';
+    document.cookie = 'cookieyes-consent=action:yes,consent:yes,analytics:yes,advertisement:yes';
+    analytics.capturePageview('/pricing');
+    expect(sdk.opt_in_capturing).not.toHaveBeenCalled();
+    expect(sdk.startSessionRecording).not.toHaveBeenCalled();
+    expect(sdk.init.mock.calls[0][1].before_send(snapshot)).toBeNull();
+  });
+
+  it('waits for the law before honoring a stored Accept under Global Privacy Control', async () => {
+    const { consentResolved, getAnalyticsConsent } = await import('./analyticsConsent');
+    vi.stubGlobal('navigator', { globalPrivacyControl: true });
+    document.cookie = 'cookieyes-consent=action:yes,consent:yes,analytics:yes';
+    Object.assign(window, { getCkyConsent: undefined });
+    expect(consentResolved()).toBe(false);
+    expect(getAnalyticsConsent()).toBe('pending');
+    Object.assign(window, { getCkyConsent: () => ({ activeLaw: 'gdpr' }) });
+    expect(consentResolved()).toBe(true);
+    expect(getAnalyticsConsent()).toBe('accepted');
+    usNotice();
+    expect(getAnalyticsConsent()).toBe('rejected');
+  });
+
   // CookieYes writes analytics:no before any choice under the US notice (its
   // ccpa default for the category is off). That is not an opt-out.
   it('captures with cookies when CookieYes writes analytics:no before any choice', async () => {

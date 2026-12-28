@@ -9,6 +9,8 @@
 // only an explicit choice (action:yes) or Global Privacy Control turns
 // analytics off. An unknown law (CookieYes not loaded yet, or no banner
 // configured for the region) is treated as opt-in.
+// Under an opt-out law Global Privacy Control always wins, even over an explicit
+// Accept: a general banner choice does not override the signal.
 // Keep this file aligned with web-app/src/helpers/analyticsConsent.ts in the
 // monorepo.
 export type AnalyticsConsent = 'pending' | 'accepted' | 'rejected';
@@ -34,7 +36,8 @@ function consentValues(): Map<string, string> | undefined {
       return [entry.slice(0, separator), entry.slice(separator + 1)];
     }));
   } catch {
-    // Malformed or expired consent never authorizes collection.
+    // Read as no recorded choice: collection stays off under an opt-in law, and
+    // the opt-out default applies under the US notice.
     return undefined;
   }
 }
@@ -54,19 +57,27 @@ export function consentLaw(): string {
 // then a US visitor reads as pending, the same as an EU visitor who has not
 // answered yet.
 export function consentResolved(): boolean {
-  return consentLaw() !== '' || consentValues()?.get('action') === 'yes';
+  if (consentLaw() !== '') return true;
+  return !hasGlobalPrivacyControl() && consentValues()?.get('action') === 'yes';
 }
 
 export function isOptOutLaw(law = consentLaw()): boolean {
   return optOutLaws.has(law);
 }
 
+export function hasGlobalPrivacyControl(): boolean {
+  return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true;
+}
+
 export function getAnalyticsConsent(): AnalyticsConsent {
-  const values = consentValues();
-  if (values?.get('action') !== 'yes') {
-    if (!isOptOutLaw()) return 'pending';
-    return hasGlobalPrivacyControl() ? 'rejected' : 'accepted';
+  const law = consentLaw();
+  if (hasGlobalPrivacyControl()) {
+    if (isOptOutLaw(law)) return 'rejected';
+    // A stored Accept waits for the law: under an opt-out law the signal wins.
+    if (law === '') return 'pending';
   }
+  const values = consentValues();
+  if (values?.get('action') !== 'yes') return isOptOutLaw(law) ? 'accepted' : 'pending';
   if (values.get('analytics') === 'yes') return 'accepted';
   if (values.get('analytics') === 'no') return 'rejected';
   return 'pending';
@@ -76,18 +87,12 @@ export function hasAnalyticsConsent(): boolean {
   return getAnalyticsConsent() === 'accepted';
 }
 
-export function hasGlobalPrivacyControl(): boolean {
-  return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true;
-}
-
 // Session replay follows analytics consent once CookieYes reports the law:
 // after an explicit Accept under an opt-in law, and under the US notice until
 // the visitor opts out of analytics. The US notice names the recording, and a
 // browser sending Global Privacy Control is never recorded under it.
 export function hasReplayConsent(): boolean {
-  const law = consentLaw();
-  if (law === '' || !hasAnalyticsConsent()) return false;
-  return !isOptOutLaw(law) || !hasGlobalPrivacyControl();
+  return consentLaw() !== '' && hasAnalyticsConsent();
 }
 
 export function subscribeAnalyticsConsent(onChange: () => void): () => void {
