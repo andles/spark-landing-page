@@ -44,6 +44,8 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/purchase-requisition-template/', label: 'Purchase requisition template', description: 'Excel and PDF requisition form with approval', group: 'template' },
   { href: '/price-list-template/', label: 'Price list template', description: 'Excel price list with discounts and breaks', group: 'template' },
   { href: '/vendor-list-template/', label: 'Vendor list template', description: 'Excel vendor list and supplier scorecard', group: 'template' },
+  { href: '/proforma-invoice-template/', label: 'Proforma invoice template', description: 'Excel and PDF proforma with deposit', group: 'template' },
+  { href: '/transfer-order-template/', label: 'Transfer order template', description: 'Stock transfer form for Excel and PDF', group: 'template' },
   { href: '/goods-received-note-template/', label: 'Goods received note template', description: 'Excel and PDF GRN', group: 'template' },
   { href: '/bill-of-materials-template/', label: 'Bill of materials template', description: 'Excel BOM with cost per unit', group: 'template' },
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },

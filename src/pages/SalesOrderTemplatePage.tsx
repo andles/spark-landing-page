@@ -5,7 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculateSalesOrder, salesOrderFaqs, salesOrderFields, salesOrderVsInvoice } from '../content/salesOrder';
-import { fieldClass, rowClass, removeButtonClass } from '../components/toolForm';
+import { fieldClass, rowClass, removeButtonClass, textareaClass } from '../components/toolForm';
 import { ToolTextField } from '../components/ToolTextField';
 
 export const SALES_ORDER_TEMPLATE_XLSX = '/templates/sales-order-template.xlsx';
@@ -100,7 +100,7 @@ function SalesOrderBuilder() {
         </div>
         <label htmlFor={`${id}-notes`} className="mt-4 block">
           <span className="text-xs font-medium text-white/70">Notes and terms of sale</span>
-          <textarea id={`${id}-notes`} rows={2} placeholder="Deposit, returns policy or delivery instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${fieldClass}`} />
+          <textarea id={`${id}-notes`} rows={2} placeholder="Deposit, returns policy or delivery instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${textareaClass}`} />
         </label>
         <p className="mt-5 text-xs leading-5 text-amber-100/60">The two lines are example values. Nothing you type leaves your browser.</p>
       </div>

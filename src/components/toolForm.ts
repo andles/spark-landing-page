@@ -28,3 +28,6 @@ export const rowWideClass = `${rowClass} @lg:grid-cols-[repeat(12,minmax(0,1fr))
 export const removeButtonClass =
   'col-start-7 row-start-1 flex h-10 w-9 items-center justify-center justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white';
 export const removeButtonWideClass = `${removeButtonClass} @lg:col-start-13`;
+
+/** Multi-line notes field: the field style without the fixed single-line height. */
+export const textareaClass = fieldClass.replace('h-10', 'min-h-20 py-2');
