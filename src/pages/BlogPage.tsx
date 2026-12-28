@@ -4,11 +4,10 @@ import { useParams } from 'react-router-dom';
 import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import { capturePageNotFound } from '../analytics';
-import { installSoroCardNavigation } from '../blog/soroCardNavigation';
-
 import { ProductUpdate } from '../blog/ProductUpdate';
-
-const SORO_EMBED_URL = 'https://app.trysoro.com/api/embed/8a7f0d25-8c1f-451d-81aa-277ecf3a5ae9?theme=dark';
+import { SORO_EMBED_URL } from '../blog/soro';
+import { installSoroCardNavigation } from '../blog/soroCardNavigation';
+import { reportSoroSighting } from '../blog/soroSighting';
 
 export default function BlogPage({ productUpdate = false }: { productUpdate?: boolean }) {
   const { slug } = useParams();
@@ -56,6 +55,12 @@ function Archive() {
     if (more.current) more.current.hidden = count <= limit;
     if (empty.current) empty.current.hidden = count !== 0;
   }, [query, limit, contents]);
+
+  // The widget reports itself to Soro when it runs. Report the edge-rendered
+  // list the same way, or Soro concludes the blog was disconnected.
+  useEffect(() => {
+    if (contents.__html) reportSoroSighting();
+  }, [contents]);
 
   // Preserve the widget fallback when the edge cannot serve the live list.
   useEffect(() => {

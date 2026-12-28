@@ -12,16 +12,18 @@
 // gives every article its own path, /blog/<slug>/, rendered on each request
 // from Soro's live article list (no rebuild when Soro publishes). ?post= links
 // permanently redirect there, /blog/ links to the paths, and the sitemap lists
-// them. Soro's widget still runs on /blog/ itself.
+// them. Soro's widget runs on /blog/ only when the edge could not fill the list;
+// otherwise the page reports itself to Soro (see soroSighting.ts).
 //
 // Everything here is plain TypeScript with no imports so it runs in both the
 // Deno edge runtime and Vitest.
 
 const SORO_API_BASE = 'https://app.trysoro.com';
 const SORO_TOKEN = '8a7f0d25-8c1f-451d-81aa-277ecf3a5ae9';
-const SITE_URL = 'https://sparkinventory.com';
+export const SITE_URL = 'https://sparkinventory.com';
 
 export const SORO_EMBED_URL = `${SORO_API_BASE}/api/embed/${SORO_TOKEN}?theme=dark`;
+export const SORO_SIGHTINGS_URL = `${SORO_API_BASE}/api/embed/${SORO_TOKEN}/sightings`;
 
 export interface SoroArticle {
   id: string;
