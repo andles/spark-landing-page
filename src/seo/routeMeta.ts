@@ -1215,7 +1215,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Inventory Reorder Walkthrough: Forecast to Draft PO | Spark',
     description:
       'Watch Spark turn sales history, seasonality, stock, incoming supply, and purchasing constraints into a draft purchase order you review.',
-    lastModified: '2026-09-17',
+    lastModified: '2026-12-28',
     schema: [
       {
         '@type': 'VideoObject',
@@ -1225,7 +1225,7 @@ export const routeMeta: RouteMeta[] = [
         thumbnailUrl: [`${SITE_URL}/walkthrough/full-reorder-walkthrough-poster.png`],
         contentUrl: `${SITE_URL}/walkthrough/full-reorder-walkthrough.mp4`,
         uploadDate: '2026-09-17',
-        duration: 'PT2M50S',
+        duration: 'PT2M44S',
         inLanguage: 'en',
         transcript: inventoryReorderWalkthroughTranscript.join(' '),
         publisher: { '@id': `${SITE_URL}/#organization` },
