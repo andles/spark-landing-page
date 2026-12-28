@@ -19,7 +19,8 @@ rejection, and nothing is written to the browser. Under the US notice (CookieYes
 law `ccpa`, used outside Europe) analytics is on until the visitor opts out,
 as the privacy policy says. CookieYes writes `analytics:no` there before any
 choice (its ccpa default for the category is off), so only an explicit choice
-(`action:yes`) or Global Privacy Control switches a US visitor to cookieless. Accepting
+(`action:yes`) or Global Privacy Control switches a US visitor to cookieless, and
+the signal wins there even over an explicit Accept. Otherwise, accepting
 analytics switches to normal cookie capture; rejecting keeps it cookieless. A
 visit is counted once even when the choice is made on that page.
 CookieYes loads asynchronously, often after the first paint, so after loading
