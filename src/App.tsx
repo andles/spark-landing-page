@@ -100,6 +100,8 @@ const StockLedgerPage = lazy(() => R.StockLedgerPage().then((m) => ({ default: m
 const KanbanInventoryPage = lazy(() => R.KanbanInventoryPage().then((m) => ({ default: m.KanbanInventoryPage })));
 const PriceListTemplatePage = lazy(() => R.PriceListTemplatePage().then((m) => ({ default: m.PriceListTemplatePage })));
 const VendorListTemplatePage = lazy(() => R.VendorListTemplatePage().then((m) => ({ default: m.VendorListTemplatePage })));
+const ProformaInvoiceTemplatePage = lazy(() => R.ProformaInvoiceTemplatePage().then((m) => ({ default: m.ProformaInvoiceTemplatePage })));
+const TransferOrderTemplatePage = lazy(() => R.TransferOrderTemplatePage().then((m) => ({ default: m.TransferOrderTemplatePage })));
 const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
@@ -226,6 +228,8 @@ function App() {
             <Route path="/kanban-inventory" element={<KanbanInventoryPage />} />
             <Route path="/price-list-template" element={<PriceListTemplatePage />} />
             <Route path="/vendor-list-template" element={<VendorListTemplatePage />} />
+            <Route path="/proforma-invoice-template" element={<ProformaInvoiceTemplatePage />} />
+            <Route path="/transfer-order-template" element={<TransferOrderTemplatePage />} />
             <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />

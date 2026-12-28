@@ -44,6 +44,8 @@ import { stockLedgerFaqs } from '../content/stockLedger';
 import { kanbanFaqs } from '../content/kanban';
 import { priceListFaqs } from '../content/priceList';
 import { vendorFaqs } from '../content/vendorScorecard';
+import { proformaInvoiceFaqs } from '../content/proformaInvoice';
+import { transferOrderFaqs } from '../content/transferOrder';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1469,6 +1471,44 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/vendor-list-template/#faq`, vendorFaqs),
+    ],
+  },
+  {
+    path: '/proforma-invoice-template',
+    title: 'Free Proforma Invoice Template (Excel, PDF) | Spark',
+    description:
+      'Free proforma invoice template with tax, shipping, a deposit and the balance due. Print to PDF or download for Excel. Plus proforma vs commercial invoice.',
+    lastModified: '2026-12-28',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/proforma-invoice-template/#template`,
+        name: 'Proforma Invoice Template',
+        url: `${SITE_URL}/templates/proforma-invoice-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/proforma-invoice-template/#faq`, proformaInvoiceFaqs),
+    ],
+  },
+  {
+    path: '/transfer-order-template',
+    title: 'Transfer Order Template: Free Stock Transfer Form | Spark',
+    description:
+      'Free transfer order template and stock transfer form: move stock between locations with units, value in transit and sign-off at both ends. Excel and PDF.',
+    lastModified: '2026-12-28',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/transfer-order-template/#template`,
+        name: 'Transfer Order Template',
+        url: `${SITE_URL}/templates/transfer-order-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/transfer-order-template/#faq`, transferOrderFaqs),
     ],
   },
   {
