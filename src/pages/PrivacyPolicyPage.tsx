@@ -11,7 +11,7 @@ export function PrivacyPolicyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      subtitle="Effective date: 12/14/2026"
+      subtitle="Effective date: 12/28/2026"
     >
       <LegalP>
         This Privacy Policy describes how Spark Inventory, INC ("Spark Inventory", "we", "us", or "our") collects, uses, and shares information when you use the Spark Inventory mobile and web applications (the "App") and related services (together, the "Service"). By using the Service, you agree to the collection and use of information in accordance with this policy.
@@ -60,7 +60,7 @@ export function PrivacyPolicyPage() {
           "Provide, maintain, operate, secure, troubleshoot, and improve the functionality and performance of the Service;",
           "Authenticate you and secure your account;",
           "Synchronize your workspace data across devices;",
-          "Provide AI-assisted chat features (see Section 5);",
+          "Provide AI-assisted features (see Section 5);",
           "Diagnose and fix bugs, crashes, and performance issues;",
           "Communicate with you about service updates, security alerts, and support requests;",
           "Comply with legal obligations and enforce our terms.",
@@ -128,9 +128,15 @@ export function PrivacyPolicyPage() {
       </LegalSection>
 
       <LegalSection title="5. AI Features">
-        <LegalSubSection title="5.1 Spark's in-app assistant">
+        <LegalSubSection title="5.1 Spark's own AI features">
           <LegalP>
-            The App includes an AI chat assistant. When you interact with it, your messages and relevant workspace context are sent to our AI processing provider to generate a response. We do not use your data to train third-party foundation models. You can avoid this in-app assistant by not opening the chat tab.
+            The App includes an AI chat assistant and other features that use AI models, such as checking order emails, reading supplier documents, matching the columns of files you import, explaining alerts, and helping you write automation rules. When one of these features runs, your messages or files and the workspace information it needs are sent to one of our AI processing providers, OpenAI or Anthropic. We do not use your data to train third-party foundation models. You can avoid the in-app assistant by not opening the chat tab.
+          </LegalP>
+          <LegalP>
+            <strong className="text-[#f0f2f5]/80">What we mask first.</strong> By default, Spark masks personal details it recognizes before sending text to these providers: email addresses, phone numbers, and the tax numbers and street addresses held in your records. In files you import, it also masks the columns it recognizes as customer or supplier details. This masking is automatic and does not catch everything, and it does not cover the contents of documents and attachments, such as a supplier's PDF, or every short text message exchange.
+          </LegalP>
+          <LegalP>
+            <strong className="text-[#f0f2f5]/80">What we do not mask.</strong> Names of customers, suppliers, and contacts in your messages, emails, and records are sent as written, along with business information such as products, order numbers, quantities, prices, and dates. If your workspace has imported Amazon orders, Spark also replaces the customer and supplier names it has on record with placeholders. You can turn masking on or off in the App's AI data privacy settings; it always stays on for workspaces that have imported Amazon orders.
           </LegalP>
         </LegalSubSection>
         <LegalSubSection title="5.2 External assistants you connect">
@@ -186,7 +192,10 @@ export function PrivacyPolicyPage() {
 
         <LegalSubSection title="6.4 How Spark checks a message">
           <LegalP>
-            To decide whether a message is about an order and to extract the order details (such as items, quantities, prices, and dates), Spark sends the message's sender, subject, and text to our AI processing provider, OpenAI. OpenAI processes this content under API terms that prohibit using it to train its models. OpenAI may keep API data for a limited period (up to 30 days) to monitor for abuse before deleting it. Spark may also draft a reply for you to review; a draft is never sent until you approve it.
+            To decide whether a message is about an order and to extract the order details (such as items, quantities, prices, and dates), Spark sends the message's sender, subject, and text to our AI processing provider, OpenAI. By default, Spark first masks the email addresses and phone numbers it recognizes, as described in Section 5.1; names are sent as written unless your workspace has imported Amazon orders. OpenAI processes this content under API terms that prohibit using it to train its models. OpenAI may keep API data for a limited period (up to 30 days) to monitor for abuse before deleting it. Spark may also draft a reply for you to review; a draft is never sent until you approve it.
+          </LegalP>
+          <LegalP>
+            When an email from a supplier is about a purchase order, Spark may also read PDFs attached to it, such as an invoice or a packing slip. To do that, it sends the PDF to OpenAI as it is, without masking, and deletes the uploaded file from OpenAI after reading it. Spark may save the PDF with the purchase order it belongs to, where it is part of your workspace data and is kept as described in Section 8.
           </LegalP>
         </LegalSubSection>
 

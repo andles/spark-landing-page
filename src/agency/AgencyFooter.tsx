@@ -108,6 +108,7 @@ export default function AgencyFooter() {
                 <h4 className="text-white text-sm font-semibold mb-4">Legal</h4>
                 <ul className="space-y-2.5">
                   {[
+                    { label: "Security & Privacy", href: "/security/" },
                     { label: "Privacy Policy", href: "/privacy-policy/" },
                     { label: "Terms of Service", href: "/terms-of-service/" },
                     { label: "App Privacy Details", href: "/app-privacy/" },

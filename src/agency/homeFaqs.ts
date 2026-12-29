@@ -1,5 +1,10 @@
 export const homeFaqs = [
   {
+    question: "What does Spark do with my customers' personal information?",
+    answer:
+      "Spark does not sell your data, does not give workspace or Shopify customer data to advertising partners, and does not use it to train AI foundation models. Customer names, contact details, and addresses are used to run your orders and inventory. Some features send information to our AI providers, OpenAI and Anthropic. By default, Spark masks the email addresses and phone numbers it recognizes first; customer and supplier names are sent as written unless your workspace has imported Amazon orders. Data is encrypted in transit and at rest. See sparkinventory.com/security for details.",
+  },
+  {
     question: 'Is Spark a forecasting tool or a full inventory management system?',
     answer:
       'Spark is a full inventory management platform with AI demand forecasting built in. It brings stock, orders, purchasing, warehousing, reporting, and accounting workflows together, then turns your sales history into reorder recommendations and draft purchase orders.',
