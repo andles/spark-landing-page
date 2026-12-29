@@ -41,18 +41,22 @@ describe('analytics consent with one CookieYes cookie', () => {
   });
 });
 
-// Subdomain consent sharing leaves the earlier single-host cookie, listed
-// first, beside the shared one.
+// Subdomain consent sharing leaves the earlier single-host cookie beside the
+// shared one, and nothing in document.cookie tells the two apart.
 describe('analytics consent with an earlier cookie beside the shared one', () => {
-  it.each(['ccpa', 'gdpr'])('honors an opt-out or an accept recorded in the shared cookie (%s)', (law) => {
-    expect(consentFor(law, undecided, optedOut)).toBe('rejected');
+  it.each(['ccpa', 'gdpr'])('honors a recorded opt-out over a recorded accept, in either order (%s)', (law) => {
     expect(consentFor(law, accepted, optedOut)).toBe('rejected');
-    expect(consentFor(law, undecidedOff, accepted)).toBe('accepted');
-    expect(consentFor(law, optedOut, accepted)).toBe('accepted');
+    expect(consentFor(law, optedOut, accepted)).toBe('rejected');
+  });
+
+  it.each(['ccpa', 'gdpr'])('keeps an accept recorded in both cookies (%s)', (law) => {
+    expect(consentFor(law, accepted, accepted)).toBe('accepted');
   });
 
   it.each(['ccpa', 'gdpr'])('keeps a recorded choice over a cookie without one, in either order (%s)', (law) => {
+    expect(consentFor(law, undecided, optedOut)).toBe('rejected');
     expect(consentFor(law, optedOut, undecided)).toBe('rejected');
+    expect(consentFor(law, undecidedOff, accepted)).toBe('accepted');
     expect(consentFor(law, accepted, undecidedOff)).toBe('accepted');
   });
 
