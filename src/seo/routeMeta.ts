@@ -46,6 +46,8 @@ import { priceListFaqs } from '../content/priceList';
 import { vendorFaqs } from '../content/vendorScorecard';
 import { proformaInvoiceFaqs } from '../content/proformaInvoice';
 import { transferOrderFaqs } from '../content/transferOrder';
+import { rmaFormFaqs } from '../content/rmaForm';
+import { creditMemoFaqs } from '../content/creditMemo';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1509,6 +1511,44 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/transfer-order-template/#faq`, transferOrderFaqs),
+    ],
+  },
+  {
+    path: '/rma-form',
+    title: 'Free RMA Form Template (Excel, PDF) | Spark',
+    description:
+      'Free RMA form template: return merchandise authorization with reason codes, a restocking fee only on buyer-reason returns, and the credit due. Excel and PDF.',
+    lastModified: '2026-12-29',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/rma-form/#template`,
+        name: 'RMA Form Template',
+        url: `${SITE_URL}/templates/rma-form-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/rma-form/#faq`, rmaFormFaqs),
+    ],
+  },
+  {
+    path: '/credit-memo-template',
+    title: 'Free Credit Memo Template (Excel, PDF) | Spark',
+    description:
+      'Free credit memo template with discounts, tax and the balance left on the invoice. Plus what a credit memo is, the journal entry, and credit vs debit memo.',
+    lastModified: '2026-12-29',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/credit-memo-template/#template`,
+        name: 'Credit Memo Template',
+        url: `${SITE_URL}/templates/credit-memo-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/credit-memo-template/#faq`, creditMemoFaqs),
     ],
   },
   {

@@ -78,6 +78,8 @@
 - [Vendor list template](https://sparkinventory.com/vendor-list-template/): Free vendor list and supplier scorecard (on-time, quality, lead time, price); Excel download.
 - [Proforma invoice template](https://sparkinventory.com/proforma-invoice-template/): Free proforma invoice template for Excel and PDF with tax, shipping, deposit and balance, plus proforma vs commercial invoice.
 - [Transfer order template](https://sparkinventory.com/transfer-order-template/): Free transfer order and stock transfer form for moving stock between warehouses, stores or bins; Excel and PDF with sign-off at both ends.
+- [RMA form](https://sparkinventory.com/rma-form/): Free RMA (return merchandise authorization) form for Excel and PDF with reason codes, a restocking fee on buyer-reason returns only, and the credit due.
+- [Credit memo template](https://sparkinventory.com/credit-memo-template/): Free credit memo template for Excel and PDF with discounts, tax and the balance left on the invoice, plus what a credit memo is and credit vs debit memo.
 - [Purchase requisition template](https://sparkinventory.com/purchase-requisition-template/): Free purchase requisition form for Excel and PDF: items, quantities, estimated costs, reason and approval.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
