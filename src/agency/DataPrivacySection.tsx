@@ -14,7 +14,7 @@ export default function DataPrivacySection() {
               What happens to your data
             </h2>
             <p className="mt-4 text-base leading-7 text-[#b8bfcc] sm:text-lg">
-              Spark holds customer names, addresses, and order history so it can run your inventory. That is the only job it does with them.
+              Spark holds customer names, addresses, and order history so it can run your inventory. Here is what it does with them, and what it never does.
             </p>
           </div>
         </ScrollReveal>

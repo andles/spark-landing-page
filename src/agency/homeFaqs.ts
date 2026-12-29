@@ -1,8 +1,8 @@
 export const homeFaqs = [
   {
-    question: "Does Spark sell, share, or use my customers' personal information?",
+    question: "What does Spark do with my customers' personal information?",
     answer:
-      "No. Spark does not sell your data, does not give workspace or Shopify customer data to advertising partners, and does not use it to train AI models. Customer names, contact details, and addresses are used only to run your orders and inventory. Before anything is sent to an AI model, Spark anonymizes personal information such as names, email addresses, phone numbers, and street addresses, and our AI provider's terms prohibit training on it. Data is encrypted in transit and at rest. See sparkinventory.com/security for details.",
+      "Spark does not sell your data, does not give workspace or Shopify customer data to advertising partners, and does not use it to train AI foundation models. Customer names, contact details, and addresses are used to run your orders and inventory. Some features send information to our AI providers, OpenAI and Anthropic. By default, Spark masks the email addresses and phone numbers it recognizes first; customer and supplier names are sent as written unless your workspace has imported Amazon orders. Data is encrypted in transit and at rest. See sparkinventory.com/security for details.",
   },
   {
     question: 'Is Spark a forecasting tool or a full inventory management system?',
@@ -27,7 +27,7 @@ export const homeFaqs = [
   {
     question: 'Can I start before choosing a paid plan?',
     answer:
-      'Yes. Free gives one user a refreshed monthly forecast, including stock-risk reports, reorder recommendations, and a buying plan. Solo adds live intelligence at $99 per month. Operate adds purchasing, receiving, and fulfillment workflows. Paid plans include unlimited users.',
+      'Yes. Everyone starts with a 14-day full-access free trial with no credit card required. Once you connect your sales channels, Spark calculates your trailing 12-month revenue tier automatically. After 14 days, accounts under $150K roll onto the Free plan ($0/mo with a limited monthly Sparki allowance) automatically, while accounts at $150K and above add a card for their matched plan (starting at $149/mo, or $104/mo billed annually with our limited-time 30% discount) or pause cleanly with zero charges.',
   },
   {
     question: 'Who is Spark best for?',

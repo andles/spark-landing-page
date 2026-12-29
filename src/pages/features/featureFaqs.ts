@@ -49,7 +49,7 @@ export const signalsFaqs: Faq[] = [
   },
   {
     question: 'What is Text with Sparki?',
-    answer: 'Text with Sparki lets owners and admins text Sparki, Spark Inventory’s AI assistant, questions about their account and get urgent alerts, a morning brief, an evening wrap, and a weekly pulse. Changes made by text need your reply with a code first. Text with Sparki is included on the Solo plan and up.',
+    answer: 'Text with Sparki lets owners and admins text Sparki, Spark Inventory’s AI assistant, questions about their account and get urgent alerts, a morning brief, an evening wrap, and a weekly pulse. Changes made by text need your reply with a code first. Text with Sparki is included on paid plans (from $149 a month).',
   },
 ];
 
@@ -114,7 +114,7 @@ export const demandForecastingFaqs: Faq[] = [
   },
   {
     question: 'Is there a free plan?',
-    answer: 'Yes. The Free plan gives one user a per-SKU forecast with seasonal curves, refreshed monthly. Paid plans start at $99 a month with live forecasts, purchasing, unlimited users and Text with Sparki, and include a 14-day free trial.',
+    answer: 'Yes. Businesses under $150K in annual revenue get the full Spark platform free (including per-SKU forecasts, purchasing, warehousing, manufacturing BOMs, and unlimited users) with a limited monthly Sparki allowance. Paid plans start at $149 a month based on annual revenue (or 30% off annually for a limited time), unlock full Sparki AI and Text with Sparki, and include a 14-day free trial.',
   },
 ];
 
@@ -129,11 +129,11 @@ export const textWithSparkiFaqs: Faq[] = [
   },
   {
     question: 'Can Sparki change my data without asking?',
-    answer: 'No. On an alert, reply 1 with its code to approve the change it names. For anything Sparki drafts, it texts you a short code, and nothing happens until you reply YES with that code. Deleting, cancelling, issuing an invoice, or messaging someone outside your team always needs YES. A draft expires after 15 minutes. If the item changed before you confirmed, nothing is done.',
+    answer: 'No. On an alert, reply yes to approve the change it names, or no to dismiss it. For anything Sparki drafts, it texts you the full change, and nothing happens until you reply yes. Deleting, cancelling, issuing an invoice, or messaging someone outside your team is never done on the first yes: Sparki texts the full details and waits for another. If a reply could mean more than one item, Sparki asks which one. A draft expires after 15 minutes. If the item changed before you confirmed, nothing is done.',
   },
   {
     question: 'Which texts does Sparki send?',
-    answer: 'Urgent alerts as they happen, a morning brief at 8 AM, an evening wrap at 6 PM, and a weekly pulse on Mondays, all in your local time. You choose which ones you get, the topics you want alerts about, your quiet hours, and the most texts per day.',
+    answer: 'Urgent alerts as they happen, a morning brief at 8 AM, an evening wrap at 6 PM, and a weekly pulse on Mondays, all in your local time. You choose which ones you get, the topics you want alerts about, your quiet hours, and the most texts per day. Texts are SMS, and Sparki can also send MMS picture messages, such as a product photo or a sales chart, when you ask for one.',
   },
   {
     question: 'Who can use Text with Sparki?',
@@ -141,7 +141,7 @@ export const textWithSparkiFaqs: Faq[] = [
   },
   {
     question: 'How much does Text with Sparki cost?',
-    answer: 'Text with Sparki is included on the Solo plan and up, with no extra charge from Spark for texts. Message and data rates from your carrier may apply.',
+    answer: 'Text with Sparki is included on paid plans (from $149 a month), with no extra charge from Spark for texts. Message and data rates from your carrier may apply.',
   },
   {
     question: 'How do I stop the texts?',

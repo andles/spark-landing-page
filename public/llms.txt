@@ -12,16 +12,16 @@
 - [Warehouse management](https://sparkinventory.com/features/warehousing/): Multi-warehouse stock, bins, transfers, and cycle counts.
 - [Mobile warehouse app](https://sparkinventory.com/features/mobile/): Receive, pick, pack, ship, count, and move stock from iPhone, iPad, or Android.
 - [Signals and automation](https://sparkinventory.com/features/signals-automation/): Spark Signal proposed actions, plain-English rules, Observe, Propose, or Autopilot modes, and Text with Sparki by text.
-- [Text with Sparki](https://sparkinventory.com/text-with-sparki/): Text Sparki, Spark Inventory's AI assistant. Ask about stock, sales, and purchase orders by SMS, get urgent alerts and daily summaries, and confirm drafted changes with a YES reply. Included on the Solo plan and up for owners and admins.
+- [Text with Sparki](https://sparkinventory.com/text-with-sparki/): Text Sparki, Spark Inventory's AI assistant. Ask about stock, sales, and purchase orders by SMS, get urgent alerts and daily summaries, and confirm drafted changes with a YES reply. Included on paid plans (from $149/mo) for owners and admins.
 - [Wholesale and supplier portals](https://sparkinventory.com/features/wholesale-suppliers/): B2B wholesale store, vendor portal, EDI, and supplier invoice matching.
 - [Integrations](https://sparkinventory.com/integrations/): Shopify, Amazon, WooCommerce, Square, Faire, Etsy, Meta, QuickBooks Online, Xero, Zoho Books, ShipStation, Flexport, EDI, Gmail, and AI assistants.
 - [Accounting and QuickBooks](https://sparkinventory.com/features/accounting/): QuickBooks Online sync for invoices, payments, and adjustments.
 - [Sparki, MCP, and AI tools](https://sparkinventory.com/features/tools-services/): The in-app AI agent and governed MCP tools for Claude, ChatGPT, and other assistants.
-- [Pricing](https://sparkinventory.com/pricing/): Plans and migration help.
+- [Pricing](https://sparkinventory.com/pricing/): Revenue-based plans (free under $150K annual revenue, then $149 to $1,999/mo monthly or 30% off annually for a limited time) with every feature and unlimited users on every plan.
 
 ## Solutions
 
-- [Small business inventory software](https://sparkinventory.com/small-business-inventory-software/): Inventory software for small product businesses: stock by location, barcode scanning, per-SKU demand forecasts, and draft purchase orders. Free for one user; paid plans from $99 a month with unlimited users. Includes a cost comparison of five tools and a buyer's checklist.
+- [Small business inventory software](https://sparkinventory.com/small-business-inventory-software/): Inventory software for small product businesses: stock by location, barcode scanning, per-SKU demand forecasts, and draft purchase orders. Free under $150K annual revenue; paid plans from $149 a month with all features and unlimited users. Includes a cost comparison of five tools and a buyer's checklist.
 - [AI inventory management](https://sparkinventory.com/ai-inventory-management/): What AI does in inventory management (per-SKU forecasts, stockout correction, safety stock from forecast error and lead times, reorder recommendations and draft purchase orders, automation you approve, plain-language questions) and six questions for evaluating AI inventory software. Shows how Spark Inventory does each part.
 - [Inventory management in ChatGPT and Claude](https://sparkinventory.com/chatgpt-inventory-management/): Spark Inventory is a plugin in ChatGPT's plugin directory and a custom connector for Claude. Ask what is running low, what to reorder and why, and have the assistant draft purchase orders you approve. Needs a Spark account; read-only or read and write access is approved by a Spark admin.
 - [Reduce stockouts and overstock](https://sparkinventory.com/reduce-stockouts-overstock/)
@@ -65,6 +65,20 @@
 - [Fill rate calculator](https://sparkinventory.com/fill-rate-calculator/): Unit, line and order fill rate = shipped complete on the first shipment ÷ ordered × 100, side by side, with how fill rate differs from service level.
 - [Stock to sales ratio calculator](https://sparkinventory.com/stock-to-sales-ratio-calculator/): Stock-to-sales = beginning-of-month inventory ÷ monthly sales; inventory-to-sales = average inventory ÷ monthly sales, plus planned beginning-of-month stock from a target ratio.
 - [Inventory write-off calculator](https://sparkinventory.com/inventory-write-off-calculator/): Write-off = units × unit cost; write-down to net realizable value = units × (cost − (selling price − costs to sell)), with the journal entry and five reasons stock gets written off.
+- [Wholesale price calculator](https://sparkinventory.com/wholesale-price-calculator/): Wholesale price = cost ÷ (1 − margin); retail = wholesale ÷ (1 − retailer margin), or work back from MSRP.
+- [Perpetual vs periodic inventory](https://sparkinventory.com/perpetual-vs-periodic-inventory/): How perpetual and periodic inventory systems record stock, COGS and shrinkage, with a one-period calculator.
+- [What is a backorder?](https://sparkinventory.com/what-is-a-backorder/): Backorder meaning for shoppers and sellers, how long backorders take, and an estimator for units shipped now and the backorder ship date.
+- [FEFO stock rotation](https://sparkinventory.com/fefo-stock-rotation/): First expired, first out vs FIFO, with a planner that shows which lots to pick and which will expire before they sell.
+- [Bin location system](https://sparkinventory.com/bin-location/): How to name warehouse bin locations, with a generator that builds every code for your layout and downloads it as a CSV.
+- [Retail inventory method calculator](https://sparkinventory.com/retail-inventory-method-calculator/): Cost-to-retail ratio, ending inventory at cost and COGS, with markdowns and the conventional (lower of cost or market) variant.
+- [Inventory reconciliation](https://sparkinventory.com/inventory-reconciliation/): How to reconcile stock records to a count, with a variance sheet for units, dollars, and net and gross variance.
+- [Stock ledger](https://sparkinventory.com/stock-ledger/): Stock ledger format and columns, with a builder that keeps a running balance in units and value at average cost and downloads as CSV.
+- [Kanban inventory system](https://sparkinventory.com/kanban-inventory/): How kanban and the two-bin method work, with a calculator for the number of kanban cards and the bin size.
+- [Price list template](https://sparkinventory.com/price-list-template/): Free wholesale price list template with customer discount and quantity break prices; build online or download Excel.
+- [Vendor list template](https://sparkinventory.com/vendor-list-template/): Free vendor list and supplier scorecard (on-time, quality, lead time, price); Excel download.
+- [Proforma invoice template](https://sparkinventory.com/proforma-invoice-template/): Free proforma invoice template for Excel and PDF with tax, shipping, deposit and balance, plus proforma vs commercial invoice.
+- [Transfer order template](https://sparkinventory.com/transfer-order-template/): Free transfer order and stock transfer form for moving stock between warehouses, stores or bins; Excel and PDF with sign-off at both ends.
+- [Purchase requisition template](https://sparkinventory.com/purchase-requisition-template/): Free purchase requisition form for Excel and PDF: items, quantities, estimated costs, reason and approval.
 - [Purchase order template](https://sparkinventory.com/purchase-order-template/): Free purchase order template for Excel, Google Sheets and PDF, with the 10 fields every PO needs.
 - [Cycle counting](https://sparkinventory.com/cycle-counting/): How to set up ABC cycle counting, a planner for SKUs to count per day, and the inventory accuracy formula.
 - [Inventory template](https://sparkinventory.com/inventory-template/): Free inventory spreadsheet for Excel and Google Sheets with stock value, reorder alerts and a count sheet.

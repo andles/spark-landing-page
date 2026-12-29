@@ -5,6 +5,7 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import NumberField from '../agency/CalculatorNumberField';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
+import ToolNextStep from '../agency/ToolNextStep';
 import { calculateCarryingCost, carryingCostFaqs } from '../content/carryingCost';
 
 type Field = 'averageInventoryValue' | 'costOfCapitalPct' | 'storage' | 'service' | 'risk' | 'unitCost' | 'daysHeld';
@@ -145,6 +146,8 @@ export function InventoryCarryingCostCalculatorPage() {
             <div className="mx-auto max-w-[1120px]"><CarryingCostCalculator /></div>
           </section>
 
+          <ToolNextStep text="Carrying too much stock? Spark Inventory forecasts every SKU and recommends order sizes that keep carrying cost down without stockouts." />
+
           <section className="border-y border-white/[0.06] bg-white/[0.015] px-6 py-20 md:px-8 lg:py-24">
             <div className="mx-auto grid max-w-[1120px] gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-20">
               <ScrollReveal>
@@ -205,11 +208,11 @@ export function InventoryCarryingCostCalculatorPage() {
 
           <footer className="px-6 py-20 text-center md:px-8 lg:py-24">
             <ScrollReveal className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free for one user</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free under $150K revenue</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Carry the stock that sells, not the stock that sits</h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Demand ESP forecasts every SKU and turns it into monthly reorder recommendations.</p>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Demand ESP forecasts every SKU and turns it into live reorder recommendations and draft purchase orders.</p>
               <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-2 text-left text-sm text-white/70 sm:items-center">
-                {['Free: per-SKU Demand ESP forecasts and seasonal curves', 'Free: stock-risk reports and monthly reorder recommendations', 'Solo ($99/mo): continuous forecasts, live alerts and Text with Sparki'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
+                {['Free under $150K: full platform, Demand ESP forecasts, and draft POs with starter Sparki', 'Unlimited users, SKUs, and warehouses on every plan', 'Paid (from $149/mo): full Sparki AI, Text with Sparki, and 14-day free trial'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
               </ul>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="https://app.sparkinventory.com/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-7 text-sm font-semibold">Start Free <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>

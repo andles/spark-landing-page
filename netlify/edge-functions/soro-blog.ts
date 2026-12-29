@@ -1,6 +1,7 @@
 // Serves the live Soro blog to search engines without rebuilding the site
 // when Soro publishes. See src/blog/soro.ts for why articles live at
 // /blog/<slug>/ and what each page gains.
+import { whatsNew } from '../../src/blog/whatsNew.ts';
 import {
   appendArticlesToSitemap,
   articlePath,
@@ -51,7 +52,7 @@ function cached<T>(entry: Cached<T> | null | undefined, load: () => Promise<T>, 
 }
 
 const getArticles = () =>
-  cached(articleList, () => loadSoroArticles(), (next) => {
+  cached(articleList, async () => (await loadSoroArticles()).filter(({ slug }) => slug !== whatsNew.slug), (next) => {
     articleList = next;
   });
 
@@ -106,7 +107,10 @@ export default async function soroBlog(request: Request, context: { next(): Prom
     if (!isArticleSlug(slug)) return redirect(request, '/blog/', false);
     if (!trailingSlash) return redirect(request, articlePath(slug));
 
-    // netlify.toml rewrites /blog/* to the prerendered /blog/ page, which is the shell.
+    // The static update has its own file, social metadata and sitemap entry.
+    if (slug === whatsNew.slug) return context.next();
+
+    // netlify.toml rewrites the other slugs to the prerendered article shell.
     const response = await context.next();
     if (response.status !== 200) return response;
     const shell = await response.text();

@@ -4,6 +4,8 @@ import { ThemeProvider } from './context/ThemeContext';
 import { VariantProvider } from './context/VariantContext';
 import { useVariant } from './context/variant';
 import { routeImports } from './routePreload';
+// Include the feature in the inline styles for the prerendered first paint.
+import './blog/blogUpdate.css';
 
 // Every page, including the default homepage, is lazy-loaded so an inner-page
 // visit does not download the much larger homepage experience.
@@ -88,6 +90,20 @@ const ConnectAssistantPage = lazy(() => R.ConnectAssistantPage().then((m) => ({ 
 const SupportPage = lazy(() => R.SupportPage().then((m) => ({ default: m.SupportPage })));
 const DeleteAccountPage = lazy(() => R.DeleteAccountPage().then((m) => ({ default: m.DeleteAccountPage })));
 const ContactPage = lazy(() => R.ContactPage().then((m) => ({ default: m.ContactPage })));
+const WholesalePriceCalculatorPage = lazy(() => R.WholesalePriceCalculatorPage().then((m) => ({ default: m.WholesalePriceCalculatorPage })));
+const PerpetualVsPeriodicInventoryPage = lazy(() => R.PerpetualVsPeriodicInventoryPage().then((m) => ({ default: m.PerpetualVsPeriodicInventoryPage })));
+const WhatIsABackorderPage = lazy(() => R.WhatIsABackorderPage().then((m) => ({ default: m.WhatIsABackorderPage })));
+const FefoStockRotationPage = lazy(() => R.FefoStockRotationPage().then((m) => ({ default: m.FefoStockRotationPage })));
+const BinLocationPage = lazy(() => R.BinLocationPage().then((m) => ({ default: m.BinLocationPage })));
+const RetailInventoryMethodCalculatorPage = lazy(() => R.RetailInventoryMethodCalculatorPage().then((m) => ({ default: m.RetailInventoryMethodCalculatorPage })));
+const InventoryReconciliationPage = lazy(() => R.InventoryReconciliationPage().then((m) => ({ default: m.InventoryReconciliationPage })));
+const StockLedgerPage = lazy(() => R.StockLedgerPage().then((m) => ({ default: m.StockLedgerPage })));
+const KanbanInventoryPage = lazy(() => R.KanbanInventoryPage().then((m) => ({ default: m.KanbanInventoryPage })));
+const PriceListTemplatePage = lazy(() => R.PriceListTemplatePage().then((m) => ({ default: m.PriceListTemplatePage })));
+const VendorListTemplatePage = lazy(() => R.VendorListTemplatePage().then((m) => ({ default: m.VendorListTemplatePage })));
+const ProformaInvoiceTemplatePage = lazy(() => R.ProformaInvoiceTemplatePage().then((m) => ({ default: m.ProformaInvoiceTemplatePage })));
+const TransferOrderTemplatePage = lazy(() => R.TransferOrderTemplatePage().then((m) => ({ default: m.TransferOrderTemplatePage })));
+const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
 const SmsProgramPage = lazy(() => R.SmsProgramPage().then((m) => ({ default: m.SmsProgramPage })));
@@ -160,6 +176,7 @@ function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/security" element={<SecurityPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/whats-new-in-spark" element={<BlogPage productUpdate />} />
             <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/what-is-inventory-management" element={<InventoryManagementGuidePage />} />
             <Route path="/reorder-point-calculator" element={<ReorderPointCalculatorPage />} />
@@ -202,6 +219,20 @@ function App() {
             <Route path="/support" element={<SupportPage />} />
             <Route path="/delete-account" element={<DeleteAccountPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/wholesale-price-calculator" element={<WholesalePriceCalculatorPage />} />
+            <Route path="/perpetual-vs-periodic-inventory" element={<PerpetualVsPeriodicInventoryPage />} />
+            <Route path="/what-is-a-backorder" element={<WhatIsABackorderPage />} />
+            <Route path="/fefo-stock-rotation" element={<FefoStockRotationPage />} />
+            <Route path="/bin-location" element={<BinLocationPage />} />
+            <Route path="/retail-inventory-method-calculator" element={<RetailInventoryMethodCalculatorPage />} />
+            <Route path="/inventory-reconciliation" element={<InventoryReconciliationPage />} />
+            <Route path="/stock-ledger" element={<StockLedgerPage />} />
+            <Route path="/kanban-inventory" element={<KanbanInventoryPage />} />
+            <Route path="/price-list-template" element={<PriceListTemplatePage />} />
+            <Route path="/vendor-list-template" element={<VendorListTemplatePage />} />
+            <Route path="/proforma-invoice-template" element={<ProformaInvoiceTemplatePage />} />
+            <Route path="/transfer-order-template" element={<TransferOrderTemplatePage />} />
+            <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
             <Route path="/sms-program" element={<SmsProgramPage />} />

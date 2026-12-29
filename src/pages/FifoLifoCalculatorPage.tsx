@@ -6,6 +6,7 @@ import AgencyHeader from '../agency/AgencyHeader';
 import NumberField from '../agency/CalculatorNumberField';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculateCosting, costingFaqs } from '../content/fifoLifo';
+import { fieldClass, rowLabelClass, rowClass, removeButtonClass } from '../components/toolForm';
 
 // Every card describes behavior already shipped in the Spark monorepo
 // (ItemCostMethod FIFO default or Average per item; CostLayerService cost
@@ -29,7 +30,6 @@ const exampleLayers: DraftLayer[] = [
 ];
 
 const usd = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-const inputClass = 'w-full rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 
 function CostingCalculator() {
@@ -57,13 +57,13 @@ function CostingCalculator() {
     <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
       <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Stock available, oldest first</p>
-        <div className="mt-4 space-y-3">
+        <div className="@container mt-4 space-y-3">
           {layers.map((layer, index) => (
-            <fieldset key={layer.key} className="grid grid-cols-[1fr_1fr_auto] items-end gap-2 rounded-xl border border-white/[0.06] p-3">
+            <fieldset key={layer.key} className={rowClass}>
               <legend className="px-1 text-xs text-white/55">{index === 0 ? 'Beginning inventory' : `Purchase ${index}`}</legend>
-              <label className="block"><span className="text-[11px] text-white/45">Units</span><input aria-label={`Layer ${index + 1} units`} type="number" min={0} inputMode="numeric" value={layer.units} onChange={(e) => setLayer(layer.key, 'units', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <label className="block"><span className="text-[11px] text-white/45">Cost per unit ($)</span><input aria-label={`Layer ${index + 1} cost per unit`} type="number" min={0} step="0.01" inputMode="decimal" value={layer.unitCost} onChange={(e) => setLayer(layer.key, 'unitCost', e.target.value)} className={`mt-1 ${inputClass}`} /></label>
-              <button type="button" onClick={() => removeLayer(layer.key)} aria-label={`Remove layer ${index + 1}`} className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.1] text-white/50 hover:text-white"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
+              <label className="block col-span-3"><span className={rowLabelClass}>Units</span><input aria-label={`Layer ${index + 1} units`} type="number" min={0} inputMode="numeric" value={layer.units} onChange={(e) => setLayer(layer.key, 'units', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <label className="block col-span-3"><span className={rowLabelClass}>Cost per unit ($)</span><input aria-label={`Layer ${index + 1} cost per unit`} type="number" min={0} step="0.01" inputMode="decimal" value={layer.unitCost} onChange={(e) => setLayer(layer.key, 'unitCost', e.target.value)} className={`mt-1 ${fieldClass}`} /></label>
+              <button type="button" onClick={() => removeLayer(layer.key)} aria-label={`Remove layer ${index + 1}`} className={removeButtonClass}><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
             </fieldset>
           ))}
           <button type="button" onClick={addLayer} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/[0.08]"><Plus className="h-4 w-4" aria-hidden="true" /> Add purchase</button>
@@ -190,11 +190,11 @@ export function FifoLifoCalculatorPage() {
 
           <footer className="px-6 py-20 text-center md:px-8 lg:py-24">
             <ScrollReveal className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free for one user</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free under $150K revenue</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Cost it right, then buy it right</h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Demand ESP forecasts every SKU and turns it into monthly reorder recommendations, so less cash sits in old cost layers.</p>
               <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-2 text-left text-sm text-white/70 sm:items-center">
-                {['Free: per-SKU Demand ESP forecasts and seasonal curves', 'Free: stock-risk reports and monthly reorder recommendations', 'Solo ($99/mo): continuous forecasts, live alerts and Text with Sparki'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
+                {['Free under $150K: full platform, Demand ESP forecasts, and draft POs with starter Sparki', 'Unlimited users, SKUs, and warehouses on every plan', 'Paid (from $149/mo): full Sparki AI, Text with Sparki, and 14-day free trial'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
               </ul>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="https://app.sparkinventory.com/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-7 text-sm font-semibold">Start Free <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>

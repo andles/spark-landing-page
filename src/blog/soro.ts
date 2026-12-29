@@ -12,16 +12,18 @@
 // gives every article its own path, /blog/<slug>/, rendered on each request
 // from Soro's live article list (no rebuild when Soro publishes). ?post= links
 // permanently redirect there, /blog/ links to the paths, and the sitemap lists
-// them. Soro's widget still runs on /blog/ itself.
+// them. Soro's widget runs on /blog/ only when the edge could not fill the list;
+// otherwise the page reports itself to Soro (see soroSighting.ts).
 //
 // Everything here is plain TypeScript with no imports so it runs in both the
 // Deno edge runtime and Vitest.
 
 const SORO_API_BASE = 'https://app.trysoro.com';
 const SORO_TOKEN = '8a7f0d25-8c1f-451d-81aa-277ecf3a5ae9';
-const SITE_URL = 'https://sparkinventory.com';
+export const SITE_URL = 'https://sparkinventory.com';
 
 export const SORO_EMBED_URL = `${SORO_API_BASE}/api/embed/${SORO_TOKEN}?theme=dark`;
+export const SORO_SIGHTINGS_URL = `${SORO_API_BASE}/api/embed/${SORO_TOKEN}/sightings`;
 
 export interface SoroArticle {
   id: string;
@@ -377,7 +379,7 @@ export const articleSignupUrl = (slug: string) => {
 function articleIntroCta(slug: string): string {
   return (
     '<aside class="soro-cta-intro" aria-label="Try Spark Inventory">' +
-    'Spark Inventory forecasts demand for every SKU and tells you what to reorder. Free for one user. ' +
+    'Spark Inventory forecasts demand for every SKU and tells you what to reorder. Free under $150K annual revenue. ' +
     `<a href="${esc(articleSignupUrl(slug))}">Start free</a>` +
     '</aside>'
   );
@@ -390,7 +392,7 @@ function articleEndCta(slug: string): string {
     '<p class="soro-cta-eyebrow">Put this into practice</p>' +
     '<h2 id="soro-cta-end-heading">Run these numbers on your own sales history</h2>' +
     '<p>Connect your store or accounting system, or import a spreadsheet. Spark forecasts each item from its own history, ' +
-    'flags what will run short, and recommends what to reorder and when. Free is an ongoing plan for one user, not a trial.</p>' +
+    'flags what will run short, and recommends what to reorder and when. Free under $150K annual revenue includes every feature and unlimited users, with no trial time limit.</p>' +
     '<p class="soro-cta-actions">' +
     `<a class="soro-cta-button" href="${esc(articleSignupUrl(slug))}">Start free</a>` +
     `<a class="soro-cta-secondary" href="${secondary.href}">${esc(secondary.label)}</a>` +
@@ -403,9 +405,14 @@ function articleEndCta(slug: string): string {
 export function renderBlogIndex(html: string, articles: SoroArticle[]): string {
   if (!articles.length) return html;
   const items = articles
-    .map((article) => `<li><a href="${articlePath(article.slug)}">${esc(article.title)}</a>${article.excerpt ? `<p>${esc(article.excerpt)}</p>` : ''}</li>`)
+    .map(({ slug, title, excerpt, image, publishedDate }) => {
+      const thumbnail = image ? `<img src="${esc(image)}" alt="" width="144" height="103" loading="lazy">` : '';
+      const date = publishedDate ? `<time datetime="${publishedDate}">${formatArticleDate(publishedDate)}</time>` : '';
+      const text = `<div><h3>${esc(title)}</h3>${excerpt ? `<p>${esc(excerpt)}</p>` : ''}${date}</div>`;
+      return `<li><a href="${articlePath(slug)}">${thumbnail}${text}<span aria-hidden="true">↗</span></a></li>`;
+    })
     .join('');
-  return html.replace(SORO_MOUNT, `<div id="soro-blog"><ul>${items}</ul></div>`);
+  return html.replace(SORO_MOUNT, () => `<div id="soro-blog"><ul>${items}</ul></div>`);
 }
 
 /** Appends every article URL to the prerendered sitemap. */

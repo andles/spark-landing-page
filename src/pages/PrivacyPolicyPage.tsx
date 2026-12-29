@@ -11,7 +11,7 @@ export function PrivacyPolicyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      subtitle="Effective date: 12/10/2026"
+      subtitle="Effective date: 12/28/2026"
     >
       <LegalP>
         This Privacy Policy describes how Spark Inventory, INC ("Spark Inventory", "we", "us", or "our") collects, uses, and shares information when you use the Spark Inventory mobile and web applications (the "App") and related services (together, the "Service"). By using the Service, you agree to the collection and use of information in accordance with this policy.
@@ -60,7 +60,7 @@ export function PrivacyPolicyPage() {
           "Provide, maintain, operate, secure, troubleshoot, and improve the functionality and performance of the Service;",
           "Authenticate you and secure your account;",
           "Synchronize your workspace data across devices;",
-          "Provide AI-assisted chat features (see Section 5);",
+          "Provide AI-assisted features (see Section 5);",
           "Diagnose and fix bugs, crashes, and performance issues;",
           "Communicate with you about service updates, security alerts, and support requests;",
           "Comply with legal obligations and enforce our terms.",
@@ -128,9 +128,15 @@ export function PrivacyPolicyPage() {
       </LegalSection>
 
       <LegalSection title="5. AI Features">
-        <LegalSubSection title="5.1 Spark's in-app assistant">
+        <LegalSubSection title="5.1 Spark's own AI features">
           <LegalP>
-            The App includes an AI chat assistant. When you interact with it, your messages and relevant workspace context are sent to our AI processing provider to generate a response. Before anything is sent, Spark anonymizes personal information, such as names, email addresses, phone numbers, and street addresses, so the provider receives the business context needed to answer without the identity of the people involved. We do not use your data to train third-party foundation models. You can avoid this in-app assistant by not opening the chat tab.
+            The App includes an AI chat assistant and other features that use AI models, such as checking order emails, reading supplier documents, matching the columns of files you import, explaining alerts, and helping you write automation rules. When one of these features runs, your messages or files and the workspace information it needs are sent to one of our AI processing providers, OpenAI or Anthropic. We do not use your data to train third-party foundation models. You can avoid the in-app assistant by not opening the chat tab.
+          </LegalP>
+          <LegalP>
+            <strong className="text-[#f0f2f5]/80">What we mask first.</strong> By default, Spark masks personal details it recognizes before sending text to these providers: email addresses, phone numbers, and the tax numbers and street addresses held in your records. In files you import, it also masks the columns it recognizes as customer or supplier details. This masking is automatic and does not catch everything, and it does not cover the contents of documents and attachments, such as a supplier's PDF, or every short text message exchange.
+          </LegalP>
+          <LegalP>
+            <strong className="text-[#f0f2f5]/80">What we do not mask.</strong> Names of customers, suppliers, and contacts in your messages, emails, and records are sent as written, along with business information such as products, order numbers, quantities, prices, and dates. If your workspace has imported Amazon orders, Spark also replaces the customer and supplier names it has on record with placeholders. You can turn masking on or off in the App's AI data privacy settings; it always stays on for workspaces that have imported Amazon orders.
           </LegalP>
         </LegalSubSection>
         <LegalSubSection title="5.2 External assistants you connect">
@@ -186,7 +192,10 @@ export function PrivacyPolicyPage() {
 
         <LegalSubSection title="6.4 How Spark checks a message">
           <LegalP>
-            To decide whether a message is about an order and to extract the order details (such as items, quantities, prices, and dates), Spark sends the message's subject and text to our AI processing provider, OpenAI, after anonymizing personal information in it, such as names, email addresses, phone numbers, and street addresses. The sender's identity is matched to your customers and suppliers inside Spark and is not sent to OpenAI. OpenAI processes this content under API terms that prohibit using it to train its models. OpenAI may keep API data for a limited period (up to 30 days) to monitor for abuse before deleting it. Spark may also draft a reply for you to review; a draft is never sent until you approve it.
+            To decide whether a message is about an order and to extract the order details (such as items, quantities, prices, and dates), Spark sends the message's sender, subject, and text to our AI processing provider, OpenAI. By default, Spark first masks the email addresses and phone numbers it recognizes, as described in Section 5.1; names are sent as written unless your workspace has imported Amazon orders. OpenAI processes this content under API terms that prohibit using it to train its models. OpenAI may keep API data for a limited period (up to 30 days) to monitor for abuse before deleting it. Spark may also draft a reply for you to review; a draft is never sent until you approve it.
+          </LegalP>
+          <LegalP>
+            When an email from a supplier is about a purchase order, Spark may also read PDFs attached to it, such as an invoice or a packing slip. To do that, it sends the PDF to OpenAI as it is, without masking, and deletes the uploaded file from OpenAI after reading it. Spark may save the PDF with the purchase order it belongs to, where it is part of your workspace data and is kept as described in Section 8.
           </LegalP>
         </LegalSubSection>
 
@@ -227,7 +236,7 @@ export function PrivacyPolicyPage() {
         </LegalSubSection>
       </LegalSection>
 
-      <LegalSection title="7. SMS / Text Message Communications">
+      <LegalSection title="7. SMS / MMS Text Message Communications">
         <LegalP>
           This section describes how we collect, use, and protect the information you provide when you opt in to either of our SMS programs: Spark Inventory Notifications (one-way operational alerts) and Text with Sparki (a two-way AI assistant for account owners and admins).
         </LegalP>
@@ -247,13 +256,16 @@ export function PrivacyPolicyPage() {
             We also retain a per-message delivery log (timestamp, carrier-reported status, and provider message identifier) so that we can troubleshoot delivery problems and honor opt-out requests reliably.
           </LegalP>
           <LegalP>
-            If you use Text with Sparki, we also store the texts you send to Sparki's number and Spark's replies, as part of your assistant conversation history.
+            If you use Text with Sparki, we also store the texts you send to Sparki's number and Spark's replies, including any image Sparki sends you, as part of your assistant conversation history.
+          </LegalP>
+          <LegalP>
+            If you sign up for Spark by text, we store the texts you exchange with Sparki during sign-up and the answers you give (your name, your business's name and location, and your email) and use them to create your account. Sparki's replies are written with the help of an AI service provider, which receives the text you send with any email address removed. The same rules on sharing mobile numbers apply.
           </LegalP>
         </LegalSubSection>
 
         <LegalSubSection title="How we use this information">
           <LegalP>
-            Mobile phone numbers collected through SMS opt-in are used solely to deliver the program you enrolled in: the operational notifications you have subscribed to (inventory alerts, order updates, and similar operational events in your Spark account) or, for Text with Sparki, alerts, summaries, and replies to the texts you send; and to support opt-out (STOP) and help (HELP) requests. The text of messages you send to Spark is anonymized and then processed by our AI processing provider to generate a reply, as described in Section 5; your mobile phone number is not used for that purpose. We do not use SMS opt-in data for marketing or promotional outreach. We do not send marketing SMS.
+            Mobile phone numbers collected through SMS opt-in are used solely to deliver the program you enrolled in: the operational notifications you have subscribed to (inventory alerts, order updates, and similar operational events in your Spark account) or, for Text with Sparki, alerts, summaries, and replies to the texts you send; and to support opt-out (STOP) and help (HELP) requests. The text of messages you send to Spark is processed by our AI processing provider to generate a reply, as described in Section 5; your mobile phone number is not used for that purpose. We do not use SMS opt-in data for marketing or promotional outreach. We do not send marketing SMS.
           </LegalP>
         </LegalSubSection>
 
@@ -262,21 +274,21 @@ export function PrivacyPolicyPage() {
             We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. No mobile information will be sold or shared with third parties for promotional or marketing purposes. Text messaging opt-in data and consent will not be shared with any third parties. We do not rent, sell, or otherwise make available any mobile phone numbers, opt-in records, or related data to third parties for advertising or marketing. The sharing described elsewhere in this Privacy Policy, including in Section 14, excludes mobile phone numbers, text messaging opt-in data, and consent.
           </LegalP>
           <LegalP>
-            We share mobile phone numbers only with the SMS service provider that delivers the messages on our behalf (currently Twilio), strictly for the purpose of sending the message and receiving delivery status confirmations. Our SMS service provider is bound by their own contractual confidentiality and data-handling obligations.
+            We share mobile phone numbers only with the SMS service provider that delivers the messages on our behalf (currently Twilio), strictly for the purpose of sending the message and receiving delivery status confirmations. For a picture message (MMS), Twilio also fetches the image from a private, expiring link on our servers in order to deliver it. Our SMS service provider is bound by their own contractual confidentiality and data-handling obligations.
           </LegalP>
         </LegalSubSection>
 
         <LegalSubSection title="How to revoke consent">
           <LegalP>You can revoke your consent to receive SMS at any time by either:</LegalP>
           <LegalUl items={[
-            <>Replying <strong className="text-[#f0f2f5]/80">STOP</strong> to any Spark Inventory SMS: your opt-out is recorded immediately, and you will not receive further messages.</>,
-            <>Visiting <strong className="text-[#f0f2f5]/80">Profile → SMS notifications</strong> inside your Spark Inventory account and clicking "Turn off SMS".</>,
+            <>Replying <strong className="text-[#f0f2f5]/80">STOP</strong> to any Spark Inventory text message: your opt-out is recorded immediately, and you will not receive further messages.</>,
+            <>Visiting <strong className="text-[#f0f2f5]/80">Profile → SMS</strong> inside your Spark Inventory account and turning off the program (Text with Sparki, or each kind of pickup order text).</>,
           ]} />
           <LegalP>
             You can also leave Text with Sparki on its own from <strong className="text-[#f0f2f5]/80">Profile → SMS</strong>.
           </LegalP>
           <LegalP>
-            Replying <strong className="text-[#f0f2f5]/80">HELP</strong> to any Spark Inventory SMS will return a brief description of the program and our support contact (<LegalEmail email="support@sparkinventory.com" />).
+            Replying <strong className="text-[#f0f2f5]/80">HELP</strong> to any Spark Inventory text message will return a brief description of the program and our support contact (<LegalEmail email="support@sparkinventory.com" />).
           </LegalP>
           <LegalP>
             For full details about the SMS programs, including the verbatim consent statements, frequency expectations, and sample message content, see{" "}

@@ -7,7 +7,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 // The scheduling link prospects book through.
-export const CALENDLY_URL = "https://calendly.com/jason-sparkinventory/30min";
+export const CALENDLY_URL = "https://calendly.com/andy-sparkinventory/spark-inventory-intro";
 
 // Google Ads conversion "send_to" for the "Sign-up" conversion action. The
 // account tag (AW-17962279599) is loaded in index.html. The conversion itself

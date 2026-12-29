@@ -5,6 +5,8 @@ import AgencyFooter from '../agency/AgencyFooter';
 import AgencyHeader from '../agency/AgencyHeader';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { calculateSalesOrder, salesOrderFaqs, salesOrderFields, salesOrderVsInvoice } from '../content/salesOrder';
+import { fieldClass, rowClass, removeButtonClass, textareaClass } from '../components/toolForm';
+import { ToolTextField } from '../components/ToolTextField';
 
 export const SALES_ORDER_TEMPLATE_XLSX = '/templates/sales-order-template.xlsx';
 
@@ -33,18 +35,9 @@ const exampleLines: DraftLine[] = [
   { key: 2, sku: 'CAR-1L', description: 'Glass carafe, 1 L', quantity: '6', unitPrice: '18.00' },
 ];
 
-const inputClass = 'w-full min-w-0 rounded-lg border border-white/[0.1] bg-[#06080d] px-3 py-2 text-sm text-white outline-none [color-scheme:dark] focus:border-cyan-300/50';
 const link = 'font-semibold text-cyan-300 underline underline-offset-4 hover:text-white';
 const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
-function TextField({ id, label, value, onChange, type = 'text', placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return (
-    <label htmlFor={id} className="block min-w-0">
-      <span className="text-xs font-medium text-white/70">{label}</span>
-      <input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} className={`mt-1.5 ${inputClass}`} />
-    </label>
-  );
-}
 
 function SalesOrderBuilder() {
   const id = useId();
@@ -68,31 +61,31 @@ function SalesOrderBuilder() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr] print:block">
-      <div className="min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
+      <div className="@container min-w-0 rounded-3xl border border-white/[0.08] bg-[#090d15] p-6 sm:p-8 print:hidden">
         <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-cyan-300">Fill in your sales order</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-order`} label="Sales order number" value={header.orderNumber} onChange={setField('orderNumber')} />
-          <TextField id={`${id}-odate`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
-          <TextField id={`${id}-shipby`} label="Ship by" type="date" value={header.shipBy} onChange={setField('shipBy')} />
-          <TextField id={`${id}-po`} label="Customer PO number" value={header.customerPo} onChange={setField('customerPo')} />
-          <TextField id={`${id}-terms`} label="Payment terms" value={header.terms} onChange={setField('terms')} />
-          <TextField id={`${id}-via`} label="Ship via" placeholder="Carrier and service" value={header.shipVia} onChange={setField('shipVia')} />
+        <div className="mt-5 grid grid-cols-2 gap-4 @xl:grid-cols-3">
+          <ToolTextField id={`${id}-order`} label="Sales order number" value={header.orderNumber} onChange={setField('orderNumber')} />
+          <ToolTextField id={`${id}-odate`} label="Order date" type="date" value={header.orderDate} onChange={setField('orderDate')} />
+          <ToolTextField id={`${id}-shipby`} label="Ship by" type="date" value={header.shipBy} onChange={setField('shipBy')} />
+          <ToolTextField id={`${id}-po`} label="Customer PO number" value={header.customerPo} onChange={setField('customerPo')} />
+          <ToolTextField id={`${id}-terms`} label="Payment terms" value={header.terms} onChange={setField('terms')} />
+          <ToolTextField id={`${id}-via`} label="Ship via" placeholder="e.g. UPS Ground" value={header.shipVia} onChange={setField('shipVia')} />
         </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          <TextField id={`${id}-seller`} label="From (your business)" placeholder="Name and address" value={header.seller} onChange={setField('seller')} />
-          <TextField id={`${id}-billto`} label="Bill to" placeholder="Customer name and address" value={header.billTo} onChange={setField('billTo')} />
-          <TextField id={`${id}-shipto`} label="Ship to (optional)" placeholder="If different" value={header.shipTo} onChange={setField('shipTo')} />
+        <div className="mt-4 grid gap-4 @3xl:grid-cols-3">
+          <ToolTextField id={`${id}-seller`} label="From (your business)" placeholder="Name and address" value={header.seller} onChange={setField('seller')} />
+          <ToolTextField id={`${id}-billto`} label="Bill to" placeholder="Customer name and address" value={header.billTo} onChange={setField('billTo')} />
+          <ToolTextField id={`${id}-shipto`} label="Ship to (optional)" placeholder="If different" value={header.shipTo} onChange={setField('shipTo')} />
         </div>
 
-        <div className="mt-6 space-y-3">
+        <div className="@container mt-6 space-y-3">
           {lines.map((line, index) => (
-            <fieldset key={line.key} className="grid grid-cols-[1fr_1fr] gap-2 rounded-xl border border-white/[0.06] p-3 sm:grid-cols-[0.9fr_1.8fr_0.6fr_0.8fr_auto]">
+            <fieldset key={line.key} className={rowClass}>
               <legend className="sr-only">Line {index + 1}</legend>
-              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="decimal" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={inputClass} />
-              <input aria-label={`Line ${index + 1} unit price`} placeholder="Unit price" type="number" min={0} step="0.01" inputMode="decimal" value={line.unitPrice} onChange={(e) => setLine(line.key, 'unitPrice', e.target.value)} className={inputClass} />
-              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className="flex h-9 w-9 items-center justify-center justify-self-end rounded-lg border border-white/[0.1] text-white/50 hover:text-white">
+              <input aria-label={`Line ${index + 1} SKU`} placeholder="SKU" value={line.sku} onChange={(e) => setLine(line.key, 'sku', e.target.value)} className={`col-span-6 @md:col-span-2 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} description`} placeholder="Description" value={line.description} onChange={(e) => setLine(line.key, 'description', e.target.value)} className={`col-span-7 @md:col-span-4 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} quantity`} placeholder="Qty" type="number" min={0} inputMode="decimal" value={line.quantity} onChange={(e) => setLine(line.key, 'quantity', e.target.value)} className={`col-span-3 ${fieldClass}`} />
+              <input aria-label={`Line ${index + 1} unit price`} placeholder="Unit price" type="number" min={0} step="0.01" inputMode="decimal" value={line.unitPrice} onChange={(e) => setLine(line.key, 'unitPrice', e.target.value)} className={`col-span-4 ${fieldClass}`} />
+              <button type="button" onClick={() => removeLine(line.key)} aria-label={`Remove line ${index + 1}`} className={removeButtonClass}>
                 <Trash2 className="h-4 w-4" aria-hidden="true" />
               </button>
             </fieldset>
@@ -102,12 +95,12 @@ function SalesOrderBuilder() {
           </button>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-4">
-          <TextField id={`${id}-tax`} label="Sales tax rate (%)" type="number" placeholder="0" value={header.taxRate} onChange={setField('taxRate')} />
-          <TextField id={`${id}-ship`} label="Shipping ($)" type="number" placeholder="0" value={header.shipping} onChange={setField('shipping')} />
+          <ToolTextField id={`${id}-tax`} label="Sales tax rate (%)" type="number" placeholder="0" value={header.taxRate} onChange={setField('taxRate')} />
+          <ToolTextField id={`${id}-ship`} label="Shipping ($)" type="number" placeholder="0" value={header.shipping} onChange={setField('shipping')} />
         </div>
         <label htmlFor={`${id}-notes`} className="mt-4 block">
           <span className="text-xs font-medium text-white/70">Notes and terms of sale</span>
-          <textarea id={`${id}-notes`} rows={2} placeholder="Deposit, returns policy or delivery instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${inputClass}`} />
+          <textarea id={`${id}-notes`} rows={2} placeholder="Deposit, returns policy or delivery instructions" value={header.notes} onChange={(e) => setField('notes')(e.target.value)} className={`mt-1.5 ${textareaClass}`} />
         </label>
         <p className="mt-5 text-xs leading-5 text-amber-100/60">The two lines are example values. Nothing you type leaves your browser.</p>
       </div>
@@ -280,11 +273,11 @@ export function SalesOrderTemplatePage() {
 
           <footer className="border-t border-white/[0.06] px-6 py-20 text-center md:px-8 lg:py-24 print:hidden">
             <ScrollReveal className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free for one user</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Free under $150K revenue</p>
               <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">Sell what you have, reorder before you run out</h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Demand ESP forecasts every SKU and turns it into monthly reorder recommendations, so the next order is in stock when it comes in.</p>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#b8bfcc]">Connect your sales history and Demand ESP forecasts every SKU and turns it into live reorder recommendations and draft purchase orders, so the next order is in stock when it comes in.</p>
               <ul className="mx-auto mt-6 flex max-w-xl flex-col gap-2 text-left text-sm text-white/70 sm:items-center">
-                {['Free: per-SKU Demand ESP forecasts and seasonal curves', 'Free: stock-risk reports and monthly reorder recommendations', 'Solo ($99/mo): continuous forecasts, live alerts and Text with Sparki'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
+                {['Free under $150K: full platform, Demand ESP forecasts, and draft POs with starter Sparki', 'Unlimited users, SKUs, and warehouses on every plan', 'Paid (from $149/mo): full Sparki AI, Text with Sparki, and 14-day free trial'].map((item) => <li key={item} className="flex items-center gap-3"><CircleCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>)}
               </ul>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="https://app.sparkinventory.com/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-7 text-sm font-semibold">Start Free <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>

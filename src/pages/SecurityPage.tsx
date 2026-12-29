@@ -11,21 +11,22 @@ import { sparkDoes, sparkNever } from '../content/dataPrivacy';
 
 const highlights = [
   ['Never sold', 'Your workspace data and your customers’ personal information are not sold or given to advertising partners.'],
-  ['Anonymized before AI', 'Personal information is anonymized before anything reaches an AI model, and your data is never used to train foundation models.'],
+  ['Never used to train AI', 'Your data is not used to train AI foundation models. By default, email addresses and phone numbers Spark recognizes are masked before text goes to an AI provider.'],
   ['Encrypted and access controlled', 'TLS in transit, encryption at rest, role-based access, and audit logging.'],
 ] as const;
 
 const dataRows = [
-  ['Workspace data (items, orders, customers, suppliers)', 'Run inventory, forecasts, purchasing, and fulfillment for you', 'While your account is active; deleted within 30 days after you close it, except records we must keep for legal, tax, or audit reasons'],
-  ['Order emails (only if you turn on order capture)', 'Turn customer and supplier emails into order updates', 'Email content is removed automatically 90 days after it arrives'],
+  ['Workspace data (items, orders, customers, suppliers)', 'Run inventory, forecasts, purchasing, and fulfillment for you', 'While your account is active; deleted within 30 days after you delete it, except records we must keep for legal, tax, or audit reasons. Encrypted backups roll off within 35 days after that'],
+  ['Order emails (only if you turn on order capture)', 'Turn customer and supplier emails into order updates', 'Email content is removed automatically 90 days after it arrives. Supplier PDFs saved with a purchase order stay with that order'],
   ['Barcode camera', 'Read barcodes on your device', 'Camera frames are never stored or sent. Only the decoded barcode value is used'],
   ['Account email', 'Sign-in, security alerts, and support', 'While your account is active'],
 ] as const;
 
 const processors = [
-  ['AI processing (OpenAI)', 'Sparki chat and reading order emails. Personal information such as names, email addresses, phone numbers, and street addresses is anonymized first, and API terms prohibit using the content to train models.'],
+  ['AI processing (OpenAI and Anthropic)', 'Sparki chat, order emails, supplier documents, file imports, and other AI features. Email addresses and phone numbers Spark recognizes in text are masked by default. Customer and supplier names are sent as written, unless your workspace has imported Amazon orders. Documents and attachments are not masked.'],
   ['Text messages (Twilio)', 'Your mobile number, only to deliver the texts you opted into.'],
-  ['Hosting, notifications, and error monitoring', 'To keep Spark running. These providers may only use your data to perform services for us.'],
+  ['Usage analytics (PostHog)', 'To understand how Spark is used. When analytics cookies are allowed, this includes recordings of some app pages with the text shown on them. You can opt out.'],
+  ['Hosting, email delivery, notifications, and error monitoring', 'To keep Spark running. These providers may only use your data to perform services for us.'],
   ['An AI assistant you connect', 'Only the information you authorize. You can revoke access at any time.'],
 ] as const;
 
@@ -33,7 +34,8 @@ const controls = [
   'Disconnect Gmail and Spark revokes access with Google and deletes the stored tokens immediately',
   'Revoke a connected AI assistant from AI Assistants settings',
   'Opt out of analytics and advertising cookies with Your Privacy Choices; we honor Global Privacy Control',
-  'Close your account and your data is deleted within 30 days',
+  'Turn AI masking on or off in Settings. It always stays on if you have imported Amazon orders',
+  'Delete your account and your data is deleted within 30 days, except records we must keep',
   'Ask for access to or deletion of your data at support@sparkinventory.com',
 ] as const;
 
@@ -54,7 +56,7 @@ export function SecurityPage() {
               <span className="block bg-gradient-to-r from-cyan-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">Here is how, in plain English.</span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-[#b8bfcc] sm:text-lg">
-              Spark holds your products, orders, suppliers, and customer details so it can plan your inventory. We don’t sell any of it, we don’t use it for advertising, and we anonymize personal information before any of it reaches an AI model.
+              Spark holds your products, orders, suppliers, and customer details so it can plan your inventory. We don’t sell any of it, we don’t use it for advertising, and we don’t use it to train AI foundation models.
             </p>
           </div>
         </section>

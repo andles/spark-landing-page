@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { updatePath, whatsNew } from '../blog/whatsNew';
 import { buildFaqSchema } from '../agency/campaignFaqs';
 import { buildAccountantFaqSchema } from '../agency/accountants/accountantFaqs';
 import { buildCharityFaqSchema } from '../agency/charity/charityFaqs';
@@ -8,6 +9,7 @@ import { buildCompetitorFaqSchema } from '../agency/competitors/competitorData';
 import { homeFaqs } from '../agency/homeFaqs';
 import { pricingFaqs } from '../agency/pricingData';
 import { toolsServicesFaqs } from '../pages/features/toolsServicesData';
+import { foundationsVideo } from '../agency/foundationsVideo';
 import { fishbowlVideo } from '../agency/fishbowl/fishbowlVideo';
 import { inventoryReorderWalkthroughTranscript } from '../content/inventoryReorderWalkthrough';
 import { eoqFaqs } from '../content/eoq';
@@ -32,6 +34,20 @@ import { fillRateFaqs } from '../content/fillRate';
 import { stockToSalesFaqs } from '../content/stockToSales';
 import { writeOffFaqs } from '../content/inventoryWriteOff';
 import { dioFaqs } from '../content/daysInventoryOutstanding';
+import { wholesalePriceFaqs } from '../content/wholesalePrice';
+import { backorderFaqs } from '../content/backorder';
+import { fefoFaqs } from '../content/fefo';
+import { binFaqs } from '../content/binLocation';
+import { retailMethodFaqs } from '../content/retailMethod';
+import { reconciliationFaqs } from '../content/reconciliation';
+import { stockLedgerFaqs } from '../content/stockLedger';
+import { kanbanFaqs } from '../content/kanban';
+import { priceListFaqs } from '../content/priceList';
+import { vendorFaqs } from '../content/vendorScorecard';
+import { proformaInvoiceFaqs } from '../content/proformaInvoice';
+import { transferOrderFaqs } from '../content/transferOrder';
+import { requisitionFaqs } from '../content/purchaseRequisition';
+import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
 import { barcodeFaqs } from '../content/upcBarcode';
 import { grnFaqs } from '../content/goodsReceivedNote';
@@ -58,6 +74,8 @@ import {
 export const SITE_URL = 'https://sparkinventory.com';
 
 export interface RouteMeta {
+  socialImage?: { path: string; width: number; height: number; alt: string };
+  socialType?: 'website' | 'article';
   path: string;
   title: string;
   description: string;
@@ -93,6 +111,19 @@ export const MEETING_CONFIRMED_CONVERSION_SNIPPET = `<!-- Event snippet for Sign
 
 const HOME_SCHEMA: Record<string, unknown>[] = [
   {
+    '@type': 'VideoObject',
+    '@id': `${SITE_URL}/#video`,
+    name: foundationsVideo.name,
+    description: foundationsVideo.description,
+    thumbnailUrl: [`${SITE_URL}${foundationsVideo.posterSrc}`],
+    contentUrl: `${SITE_URL}${foundationsVideo.mp4Src}`,
+    uploadDate: foundationsVideo.uploadDate,
+    duration: foundationsVideo.duration,
+    inLanguage: 'en',
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    isPartOf: { '@id': `${SITE_URL}/#webpage` },
+  },
+  {
     '@type': 'SoftwareApplication',
     '@id': `${SITE_URL}/#software`,
     name: 'Spark Inventory',
@@ -113,9 +144,9 @@ const HOME_SCHEMA: Record<string, unknown>[] = [
     offers: {
       '@type': 'AggregateOffer',
       lowPrice: '0',
-      highPrice: '749',
+      highPrice: '1999',
       priceCurrency: 'USD',
-      offerCount: '4',
+      offerCount: '7',
       url: `${SITE_URL}/pricing/`,
     },
   },
@@ -139,7 +170,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'AI Inventory Management Software | Spark Inventory',
     description:
       'Spark Inventory plans every reorder, drafts purchase orders for your approval, and connects sales, warehousing, and accounting in one system.',
-    lastModified: '2026-11-30',
+    lastModified: foundationsVideo.uploadDate,
     schema: HOME_SCHEMA,
   },
   {
@@ -435,7 +466,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/small-business-inventory-software',
     title: 'Inventory Software for Small Business, Free to Start | Spark',
     description:
-      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free for one user, paid from $99.',
+      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free under $150K revenue, paid from $149/mo.',
     lastModified: '2026-11-09',
     schema: [buildFaqPageSchema(`${SITE_URL}/small-business-inventory-software/#faq`, smallBusinessFaqs)],
   },
@@ -461,7 +492,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/reorder-in-chatgpt',
     title: 'Know What to Reorder in ChatGPT, Free | Spark Inventory',
     description:
-      'Ask ChatGPT what to reorder this week. Spark answers from your own sales and stock. Free for one user, no credit card.',
+      'Ask ChatGPT what to reorder this week. Spark answers from your own sales and stock. Free under $150K revenue, no credit card.',
     noindex: true,
   },
   {
@@ -476,8 +507,8 @@ export const routeMeta: RouteMeta[] = [
     path: '/pricing',
     title: 'Spark Inventory Pricing | Plans and Migration',
     description:
-      'Spark Inventory pricing: Free for one user, Solo $99/mo, Operate $349/mo, Scale $749/mo. Unlimited users on paid plans and no SKU limits.',
-    lastModified: '2026-10-19',
+      'Spark Inventory pricing: Free under $150K annual revenue, then $149 to $1,999/mo monthly (or 30% off annually for a limited time). Every feature, unlimited users, and no SKU limits on every plan.',
+    lastModified: '2026-12-09',
     schema: [
       {
         '@type': 'Product',
@@ -488,9 +519,9 @@ export const routeMeta: RouteMeta[] = [
         offers: {
           '@type': 'AggregateOffer',
           lowPrice: '0',
-          highPrice: '749',
+          highPrice: '1999',
           priceCurrency: 'USD',
-          offerCount: '4',
+          offerCount: '7',
           url: `${SITE_URL}/pricing/`,
         },
       },
@@ -515,11 +546,41 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/blog',
-    title: 'Inventory Management Blog | Spark Inventory',
-    description:
-      'Practical guides to demand planning, purchasing, multichannel inventory, stockouts, overstock, and smarter inventory operations from Spark.',
-    lastModified: '2026-08-27',
+    title: 'Inventory Operations Blog | Spark Inventory',
+    description: 'What’s new in Spark Inventory, plus practical guides to demand planning, purchasing and multichannel inventory operations.',
+    lastModified: whatsNew.date,
     webPageType: 'CollectionPage',
+  },
+  {
+    path: updatePath.slice(0, -1),
+    title: whatsNew.title,
+    description: whatsNew.description,
+    lastModified: whatsNew.date,
+    socialType: 'article',
+    socialImage: {
+      path: whatsNew.poster, width: 1920, height: 1080,
+      alt: 'What’s new in Spark? Sparki recommends ordering 240 cans of Yuzu Fizz by Tuesday.',
+    },
+    schema: [
+      {
+        '@type': 'BlogPosting', '@id': SITE_URL + updatePath + '#article',
+        headline: 'Big sale next week. Enough stock?',
+        description: whatsNew.description, url: SITE_URL + updatePath,
+        mainEntityOfPage: SITE_URL + updatePath,
+        datePublished: whatsNew.date, dateModified: whatsNew.date,
+        image: SITE_URL + whatsNew.poster,
+        author: { '@type': 'Organization', name: 'Spark Inventory', url: SITE_URL + '/' },
+        publisher: { '@id': SITE_URL + '/#organization' },
+        isPartOf: { '@type': 'Blog', url: SITE_URL + '/blog/' },
+        video: { '@id': SITE_URL + updatePath + '#video' },
+      },
+      {
+        '@type': 'VideoObject', '@id': SITE_URL + updatePath + '#video',
+        name: whatsNew.title, description: whatsNew.description,
+        thumbnailUrl: SITE_URL + whatsNew.poster, contentUrl: SITE_URL + whatsNew.video,
+        duration: 'PT1M4S', uploadDate: whatsNew.date,
+      },
+    ],
   },
   {
     path: '/what-is-inventory-management',
@@ -1156,7 +1217,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Inventory Reorder Walkthrough: Forecast to Draft PO | Spark',
     description:
       'Watch Spark turn sales history, seasonality, stock, incoming supply, and purchasing constraints into a draft purchase order you review.',
-    lastModified: '2026-09-17',
+    lastModified: '2026-12-28',
     schema: [
       {
         '@type': 'VideoObject',
@@ -1166,7 +1227,7 @@ export const routeMeta: RouteMeta[] = [
         thumbnailUrl: [`${SITE_URL}/walkthrough/full-reorder-walkthrough-poster.png`],
         contentUrl: `${SITE_URL}/walkthrough/full-reorder-walkthrough.mp4`,
         uploadDate: '2026-09-17',
-        duration: 'PT2M50S',
+        duration: 'PT2M44S',
         inLanguage: 'en',
         transcript: inventoryReorderWalkthroughTranscript.join(' '),
         publisher: { '@id': `${SITE_URL}/#organization` },
@@ -1184,6 +1245,290 @@ export const routeMeta: RouteMeta[] = [
     title: 'Contact Us | Spark Inventory',
     description: 'Get in touch with the SPARK team for sales, support, or partnership questions.',
     webPageType: 'ContactPage',
+  },
+  {
+    path: '/wholesale-price-calculator',
+    title: 'Wholesale Price Calculator: From Cost or Retail Price | Spark',
+    description:
+      'Free wholesale price calculator: set a wholesale price from unit cost and target margin, or work back from retail price and the retailer margin. Keystone included.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/wholesale-price-calculator/#calculator`,
+        name: 'Wholesale Price Calculator',
+        url: `${SITE_URL}/wholesale-price-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/wholesale-price-calculator/#faq`, wholesalePriceFaqs),
+    ],
+  },
+  {
+    path: '/perpetual-vs-periodic-inventory',
+    title: 'Perpetual vs Periodic Inventory System (with Calculator) | Spark',
+    description:
+      'Perpetual vs periodic inventory systems compared: how each records stock, COGS and shrinkage, with a calculator that runs one period through both.',
+    lastModified: '2026-12-10',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/perpetual-vs-periodic-inventory/#calculator`,
+        name: 'Perpetual vs Periodic Inventory Calculator',
+        url: `${SITE_URL}/perpetual-vs-periodic-inventory/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/perpetual-vs-periodic-inventory/#faq`, systemFaqs),
+    ],
+  },
+  {
+    path: '/what-is-a-backorder',
+    title: 'What Is a Backorder? Meaning, Timing and How to Manage It | Spark',
+    description:
+      'What a backorder is, what backordered means for shoppers and sellers, how long backorders take, and a free estimator for how much ships now and when the rest ships.',
+    lastModified: '2026-12-15',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/what-is-a-backorder/#calculator`,
+        name: 'Backorder Estimator',
+        url: `${SITE_URL}/what-is-a-backorder/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/what-is-a-backorder/#faq`, backorderFaqs),
+    ],
+  },
+  {
+    path: '/fefo-stock-rotation',
+    title: 'FEFO vs FIFO: First Expired, First Out Stock Rotation | Spark',
+    description:
+      'What FEFO (first expired, first out) means, how it differs from FIFO stock rotation, and a free planner that shows which lots to pick and which will expire on the shelf.',
+    lastModified: '2026-12-17',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/fefo-stock-rotation/#calculator`,
+        name: 'FEFO Stock Rotation Planner',
+        url: `${SITE_URL}/fefo-stock-rotation/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/fefo-stock-rotation/#faq`, fefoFaqs),
+    ],
+  },
+  {
+    path: '/bin-location',
+    title: 'Bin Location System: How to Name Warehouse Bins | Spark',
+    description:
+      'What a bin location is, how to set up a bin location naming system, and a free generator that builds every bin code for your aisles, racks, shelves and bins as a CSV.',
+    lastModified: '2026-12-17',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/bin-location/#calculator`,
+        name: 'Bin Location Code Generator',
+        url: `${SITE_URL}/bin-location/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/bin-location/#faq`, binFaqs),
+    ],
+  },
+  {
+    path: '/retail-inventory-method-calculator',
+    title: 'Retail Inventory Method Calculator and Formula | Spark',
+    description:
+      'Free retail inventory method calculator: the cost-to-retail ratio, ending inventory at cost and cost of goods sold, with markdowns and the conventional (lower of cost or market) method.',
+    lastModified: '2026-12-18',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/retail-inventory-method-calculator/#calculator`,
+        name: 'Retail Inventory Method Calculator',
+        url: `${SITE_URL}/retail-inventory-method-calculator/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/retail-inventory-method-calculator/#faq`, retailMethodFaqs),
+    ],
+  },
+  {
+    path: '/inventory-reconciliation',
+    title: 'Inventory Reconciliation: How to Reconcile Inventory (Free Sheet) | Spark',
+    description:
+      'How to reconcile inventory records to a physical count, step by step, with a free variance sheet for units, dollars, and net and gross variance.',
+    lastModified: '2026-12-18',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/inventory-reconciliation/#calculator`,
+        name: 'Inventory Reconciliation Variance Sheet',
+        url: `${SITE_URL}/inventory-reconciliation/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/inventory-reconciliation/#faq`, reconciliationFaqs),
+    ],
+  },
+  {
+    path: '/stock-ledger',
+    title: 'Stock Ledger: Format, Columns and Free Ledger Builder | Spark',
+    description:
+      'What a stock ledger is, the columns it needs, and a free builder that keeps a running balance in units and value at average cost and downloads as a CSV.',
+    lastModified: '2026-12-22',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/stock-ledger/#calculator`,
+        name: 'Stock Ledger Builder',
+        url: `${SITE_URL}/stock-ledger/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/stock-ledger/#faq`, stockLedgerFaqs),
+    ],
+  },
+  {
+    path: '/kanban-inventory',
+    title: 'Kanban Inventory System and Two-Bin Calculator | Spark',
+    description:
+      'How a kanban inventory system and the two-bin method work, with a free calculator for the number of kanban cards and the size of each bin.',
+    lastModified: '2026-12-22',
+    schema: [
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/kanban-inventory/#calculator`,
+        name: 'Kanban Card and Two-Bin Calculator',
+        url: `${SITE_URL}/kanban-inventory/`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/kanban-inventory/#faq`, kanbanFaqs),
+    ],
+  },
+  {
+    path: '/price-list-template',
+    title: 'Free Price List Template (Excel, CSV) for Wholesale | Spark',
+    description:
+      'Free price list template for wholesale and B2B: SKUs, units, list prices, a customer discount and quantity break prices. Build it online or download the Excel file.',
+    lastModified: '2026-12-23',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/price-list-template/#template`,
+        name: 'Price List Template',
+        url: `${SITE_URL}/templates/price-list-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/price-list-template/#faq`, priceListFaqs),
+    ],
+  },
+  {
+    path: '/vendor-list-template',
+    title: 'Free Vendor List Template and Vendor Scorecard (Excel) | Spark',
+    description:
+      'Free vendor list template with a supplier scorecard: contacts, terms, lead times and minimum orders, plus on-time, quality, lead time and price scores. Excel download.',
+    lastModified: '2026-12-23',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/vendor-list-template/#template`,
+        name: 'Vendor List and Scorecard Template',
+        url: `${SITE_URL}/templates/vendor-list-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/vendor-list-template/#faq`, vendorFaqs),
+    ],
+  },
+  {
+    path: '/proforma-invoice-template',
+    title: 'Free Proforma Invoice Template (Excel, PDF) | Spark',
+    description:
+      'Free proforma invoice template with tax, shipping, a deposit and the balance due. Print to PDF or download for Excel. Plus proforma vs commercial invoice.',
+    lastModified: '2026-12-28',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/proforma-invoice-template/#template`,
+        name: 'Proforma Invoice Template',
+        url: `${SITE_URL}/templates/proforma-invoice-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/proforma-invoice-template/#faq`, proformaInvoiceFaqs),
+    ],
+  },
+  {
+    path: '/transfer-order-template',
+    title: 'Transfer Order Template: Free Stock Transfer Form | Spark',
+    description:
+      'Free transfer order template and stock transfer form: move stock between locations with units, value in transit and sign-off at both ends. Excel and PDF.',
+    lastModified: '2026-12-28',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/transfer-order-template/#template`,
+        name: 'Transfer Order Template',
+        url: `${SITE_URL}/templates/transfer-order-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/transfer-order-template/#faq`, transferOrderFaqs),
+    ],
+  },
+  {
+    path: '/purchase-requisition-template',
+    title: 'Free Purchase Requisition Template (Excel, PDF) | Spark',
+    description:
+      'Free purchase requisition template and form: request items with quantities, estimated costs and a reason, get approval, then issue a purchase order. Excel and PDF.',
+    lastModified: '2026-12-15',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/purchase-requisition-template/#template`,
+        name: 'Purchase Requisition Template',
+        url: `${SITE_URL}/templates/purchase-requisition-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/purchase-requisition-template/#faq`, requisitionFaqs),
+    ],
   },
   {
     path: '/tools',
@@ -1229,8 +1574,8 @@ export const routeMeta: RouteMeta[] = [
     path: '/security',
     title: 'Security and Privacy | Spark Inventory',
     description:
-      'How Spark Inventory protects your data: never sold, never used for advertising or AI training, encrypted in transit and at rest, and deleted when you leave.',
-    lastModified: '2026-12-10',
+      'How Spark Inventory protects your data: never sold, never used for advertising or to train AI foundation models, and encrypted in transit and at rest.',
+    lastModified: '2026-12-28',
   },
   {
     path: '/privacy-policy',
