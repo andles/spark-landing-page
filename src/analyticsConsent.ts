@@ -23,20 +23,41 @@ declare global {
 }
 
 const optOutLaws = new Set(['ccpa']);
+const consentCookiePrefix = 'cookieyes-consent=';
 
-function consentValues(): Map<string, string> | undefined {
-  if (typeof document === 'undefined') return undefined;
-  const cookie = document.cookie?.split(';').map((part) => part.trim()).find((entry) => entry.startsWith('cookieyes-consent='));
-  if (!cookie) return undefined;
+function parseConsent(cookie: string): Map<string, string> | undefined {
   try {
-    return new Map(decodeURIComponent(cookie.slice('cookieyes-consent='.length)).split(',').map((entry) => {
-      const separator = entry.indexOf(':');
-      return [entry.slice(0, separator), entry.slice(separator + 1)];
-    }));
+    return new Map(
+      decodeURIComponent(cookie.slice(consentCookiePrefix.length))
+        .split(',')
+        .map((entry) => {
+          const separator = entry.indexOf(':');
+          return [entry.slice(0, separator), entry.slice(separator + 1)];
+        }),
+    );
   } catch {
-    // Malformed or expired consent never authorizes collection.
+    // Read as no recorded choice: collection stays off under an opt-in law, and
+    // the opt-out default applies under the US notice.
     return undefined;
   }
+}
+
+// A visitor can carry two cookies with this name. CookieYes's subdomain consent
+// sharing writes one for the whole domain and leaves the earlier single-host
+// cookie in place, never updating it again. The browser lists the older cookie
+// first, so a recorded choice (action:yes) beats a cookie without one, and the
+// last recorded choice beats an earlier one, which is also the cookie CookieYes
+// reads. With a single cookie this returns that cookie.
+function consentValues(): Map<string, string> | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const stored = (document.cookie ?? '')
+    .split(';')
+    .map((part) => part.trim())
+    .filter((entry) => entry.startsWith(consentCookiePrefix))
+    .map(parseConsent)
+    .filter((values): values is Map<string, string> => values !== undefined);
+  const recorded = stored.filter((values) => values.get('action') === 'yes');
+  return recorded[recorded.length - 1] ?? stored[stored.length - 1];
 }
 
 // The law of the banner CookieYes chose for this visitor, or '' before its
