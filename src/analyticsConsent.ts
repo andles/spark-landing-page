@@ -44,10 +44,12 @@ function parseConsent(cookie: string): Map<string, string> | undefined {
 
 // A visitor can carry two cookies with this name. CookieYes's subdomain consent
 // sharing writes one for the whole domain and leaves the earlier single-host
-// cookie in place, never updating it again. The browser lists the older cookie
-// first, so a recorded choice (action:yes) beats a cookie without one, and the
-// last recorded choice beats an earlier one, which is also the cookie CookieYes
-// reads. With a single cookie this returns that cookie.
+// cookie in place, never updating it again. A recorded choice (action:yes) beats
+// a cookie without one. document.cookie shows neither a cookie's domain nor when
+// it was written, so conflicting recorded choices cannot be put in order: an
+// analytics opt-out in any of them wins. A visitor who opted out before sharing
+// and accepts later therefore stays opted out, the private side to err on. With
+// a single cookie this returns that cookie.
 function consentValues(): Map<string, string> | undefined {
   if (typeof document === 'undefined') return undefined;
   const stored = (document.cookie ?? '')
@@ -57,7 +59,8 @@ function consentValues(): Map<string, string> | undefined {
     .map(parseConsent)
     .filter((values): values is Map<string, string> => values !== undefined);
   const recorded = stored.filter((values) => values.get('action') === 'yes');
-  return recorded[recorded.length - 1] ?? stored[stored.length - 1];
+  const optedOut = recorded.find((values) => values.get('analytics') === 'no');
+  return optedOut ?? recorded[recorded.length - 1] ?? stored[stored.length - 1];
 }
 
 // The law of the banner CookieYes chose for this visitor, or '' before its
