@@ -58,6 +58,7 @@ import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
 import { assistantFaqs } from '../content/aiAssistants';
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../content/appStores';
 import { aiInventoryFaqs } from '../content/aiInventoryManagement';
 import {
   buildFaqPageSchema, demandForecastingFaqs, integrationsFaqs, mobileFaqs, signalsFaqs, textWithSparkiFaqs, wholesaleFaqs,
@@ -358,7 +359,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Mobile Warehouse & Barcode Scanning App | Spark Inventory',
     description:
       'Receive, pick, pack, ship, count, and move stock from iPhone, iPad, or Android with camera or rugged scanner support, all on the same live inventory.',
-    lastModified: '2026-10-09',
+    lastModified: '2026-12-29',
     schema: [
       {
         '@type': 'SoftwareApplication',
@@ -367,6 +368,8 @@ export const routeMeta: RouteMeta[] = [
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Warehouse management',
         operatingSystem: 'iOS, iPadOS, Android',
+        downloadUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
+        sameAs: [APP_STORE_URL, GOOGLE_PLAY_URL],
         description:
           'Mobile warehouse app for Spark Inventory: scan-first receiving, pick lists with Auto Pick, packing, transfers, counts, signals, and the in-store Pickup Monitor.',
         screenshot: [
@@ -502,7 +505,7 @@ export const routeMeta: RouteMeta[] = [
     title: 'Shopify Inventory Management & Forecasting Software | Spark',
     description:
       'Turn Shopify sales into forecasts, reorder recommendations, and draft purchase orders with agent-guided onboarding in Spark or over MCP.',
-    lastModified: '2026-08-29',
+    lastModified: '2026-12-29',
     schema: [buildFaqSchema('shopify')],
   },
   {

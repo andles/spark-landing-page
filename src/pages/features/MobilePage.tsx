@@ -1,4 +1,5 @@
 import { Smartphone } from 'lucide-react';
+import { AppStoreLinks } from '../../components/AppStoreLinks';
 import { FeaturePage } from './FeaturePage';
 import { mobileFaqs } from './featureFaqs';
 import { MobileFloorFlow } from './featureVisuals';
@@ -76,6 +77,13 @@ export function MobilePage() {
       faqTitle="Spark Inventory Mobile, answered"
       faqIntro="How the app works on the floor, with your scanners, and at the pickup counter."
       heroMedia={<MobileHeroScreen />}
+      heroExtra={(
+        <div className="mt-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Get the app</p>
+          <AppStoreLinks className="mt-3" />
+          <p className="mt-2 text-xs text-white/40">Free to download. Sign in with your Spark Inventory workspace.</p>
+        </div>
+      )}
       showcase={<><MobileScreensGallery /><MobileFloorFlow /></>}
       ctaSource="features-mobile"
       prevCategory={{ name: 'Warehousing', href: '/features/warehousing/' }}

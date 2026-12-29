@@ -29,7 +29,7 @@ export default function Analytics() {
       const forwarded = withSignupReferrer(link.href);
       if (forwarded !== link.href) link.href = forwarded;
       const cta = ctaForLink(new URL(link.href), window.location.origin);
-      if (cta) captureCta(cta.event, cta.assistant);
+      if (cta) captureCta(cta.event, cta.assistant, cta.store);
     };
     // Connecting Claude means copying the MCP server URL into Claude's
     // connector settings, so a copy of that URL is the Claude install signal.

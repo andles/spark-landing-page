@@ -1,5 +1,6 @@
 import ScrollReveal from "./ScrollReveal";
 import { SocialLinks } from "../components/SocialLinks";
+import { AppStoreLinks } from "../components/AppStoreLinks";
 import { PrivacyChoicesButton } from "../components/PrivacyChoicesButton";
 import { featuredTools } from "../content/freeTools";
 
@@ -19,6 +20,7 @@ export default function AgencyFooter() {
               </p>
               <a href="/contact/" className="inline-flex text-sm font-medium text-cyan-300 hover:text-cyan-200 transition-colors">Talk to the Spark team →</a>
               <SocialLinks />
+              <AppStoreLinks variant="compact" className="mt-4" />
             </div>
 
             {/* Right: nav columns */}

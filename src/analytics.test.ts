@@ -511,6 +511,10 @@ describe('AI assistant install tracking', () => {
     expect(ctaForLink(new URL('https://calendly.com/spark/demo'), origin)).toEqual({ event: 'demo_clicked' });
     expect(ctaForLink(new URL('https://sparkinventory.com/pricing/'), origin)).toBeUndefined();
     expect(ctaForLink(new URL('https://chatgpt.com/'), origin)).toBeUndefined();
+    expect(ctaForLink(new URL('https://apps.apple.com/us/app/spark-inventory/id6759991813'), origin)).toEqual({ event: 'app_store_clicked', store: 'app_store' });
+    expect(ctaForLink(new URL('https://play.google.com/store/apps/details?id=com.sparkinventory.app'), origin)).toEqual({ event: 'app_store_clicked', store: 'google_play' });
+    expect(ctaForLink(new URL('https://apps.shopify.com/spark-pickup'), origin)).toEqual({ event: 'app_store_clicked', store: 'shopify' });
+    expect(ctaForLink(new URL('https://play.google.com/store/apps/details?id=com.other.app'), origin)).toBeUndefined();
   });
   it('sends the assistant with the click, including on cookieless visits', async () => {
     const analytics = await loadAnalytics();
