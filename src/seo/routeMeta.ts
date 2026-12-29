@@ -757,10 +757,10 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/markup-calculator',
-    title: 'Markup Calculator: Price, Margin and Formula | Spark Inventory',
+    title: 'Free Markup Calculator: Selling Price and Margin | Spark Inventory',
     description:
-      'Free markup calculator: enter cost and markup to get the selling price, or cost and price to get markup and margin. Price to a target margin, with the formula.',
-    lastModified: '2026-11-30',
+      'Enter cost and markup % to get the selling price instantly, or cost and price to get markup and margin. Free, no sign-up, with the markup formula.',
+    lastModified: '2026-12-29',
     schema: [
       {
         '@type': 'WebApplication',
