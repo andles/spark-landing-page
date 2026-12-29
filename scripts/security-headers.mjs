@@ -33,11 +33,15 @@ export const THIRD_PARTY = {
     'connect-src': ['https://cdn-cookieyes.com', 'https://log.cookieyes.com', 'https://directory.cookieyes.com'],
     'img-src': ['https://cdn-cookieyes.com'],
   },
-  // Google tag (Google Ads conversions, gtag.js), per Google's CSP guide.
+  // Google tag (Google Analytics and Google Ads, gtag.js), per Google's CSP
+  // guide: https://developers.google.com/tag-platform/security/guides/csp
+  // A wildcard host does not match the bare domain, so analytics.google.com is
+  // listed next to *.analytics.google.com. The guide allows all of
+  // *.google.com; only the Analytics host is needed, so the rest stays blocked.
   googleTag: {
     'script-src': ['https://*.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com'],
-    'connect-src': ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://www.google.com', 'https://google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com'],
-    'img-src': ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.g.doubleclick.net', 'https://www.google.com', 'https://google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com'],
+    'connect-src': ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.google.com', 'https://google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com'],
+    'img-src': ['https://*.googletagmanager.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.google.com', 'https://google.com', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com'],
     'frame-src': ['https://*.googletagmanager.com', 'https://td.doubleclick.net', 'https://bid.g.doubleclick.net'],
   },
   linkedInInsight: {

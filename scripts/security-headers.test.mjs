@@ -62,6 +62,12 @@ describe('security headers', () => {
     expect(connectSrc.split(' ')).toContain(new URL(DEFAULT_API_BASE).origin);
   });
 
+  // Production blocked both hosts for fetch, and the Ads image fallback too.
+  it.each(['connect-src', 'img-src'])('allows the Google Analytics and Ads collection hosts in %s', (name) => {
+    const sources = directive(buildContentSecurityPolicy([indexHtml]), name).split(' ');
+    expect(sources).toEqual(expect.arrayContaining(['https://analytics.google.com', 'https://ad.doubleclick.net']));
+  });
+
   it('allows an https API override and ignores anything else', () => {
     expect(apiOverrideOrigin('https://api.staging.example.com/v1/')).toBe('https://api.staging.example.com');
     expect(apiOverrideOrigin('http://localhost:5000')).toBeNull();
