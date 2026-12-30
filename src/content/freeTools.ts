@@ -48,6 +48,8 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/transfer-order-template/', label: 'Transfer order template', description: 'Stock transfer form for Excel and PDF', group: 'template' },
   { href: '/rma-form/', label: 'RMA form', description: 'Return authorization with reasons and restocking fee', group: 'template' },
   { href: '/credit-memo-template/', label: 'Credit memo template', description: 'Excel and PDF credit memo against an invoice', group: 'template' },
+  { href: '/quote-template/', label: 'Quote template', description: 'Excel and PDF price quote with discounts and an expiry date', group: 'template' },
+  { href: '/line-sheet-template/', label: 'Line sheet template', description: 'Wholesale line sheet and order form with margin and minimum checks', group: 'template' },
   { href: '/goods-received-note-template/', label: 'Goods received note template', description: 'Excel and PDF GRN', group: 'template' },
   { href: '/bill-of-materials-template/', label: 'Bill of materials template', description: 'Excel BOM with cost per unit', group: 'template' },
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },

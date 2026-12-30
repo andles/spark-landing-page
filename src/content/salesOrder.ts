@@ -1,6 +1,8 @@
 // Line math and copy for the free sales order template page. Every value is
 // typed in by the visitor; nothing here is Spark data.
 
+import { amount, cents, percent } from './lineMath';
+
 export interface SalesOrderLine {
   sku: string;
   description: string;
@@ -17,14 +19,11 @@ export interface SalesOrderTotals {
   total: number;
 }
 
-const amount = (value: number | undefined) => (typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0);
-const cents = (value: number) => Math.round(value * 100) / 100;
-
 /** Blank, negative or non-numeric values count as zero, so a half-filled line never shows NaN. */
 export function calculateSalesOrder(lines: readonly SalesOrderLine[], taxRatePct: number, shipping: number): SalesOrderTotals {
   const lineTotals = lines.map((line) => cents(amount(line.quantity) * amount(line.unitPrice)));
   const subtotal = cents(lineTotals.reduce((sum, value) => sum + value, 0));
-  const tax = cents(subtotal * (Math.min(amount(taxRatePct), 100) / 100));
+  const tax = cents(subtotal * (percent(taxRatePct) / 100));
   const ship = cents(amount(shipping));
   return { lineTotals, subtotal, tax, shipping: ship, total: cents(subtotal + tax + ship) };
 }
