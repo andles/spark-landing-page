@@ -29,12 +29,12 @@ const rows = [
   {
     category: "Demand forecasting",
     inflow: "Reorder points and recommended reorder points.",
-    fishbowl: "An add-on on Growth, or included on Scale at $729 a month.",
+    fishbowl: "Demand forecasting on every Fishbowl Inventory plan; automated reordering from Growth.",
     spark: "Per-SKU forecasts, seasonal curves, and draft purchase orders.",
   },
   {
     category: "Manufacturing",
-    inflow: "A manufacturing package added to any plan, from $69 a month.",
+    inflow: "A separate product, inFlow Manufacturing, from $169 a month.",
     fishbowl: "Not in Fishbowl Inventory plans. Fishbowl Advanced Manufacturing is quoted from $675 a month.",
     spark: "Multi-level BOMs and manufacturing orders included on every plan.",
   },
@@ -141,11 +141,11 @@ export default function FishbowlAlternatives() {
                 <a href="https://www.inflowinventory.com/software-pricing-inflow-2026" target="_blank" rel="noreferrer" className="underline hover:text-white">
                   inFlow pricing
                 </a>
-                , checked November 6, 2026, and{" "}
-                <a href="https://www.fishbowlinventory.com/pricing" target="_blank" rel="noreferrer" className="underline hover:text-white">
+                , and{" "}
+                <a href="https://www.fishbowl.ai/pricing" target="_blank" rel="noreferrer" className="underline hover:text-white">
                   Fishbowl pricing
                 </a>
-                , checked October 20, 2026.
+                , both checked December 30, 2026.
               </p>
             </div>
           </ScrollReveal>

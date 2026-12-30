@@ -9,9 +9,9 @@ const rows = [
   {
     category: "Demand forecasting",
     fishbowl:
-      "An add-on on Growth, or included when you move up to Scale at $729 a month.",
+      "Listed on every Fishbowl Inventory plan. Automated reordering starts on Growth at $429 a month.",
     spark:
-      "Per-SKU forecasts, seasonal curves, and draft POs included on every plan. Free under $150K revenue; paid plans from $149 a month.",
+      "Each SKU forecast with the method that fits its pattern, stockout days corrected, and draft POs on every plan. Free under $150K revenue; paid plans from $149 a month.",
   },
   {
     category: "Users",
@@ -30,7 +30,7 @@ const rows = [
   {
     category: "Shopify, Amazon, QuickBooks",
     fishbowl:
-      "Ecommerce and marketplace integrations are priced separately, and advanced integrations are add-ons.",
+      "Essentials includes no ecommerce or marketplace integration, Growth includes 1 and Scale 2. Advanced integrations are add-ons.",
     spark:
       "Native connectors for Shopify, Amazon, and QuickBooks Online. Orders and stock levels sync both ways without a plugin to babysit.",
   },
@@ -141,7 +141,7 @@ export default function FishbowlComparison() {
         </ScrollReveal>
 
         <p className="mt-6 text-center text-xs text-[#8b95a8] max-w-2xl mx-auto">
-          Fishbowl details come from Fishbowl's public pricing page, checked October 17, 2026.
+          Fishbowl details come from Fishbowl's public pricing page, checked December 30, 2026.
           Fishbowl is a trademark of its owner; Spark is not affiliated with Fishbowl.
         </p>
 
