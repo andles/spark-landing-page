@@ -17,6 +17,7 @@ const soroScript = `var SORO_FIRST_PAGE = ${JSON.stringify({
   totalPages: 1,
   articles: [
     { id: 'a1', slug: 'purchase-planning-process', title: 'Purchase Planning', excerpt: 'Plan buys.', content: '<p>Plan body.</p>', isoDate: '2026-09-23' },
+    { id: 'a2', slug: 'cloud-based-inventory-management', title: 'Cloud-Based Inventory Management', excerpt: 'Cloud.', content: '<p>Cloud body.</p>', isoDate: '2026-10-20' },
   ],
 })};`;
 
@@ -66,6 +67,34 @@ describe('soro-blog edge function', () => {
       expect(response.headers.get('location')).toBe('/blog/purchase-planning-process/');
       expect(ctx.next).not.toHaveBeenCalled();
     }
+  });
+
+  it('sends a moved article to its site page in one hop, from its path or a ?post= link', async () => {
+    const edge = await loadEdgeFunction();
+    for (const path of [
+      '/blog/cloud-based-inventory-management/',
+      '/blog/cloud-based-inventory-management',
+      '/blog/?post=cloud-based-inventory-management',
+    ]) {
+      const ctx = context();
+      const response = await edge(get(path), ctx);
+      expect(response.status).toBe(301);
+      expect(response.headers.get('location')).toBe('/cloud-inventory-management-software/');
+      expect(ctx.next).not.toHaveBeenCalled();
+    }
+    const tagged = await edge(get('/blog/cloud-based-inventory-management/?utm_source=news'), context());
+    expect(tagged.headers.get('location')).toBe('/cloud-inventory-management-software/?utm_source=news');
+  });
+
+  it('leaves a moved article out of /blog/ and the sitemap', async () => {
+    const edge = await loadEdgeFunction();
+    const index = await (await edge(get('/blog/'), context())).text();
+    expect(index).toContain('href="/blog/purchase-planning-process/"');
+    expect(index).not.toContain('cloud-based-inventory-management');
+    const sitemap = '<?xml version="1.0"?><urlset></urlset>';
+    const xml = await (await edge(get('/sitemap.xml'), context(sitemap))).text();
+    expect(xml).toContain('/blog/purchase-planning-process/');
+    expect(xml).not.toContain('cloud-based-inventory-management');
   });
 
   it('leaves /blog without ?post= to Netlify', async () => {

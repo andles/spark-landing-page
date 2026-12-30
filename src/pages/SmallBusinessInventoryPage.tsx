@@ -8,7 +8,8 @@ import BookACallButton from '../agency/BookACallButton';
 import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { buildBandCtaHref, useCtaLinks } from '../agency/ctaLinks';
 import { revenueBands } from '../agency/pricingData';
-import { ALTERNATIVES_CHECKED, alternativeOptions, type AlternativeKey } from '../agency/competitors/alternativesData';
+import { alternativeOptions, checkedDates, type AlternativeKey } from '../agency/competitors/alternativesData';
+import PlanComparisonTable from '../agency/competitors/PlanComparisonTable';
 import { smallBusinessChecklist, smallBusinessFaqs } from '../content/smallBusiness';
 
 const heroFacts = [
@@ -65,6 +66,10 @@ const capabilities = [
 
 const comparedTools: AlternativeKey[] = ['spark', 'zoho', 'inflow', 'fishbowl', 'katana'];
 
+// The compared tools whose pricing page lists a free plan, Spark first.
+const freePlanTools = comparedTools.filter((key) => alternativeOptions[key].freePlan);
+const paidOnlyTools = comparedTools.filter((key) => !alternativeOptions[key].freePlan);
+
 export function SmallBusinessInventoryPage() {
   const { signupUrl, bookUrl } = useCtaLinks({ source: 'small-business-inventory-software' });
 
@@ -78,14 +83,14 @@ export function SmallBusinessInventoryPage() {
           <div className="relative z-10 mx-auto max-w-[1180px] text-center">
             <ScrollReveal>
               <p className="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/[0.07] px-4 py-2 text-sm text-cyan-100">
-                Inventory software for small business
+                Inventory software and programs for small business
               </p>
               <h1 className="mx-auto mt-6 max-w-5xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.6rem]">
                 Small Business Inventory Software
                 <span className="block bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">That Tells You What to Buy Next</span>
               </h1>
               <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-[#b8bfcc] sm:text-lg">
-                Track stock across every location and channel, scan barcodes from your phone, and get a demand forecast for each SKU that turns into a draft purchase order you approve. Start free, and add your whole team when you upgrade.
+                Spark Inventory is a cloud inventory program for small product businesses. Track stock across every location and channel, scan barcodes from your phone, and get a demand forecast for each SKU that turns into a draft purchase order you approve. Start free, and add your whole team when you upgrade.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href={signupUrl} className="inline-flex h-12 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 px-8 text-sm font-semibold text-white transition-transform hover:scale-[1.02]">Start Free</a>
@@ -184,40 +189,38 @@ export function SmallBusinessInventoryPage() {
               <h2 id="cost-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">What small business inventory software costs</h2>
               <p className="mt-4 text-base leading-7 text-[#b8bfcc]">Published prices and user limits for five tools small businesses often compare. Price is only part of it: check what each plan caps and whether forecasting is included.</p>
             </ScrollReveal>
-            <ScrollReveal className="mt-10 overflow-hidden rounded-2xl border border-white/[0.08]">
-              <div className="hidden grid-cols-[1fr_1.6fr_1.2fr_1.6fr] gap-6 border-b border-white/[0.08] bg-white/[0.03] px-6 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-white/45 md:grid">
-                <span>Tool</span><span>Pricing</span><span>Users</span><span>Buying plan</span>
-              </div>
-              {comparedTools.map((key) => {
-                const option = alternativeOptions[key];
-                const isSpark = key === 'spark';
-                return (
-                  <div key={key} className={`grid gap-3 border-b border-white/[0.06] px-6 py-5 last:border-b-0 md:grid-cols-[1fr_1.6fr_1.2fr_1.6fr] md:gap-6 ${isSpark ? 'bg-cyan-300/[0.06]' : ''}`}>
-                    <div>
-                      <p className={`font-semibold ${isSpark ? 'text-cyan-100' : 'text-white'}`}>{option.name}</p>
-                      {option.comparisonHref && (
-                        <Link to={option.comparisonHref} className="mt-1 inline-block text-xs text-cyan-300 hover:text-white">
-                          {option.name.replace(' Inventory', '')} alternatives
-                        </Link>
-                      )}
-                    </div>
-                    {([['Pricing', option.pricing], ['Users', option.users], ['Buying plan', option.planning]] as const).map(([label, value]) => (
-                      <div key={label}>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/35 md:hidden">{label}</p>
-                        <p className="text-sm leading-6 text-[#aeb6c3]">{value}</p>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })}
+            <PlanComparisonTable tools={comparedTools} />
+          </div>
+        </section>
+
+        <section aria-labelledby="free-heading" className="px-6 py-16 md:px-8 lg:py-24">
+          <div className="mx-auto max-w-[1080px]">
+            <ScrollReveal className="max-w-3xl">
+              <p className="text-sm font-semibold text-cyan-300">Free plans</p>
+              <h2 id="free-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Free inventory programs for small business</h2>
+              <p className="mt-4 text-base leading-7 text-[#b8bfcc]">A free plan is the cheapest way to move off a spreadsheet, but each one stops somewhere: at a number of orders, SKUs, users, or features. Check where before you import your catalog.</p>
+            </ScrollReveal>
+            <ScrollReveal>
+              <ul className="mt-10 grid gap-4 md:grid-cols-3">
+                {freePlanTools.map((key) => {
+                  const option = alternativeOptions[key];
+                  const isSpark = key === 'spark';
+                  return (
+                    <li key={key} className={`rounded-2xl border p-6 ${isSpark ? 'border-cyan-300/30 bg-cyan-300/[0.06]' : 'border-white/[0.08] bg-[#0a0d14]'}`}>
+                      <h3 className={`text-lg font-semibold ${isSpark ? 'text-cyan-100' : 'text-white'}`}>{option.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#8b95a8]">{option.freePlan}</p>
+                    </li>
+                  );
+                })}
+              </ul>
             </ScrollReveal>
             <p className="mt-5 text-xs leading-6 text-[#7f8999]">
-              Spark Inventory publishes this comparison. Details for the other tools come from each vendor’s public pricing page, checked {ALTERNATIVES_CHECKED}. Prices and plans can change, so confirm with the vendor before you buy.
+              {paidOnlyTools.map((key) => alternativeOptions[key].name).join(' and ')} list no free plan on their pricing pages. Free plan details come from each vendor’s public pricing page, checked {checkedDates(freePlanTools)}.
             </p>
           </div>
         </section>
 
-        <section aria-labelledby="choose-heading" className="px-6 py-16 md:px-8 lg:py-24">
+        <section aria-labelledby="choose-heading" className="border-y border-white/[0.06] bg-white/[0.015] px-6 py-16 md:px-8 lg:py-24">
           <div className="mx-auto max-w-[1080px]">
             <ScrollReveal className="max-w-3xl">
               <p className="text-sm font-semibold text-cyan-300">Buyer’s checklist</p>
@@ -237,12 +240,13 @@ export function SmallBusinessInventoryPage() {
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-16 border-y border-white/[0.06] bg-white/[0.02] px-6 py-16 md:px-8 lg:py-24">
+        <section id="faq" className="scroll-mt-16 px-6 py-16 md:px-8 lg:py-24">
           <div className="mx-auto grid max-w-[1080px] gap-12 lg:grid-cols-[0.75fr_1.25fr]">
             <ScrollReveal>
               <p className="text-sm font-semibold text-violet-300">Small business inventory FAQ</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight">Answers before you switch from spreadsheets</h2>
               <div className="mt-6 space-y-3 text-sm">
+                <Link to="/cloud-inventory-management-software/" className="block text-cyan-300 hover:text-cyan-200">Cloud inventory management software →</Link>
                 <Link to="/what-is-inventory-management/" className="block text-cyan-300 hover:text-cyan-200">What is inventory management? →</Link>
                 <Link to="/reorder-point-calculator/" className="block text-cyan-300 hover:text-cyan-200">Reorder point calculator →</Link>
                 <Link to="/shopify-inventory-management/" className="block text-cyan-300 hover:text-cyan-200">Shopify inventory management →</Link>
@@ -264,7 +268,7 @@ export function SmallBusinessInventoryPage() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden px-6 py-20 text-center md:px-8 lg:py-28">
+        <section className="relative overflow-hidden border-t border-white/[0.06] px-6 py-20 text-center md:px-8 lg:py-28">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_75%_at_50%_100%,rgba(34,211,238,0.10),transparent_68%)]" />
           <ScrollReveal className="relative mx-auto max-w-3xl">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">See your first forecast for free</h2>

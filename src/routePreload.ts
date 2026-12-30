@@ -31,6 +31,7 @@ export const routeImports = {
   ShopifyInventoryPage: () => import('./pages/ShopifyInventoryPage'),
   AiInventoryManagementPage: () => import('./pages/AiInventoryManagementPage'),
   SmallBusinessInventoryPage: () => import('./pages/SmallBusinessInventoryPage'),
+  CloudInventoryManagementPage: () => import('./pages/CloudInventoryManagementPage'),
   AiAssistantInventoryPage: () => import('./pages/AiAssistantInventoryPage'),
   ChatgptAdPage: () => import('./pages/ChatgptAdPage'),
   PricingPage: () => import('./pages/PricingPage'),

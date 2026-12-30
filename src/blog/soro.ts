@@ -41,6 +41,20 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const isArticleSlug = (value: string) => SLUG_PATTERN.test(value);
 
+// Soro articles whose search intent a page of the site now serves. Each slug
+// redirects permanently to that page, and leaves /blog/ and the sitemap, so
+// the article and the page never compete for the same searches.
+// cloud-based-inventory-management: Google ranks guides and tool comparisons for
+// "cloud based inventory management system"; the page adds the sourced price
+// comparison the article lacked and replaces its outdated pricing (Dec 30, 2026).
+export const MOVED_ARTICLES: Readonly<Record<string, string>> = {
+  'cloud-based-inventory-management': '/cloud-inventory-management-software/',
+};
+
+/** The site page an article moved to, if it moved. */
+export const movedArticlePath = (slug: string): string | undefined =>
+  Object.hasOwn(MOVED_ARTICLES, slug) ? MOVED_ARTICLES[slug] : undefined;
+
 /** One page of Soro's article list, as the embed script and the /articles endpoint return it. */
 export interface SoroArticlePage {
   page: number;
@@ -331,14 +345,6 @@ export const ARTICLE_GUIDES: readonly ArticleGuide[] = [
     feature: { href: '/features/inventory/', label: 'Inventory management in Spark' },
     featurePages: ['/features/inventory/', '/features/warehousing/'],
     related: ['returns-inventory-management-ecommerce', 'set-supplier-lead-times'],
-  },
-  {
-    slug: 'cloud-based-inventory-management',
-    anchor: 'Cloud-based inventory management',
-    summary: 'How cloud inventory software works, cloud versus on-premise, costs, and a checklist for choosing one.',
-    feature: { href: '/features/inventory/', label: 'Inventory management in Spark' },
-    featurePages: ['/features/inventory/'],
-    related: ['ecommerce-demand-forecasting-software', 'what-is-inventory-aging'],
   },
 ];
 

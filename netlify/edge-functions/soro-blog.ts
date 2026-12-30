@@ -8,6 +8,7 @@ import {
   isArticleSlug,
   loadSoroArticleContent,
   loadSoroArticles,
+  movedArticlePath,
   renderArticlePage,
   renderBlogIndex,
   renderMissingArticle,
@@ -52,7 +53,7 @@ function cached<T>(entry: Cached<T> | null | undefined, load: () => Promise<T>, 
 }
 
 const getArticles = () =>
-  cached(articleList, async () => (await loadSoroArticles()).filter(({ slug }) => slug !== whatsNew.slug), (next) => {
+  cached(articleList, async () => (await loadSoroArticles()).filter(({ slug }) => slug !== whatsNew.slug && !movedArticlePath(slug)), (next) => {
     articleList = next;
   });
 
@@ -98,13 +99,15 @@ export default async function soroBlog(request: Request, context: { next(): Prom
   // Netlify's own slash redirect never adds a second hop or drops the slug.
   const postParam = url.searchParams.get('post');
   if (LEGACY_BLOG_PATHS.has(pathname) && postParam !== null) {
-    return redirect(request, isArticleSlug(postParam) ? articlePath(postParam) : '/blog/');
+    return redirect(request, isArticleSlug(postParam) ? (movedArticlePath(postParam) ?? articlePath(postParam)) : '/blog/');
   }
 
   const articleRoute = /^\/blog\/([^/]+)(\/?)$/.exec(pathname);
   if (articleRoute) {
     const [, slug, trailingSlash] = articleRoute;
     if (!isArticleSlug(slug)) return redirect(request, '/blog/', false);
+    const moved = movedArticlePath(slug);
+    if (moved) return redirect(request, moved);
     if (!trailingSlash) return redirect(request, articlePath(slug));
 
     // The static update has its own file, social metadata and sitemap entry.

@@ -13,6 +13,7 @@ const groups = [
     links: [
       ['/ai-inventory-management/', 'AI Inventory Management: What It Does and What to Check'],
       ['/small-business-inventory-software/', 'Small Business Inventory Software'],
+      ['/cloud-inventory-management-software/', 'Cloud Inventory Management Software'],
       ['/chatgpt-inventory-management/', 'Inventory Management in ChatGPT and Claude'],
       ['/shopify-inventory-management/', 'Shopify Inventory Management'],
       ['/3pl/', 'Inventory Intelligence for 3PLs'],
