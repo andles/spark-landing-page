@@ -6,6 +6,7 @@ import ScrollReveal, { RevealItem } from '../agency/ScrollReveal';
 import { useCtaLinks } from '../agency/ctaLinks';
 import CampaignWorkflowSection from '../agency/CampaignWorkflowSection';
 import { campaignFaqs } from '../agency/campaignFaqs';
+import { SHOPIFY_APP_URL } from '../content/appStores';
 
 const capabilities = [
   {
@@ -67,6 +68,9 @@ export function ShopifyInventoryPage() {
                 <BookACallButton className="inline-flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-8 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]">Book a demo</BookACallButton>
               </div>
               <p className="mt-3 text-xs text-white/40">Connect Shopify, ask Sparki, or onboard through your AI assistant over MCP.</p>
+              <p className="mt-4 text-sm text-[#b8bfcc]">
+                Or install <a href={SHOPIFY_APP_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-cyan-300 hover:text-cyan-200">Spark Inventory from the Shopify App Store</a>.
+              </p>
             </ScrollReveal>
           </div>
         </section>

@@ -35,6 +35,8 @@ export interface FeaturePageProps {
   prevCategory?: { name: string; href: string };
   /** Page identifier added to signup and booking links (see ctaLinks.ts). */
   ctaSource?: string;
+  /** Optional row under the hero buttons, such as app store links. */
+  heroExtra?: ReactNode;
   /** Optional line under the closing CTA buttons. */
   closingNote?: ReactNode;
   /** This page's path (as /path/), to list the blog guides it links to (ARTICLE_GUIDES in blog/soro.ts). */
@@ -78,6 +80,7 @@ export function FeaturePage({
   nextCategory,
   prevCategory,
   ctaSource,
+  heroExtra,
   closingNote,
   guidesPath,
 }: FeaturePageProps) {
@@ -125,6 +128,7 @@ export function FeaturePage({
                   </BookACallButton>
                 </div>
                 <p className="mt-3 text-xs text-white/40">Onboard with Sparki in app or your own AI assistant over MCP.</p>
+                {heroExtra}
               </ScrollReveal>
 
               <ScrollReveal delay={0.12}>
