@@ -2,10 +2,17 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import ScrollReveal from "../ScrollReveal";
 import { useCtaLinks, SIGNUP_CTA } from "./links";
 
+// Fishbowl facts from https://www.fishbowl.ai/pricing, checked FISHBOWL_CHECKED.
+// Fishbowl lists demand forecasting on every Fishbowl Inventory plan, so this
+// compares what a growing team pays: users per plan and the implementation
+// package that is part of every Fishbowl purchase.
+const FISHBOWL_CHECKED = "December 30, 2026";
+const FISHBOWL_PRICING_URL = "https://www.fishbowl.ai/pricing";
+
 const sparkIncludes = [
-  "Continuous forecasts and buying plans",
+  "Per-SKU forecasts and draft purchase orders",
   "Live reorder and stockout alerts",
-  "Multiple supported data connections",
+  "Self-serve import with no onboarding fee",
   "Unlimited users",
 ] as const;
 
@@ -17,12 +24,12 @@ export default function FishbowlPriceComparison() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_58%_50%_at_50%_0%,rgba(6,182,212,0.09),transparent_72%)]" />
       <div className="relative z-10 mx-auto max-w-[1180px] px-6 md:px-8 lg:px-12">
         <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300">Live planning comparison</p>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300">Price comparison</p>
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            What does it cost to get live forecasting?
+            What does a growing team pay to plan its buying?
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#9da7b8] lg:text-lg">
-            Live demand forecasting is included on every Spark plan. Fishbowl includes demand forecasting on Scale or sells it as an add-on to Growth. Spark is free under $150K revenue and starts at $149/mo above that.
+            Both list demand forecasting. Fishbowl prices by plan, with a set number of users and an implementation package on every purchase. Spark is free under $150K revenue, starts at $149/mo above that, and every plan has unlimited users.
           </p>
         </ScrollReveal>
 
@@ -39,14 +46,14 @@ export default function FishbowlPriceComparison() {
 
             <div className="p-5 sm:p-6">
               <p className="mx-auto max-w-[610px] text-center text-xs leading-5 text-[#9aa4b4]">
-                Which subscription gets a growing inventory team from reorder points to a live demand forecast, and how many users can work from it?
+                What does a team of five pay for forecasting and automated reordering, and what comes on top?
               </p>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] sm:items-stretch">
                 <section aria-label="Fishbowl Inventory pricing" className="rounded-[20px] border border-white/[0.08] bg-white/[0.025] p-4">
                   <p className="text-[11px] font-medium text-white/45">Fishbowl Inventory</p>
                   <h3 className="mt-1 text-base font-semibold tracking-tight text-white">Growth</h3>
-                  <p className="mt-1 text-[11px] leading-4 text-white/35">Multichannel inventory plan</p>
+                  <p className="mt-1 text-[11px] leading-4 text-white/35">Forecasting and automated reordering</p>
                   <p className="mt-5 font-mono text-xl font-semibold tracking-tight text-white">$429/mo</p>
                   <p className="mt-1 text-[10px] leading-4 text-[#7f8999]">Billed annually</p>
                   <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[0.07] bg-black/10 px-3 py-2.5">
@@ -63,12 +70,12 @@ export default function FishbowlPriceComparison() {
                   <div className="rounded-2xl border border-amber-300/15 bg-amber-300/[0.045] p-3.5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="text-[10px] font-medium text-amber-200">Planning layer</p>
-                        <p className="mt-1 text-sm font-semibold text-white">Demand forecasting</p>
+                        <p className="text-[10px] font-medium text-amber-200">Getting started</p>
+                        <p className="mt-1 text-sm font-semibold text-white">Implementation package</p>
                       </div>
-                      <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-amber-300">Add-on</span>
+                      <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-amber-300">Every purchase</span>
                     </div>
-                    <p className="mt-2 text-[10px] leading-4 text-[#8b95a8]">Included when you move up to Scale at $729/month.</p>
+                    <p className="mt-2 text-[10px] leading-4 text-[#8b95a8]">Quoted with your plan, as are extra users.</p>
                   </div>
                 </section>
 
@@ -108,7 +115,7 @@ export default function FishbowlPriceComparison() {
               </div>
 
               <p className="mt-4 rounded-xl bg-white/[0.025] px-4 py-3 text-center text-[11px] leading-5 text-[#aeb6c3]">
-                <strong className="font-semibold text-white">Clear takeaway:</strong> Spark is free under $150K annual revenue and starts at $149/month ($150K to $1M) or $249/month ($1M to $2M) with live forecasting, manufacturing BOMs, and unlimited users. Fishbowl Growth is $429/month for 5 users with forecasting sold as an add-on, or included on Scale at $729/month.
+                <strong className="font-semibold text-white">Clear takeaway:</strong> Spark is free under $150K annual revenue and starts at $149/month ($150K to $1M) or $249/month ($1M to $2M) with live forecasting, manufacturing BOMs, and unlimited users. Fishbowl Growth is $429/month for 5 users plus an implementation package, and Scale is $729/month for 10.
               </p>
 
               <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.045] px-4 py-4 sm:flex-row">
@@ -124,7 +131,7 @@ export default function FishbowlPriceComparison() {
             </div>
 
             <a
-              href="https://www.fishbowlinventory.com/pricing"
+              href={FISHBOWL_PRICING_URL}
               target="_blank"
               rel="noreferrer"
               className="group flex items-center justify-between border-t border-white/[0.07] px-5 py-4 text-xs text-[#8b95a8] transition hover:bg-white/[0.025] hover:text-white sm:px-6"
@@ -134,7 +141,7 @@ export default function FishbowlPriceComparison() {
             </a>
           </div>
           <p className="mt-3 text-center text-[10px] leading-5 text-white/30">
-            Fishbowl source checked October 17, 2026. Prices and packaging can change.
+            Fishbowl source checked {FISHBOWL_CHECKED}. Prices and packaging can change.
           </p>
         </ScrollReveal>
       </div>
