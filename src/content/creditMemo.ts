@@ -1,6 +1,8 @@
 // Credit math and copy for the free credit memo template page. Every value is
 // typed in by the visitor; nothing here is Spark data.
 
+import { cents, discountedLineTotal, percent } from './lineMath';
+
 export interface CreditMemoLine {
   quantity: number;
   unitPrice: number;
@@ -20,8 +22,6 @@ export interface CreditMemoTotals {
   excessCredit: number;
 }
 
-const amount = (value: number) => (Number.isFinite(value) && value > 0 ? value : 0);
-const cents = (value: number) => Math.round(value * 100) / 100;
 
 /**
  * Totals a credit memo. Each line is credited at the price it was sold for:
@@ -30,9 +30,9 @@ const cents = (value: number) => Math.round(value * 100) / 100;
  * left to pay and any credit beyond it. Blank or negative values count as zero.
  */
 export function calculateCreditMemo(lines: readonly CreditMemoLine[], taxRatePct: number, invoiceTotal?: number): CreditMemoTotals {
-  const lineCredits = lines.map((line) => cents(amount(line.quantity) * amount(line.unitPrice) * (1 - Math.min(amount(line.discountPct), 100) / 100)));
+  const lineCredits = lines.map((line) => discountedLineTotal(line.quantity, line.unitPrice, line.discountPct));
   const subtotal = cents(lineCredits.reduce((sum, value) => sum + value, 0));
-  const tax = cents(subtotal * (Math.min(amount(taxRatePct), 100) / 100));
+  const tax = cents(subtotal * (percent(taxRatePct) / 100));
   const totalCredit = cents(subtotal + tax);
   const hasInvoice = invoiceTotal !== undefined && Number.isFinite(invoiceTotal) && invoiceTotal > 0;
   const invoice = hasInvoice ? invoiceTotal : 0;

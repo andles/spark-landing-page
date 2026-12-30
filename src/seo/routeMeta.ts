@@ -48,6 +48,8 @@ import { proformaInvoiceFaqs } from '../content/proformaInvoice';
 import { transferOrderFaqs } from '../content/transferOrder';
 import { rmaFormFaqs } from '../content/rmaForm';
 import { creditMemoFaqs } from '../content/creditMemo';
+import { quoteFaqs } from '../content/quoteTemplate';
+import { lineSheetFaqs } from '../content/lineSheet';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1561,6 +1563,44 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/credit-memo-template/#faq`, creditMemoFaqs),
+    ],
+  },
+  {
+    path: '/quote-template',
+    title: 'Free Quote Template (Excel, PDF) | Spark',
+    description:
+      'Free quote template and price quotation format with line discounts, tax, shipping and a valid-until date. Print it as a PDF or download Excel. Plus quote vs estimate.',
+    lastModified: '2026-12-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/quote-template/#template`,
+        name: 'Quote Template',
+        url: `${SITE_URL}/templates/quote-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/quote-template/#faq`, quoteFaqs),
+    ],
+  },
+  {
+    path: '/line-sheet-template',
+    title: 'Free Line Sheet Template and Wholesale Order Form | Spark',
+    description:
+      'Free wholesale line sheet template with an order form: wholesale price, MSRP, case packs and minimums, with retail margin and keystone checks. Excel and PDF.',
+    lastModified: '2026-12-30',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/line-sheet-template/#template`,
+        name: 'Line Sheet Template',
+        url: `${SITE_URL}/templates/line-sheet-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/line-sheet-template/#faq`, lineSheetFaqs),
     ],
   },
   {
