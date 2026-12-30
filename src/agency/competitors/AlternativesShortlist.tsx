@@ -4,7 +4,7 @@ import BookACallButton from '../BookACallButton';
 import ScrollReveal, { RevealItem } from '../ScrollReveal';
 import { useCtaLinks, type CtaLinkOptions } from '../ctaLinks';
 import {
-  ALTERNATIVES_CHECKED,
+  checkedDates,
   alternativeOptions,
   alternativesShortlists,
   type AlternativeOption,
@@ -130,7 +130,7 @@ export default function AlternativesShortlist({
         </ScrollReveal>
 
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-[#7f8999]">
-          Spark Inventory publishes this comparison. Details for the other tools come from each vendor’s public pricing page, checked {ALTERNATIVES_CHECKED}. Prices and plans can change, so confirm with the vendor before you buy.
+          Spark Inventory publishes this comparison. Details for the other tools come from each vendor’s public pricing page, checked {checkedDates(list.options)}. Prices and plans can change, so confirm with the vendor before you buy.
         </p>
       </div>
     </section>

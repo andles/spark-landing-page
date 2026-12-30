@@ -57,6 +57,7 @@ import { cycleCountingFaqs } from '../content/cycleCounting';
 import { kittingFaqs } from '../content/kitting';
 import { STUDY_PATH, STUDY_PUBLISHED, dataset, stockoutStudyFaqs } from '../content/stockoutStudy';
 import { smallBusinessFaqs } from '../content/smallBusiness';
+import { cloudInventoryFaqs } from '../content/cloudInventory';
 import { assistantFaqs } from '../content/aiAssistants';
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../content/appStores';
 import { aiInventoryFaqs } from '../content/aiInventoryManagement';
@@ -469,11 +470,19 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/small-business-inventory-software',
-    title: 'Inventory Software for Small Business, Free to Start | Spark',
+    title: 'Inventory Software & Programs for Small Business, Free | Spark',
     description:
-      'Small business inventory software: track stock, scan barcodes, forecast demand per SKU, and draft purchase orders. Free under $150K revenue, paid from $149/mo.',
-    lastModified: '2026-11-09',
+      'Small business inventory software: track stock, scan barcodes, forecast each SKU, and draft purchase orders. Free plans compared; Spark is free under $150K revenue.',
+    lastModified: '2026-12-30',
     schema: [buildFaqPageSchema(`${SITE_URL}/small-business-inventory-software/#faq`, smallBusinessFaqs)],
+  },
+  {
+    path: '/cloud-inventory-management-software',
+    title: 'Cloud Inventory Management Software, Compared | Spark',
+    description:
+      'How a cloud-based inventory management system works, cloud vs on-premise, prices of five cloud tools, and a buyer’s checklist. Spark is free under $150K revenue.',
+    lastModified: '2026-12-30',
+    schema: [buildFaqPageSchema(`${SITE_URL}/cloud-inventory-management-software/#faq`, cloudInventoryFaqs)],
   },
   {
     path: '/ai-inventory-management',

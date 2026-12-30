@@ -3,6 +3,9 @@ import {
   appendArticlesToSitemap,
   ARTICLE_GUIDES,
   guidesForFeature,
+  isArticleSlug,
+  movedArticlePath,
+  MOVED_ARTICLES,
   articlePageTitle,
   cleanArticleHtml,
   extractSoroFirstPage,
@@ -249,6 +252,17 @@ describe('related guides', () => {
     }
   });
 
+  it('never lists a moved article as a guide, and moves each one to a site path', () => {
+    for (const guide of ARTICLE_GUIDES) expect(movedArticlePath(guide.slug)).toBeUndefined();
+    for (const [slug, path] of Object.entries(MOVED_ARTICLES)) {
+      expect(isArticleSlug(slug)).toBe(true);
+      expect(path).toMatch(/^\/[a-z0-9-]+\/$/);
+      expect(path.startsWith('/blog/')).toBe(false);
+    }
+    expect(movedArticlePath('cloud-based-inventory-management')).toBe('/cloud-inventory-management-software/');
+    expect(movedArticlePath('constructor')).toBeUndefined();
+  });
+
   it('gives every guide at least one feature page that links to it', () => {
     for (const guide of ARTICLE_GUIDES) {
       expect(guide.featurePages.length).toBeGreaterThan(0);
@@ -257,7 +271,6 @@ describe('related guides', () => {
     expect(guidesForFeature('/features/inventory/').map((guide) => guide.slug)).toEqual([
       'ecommerce-demand-forecasting-software',
       'what-is-inventory-aging',
-      'cloud-based-inventory-management',
     ]);
     expect(guidesForFeature('/features/mobile/')).toEqual([]);
   });
