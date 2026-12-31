@@ -1,53 +1,16 @@
 // Quote math and copy for the free quote template page. Every value is typed
 // in by the visitor; nothing here is Spark data.
 
-import { amount, cents, discountedLineTotal, percent } from './lineMath';
+import { addCalendarDays, documentTotals, type DocumentLine, type DocumentTotals } from './lineMath';
 
-export interface QuoteLine {
-  quantity: number;
-  unitPrice: number;
-  discountPct: number;
-}
-
-export interface QuoteTotals {
-  /** quantity × unit price less the line discount, rounded to cents. Same order as the lines. */
-  lineTotals: number[];
-  /** What the lines come to before discounts. */
-  listTotal: number;
-  /** Total of the line discounts. */
-  discount: number;
-  subtotal: number;
-  tax: number;
-  shipping: number;
-  total: number;
-}
+export type QuoteLine = DocumentLine;
+export type QuoteTotals = DocumentTotals;
 
 /** Totals a quote: discounted lines, then tax on the subtotal, then shipping. */
-export function calculateQuote(lines: readonly QuoteLine[], taxRatePct: number, shipping: number): QuoteTotals {
-  const lineTotals = lines.map((line) => discountedLineTotal(line.quantity, line.unitPrice, line.discountPct));
-  const listTotal = cents(lines.reduce((sum, line) => sum + cents(amount(line.quantity) * amount(line.unitPrice)), 0));
-  const subtotal = cents(lineTotals.reduce((sum, value) => sum + value, 0));
-  const tax = cents(subtotal * (percent(taxRatePct) / 100));
-  const ship = cents(amount(shipping));
-  return { lineTotals, listTotal, discount: cents(listTotal - subtotal), subtotal, tax, shipping: ship, total: cents(subtotal + tax + ship) };
-}
+export const calculateQuote = documentTotals;
 
-const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-/**
- * The calendar day a quote expires: the issue day plus a number of days, as a
- * bare YYYY-MM-DD. Pure calendar arithmetic, never through a time zone, so the
- * answer is the same in every browser. Returns '' for a missing or invalid day.
- */
-export function quoteValidUntil(issueDate: string, validDays: number): string {
-  const match = ISO_DAY.exec(issueDate);
-  if (!match) return '';
-  const [year, month, day] = match.slice(1).map(Number);
-  const start = new Date(Date.UTC(year, month - 1, day));
-  if (start.getUTCFullYear() !== year || start.getUTCMonth() !== month - 1 || start.getUTCDate() !== day) return '';
-  start.setUTCDate(start.getUTCDate() + Math.floor(amount(validDays)));
-  return start.toISOString().slice(0, 10);
-}
+/** The calendar day a quote expires: the issue day plus the days it is valid. */
+export const quoteValidUntil = addCalendarDays;
 
 /** What a quote carries, shown as a checklist on the page. */
 export const quoteFields = [

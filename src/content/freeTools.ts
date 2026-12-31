@@ -50,6 +50,8 @@ export const freeTools: readonly FreeTool[] = [
   { href: '/credit-memo-template/', label: 'Credit memo template', description: 'Excel and PDF credit memo against an invoice', group: 'template' },
   { href: '/quote-template/', label: 'Quote template', description: 'Excel and PDF price quote with discounts and an expiry date', group: 'template' },
   { href: '/line-sheet-template/', label: 'Line sheet template', description: 'Wholesale line sheet and order form with margin and minimum checks', group: 'template' },
+  { href: '/invoice-template/', label: 'Invoice template', description: 'Excel and PDF invoice with due date, deposits and balance due', group: 'template' },
+  { href: '/commercial-invoice-template/', label: 'Commercial invoice template', description: 'Customs invoice with HS codes, origin, Incoterms and weights', group: 'template' },
   { href: '/goods-received-note-template/', label: 'Goods received note template', description: 'Excel and PDF GRN', group: 'template' },
   { href: '/bill-of-materials-template/', label: 'Bill of materials template', description: 'Excel BOM with cost per unit', group: 'template' },
   { href: '/what-is-inventory-management/', label: 'Inventory management guide', description: 'The operating model and the metrics', group: 'guide' },

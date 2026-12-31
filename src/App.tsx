@@ -107,6 +107,8 @@ const RmaFormPage = lazy(() => R.RmaFormPage().then((m) => ({ default: m.RmaForm
 const CreditMemoTemplatePage = lazy(() => R.CreditMemoTemplatePage().then((m) => ({ default: m.CreditMemoTemplatePage })));
 const QuoteTemplatePage = lazy(() => R.QuoteTemplatePage().then((m) => ({ default: m.QuoteTemplatePage })));
 const LineSheetTemplatePage = lazy(() => R.LineSheetTemplatePage().then((m) => ({ default: m.LineSheetTemplatePage })));
+const InvoiceTemplatePage = lazy(() => R.InvoiceTemplatePage().then((m) => ({ default: m.InvoiceTemplatePage })));
+const CommercialInvoiceTemplatePage = lazy(() => R.CommercialInvoiceTemplatePage().then((m) => ({ default: m.CommercialInvoiceTemplatePage })));
 const PurchaseRequisitionTemplatePage = lazy(() => R.PurchaseRequisitionTemplatePage().then((m) => ({ default: m.PurchaseRequisitionTemplatePage })));
 const FreeToolsPage = lazy(() => R.FreeToolsPage().then((m) => ({ default: m.FreeToolsPage })));
 const SitemapPage = lazy(() => R.SitemapPage().then((m) => ({ default: m.SitemapPage })));
@@ -240,6 +242,8 @@ function App() {
             <Route path="/credit-memo-template" element={<CreditMemoTemplatePage />} />
             <Route path="/quote-template" element={<QuoteTemplatePage />} />
             <Route path="/line-sheet-template" element={<LineSheetTemplatePage />} />
+            <Route path="/invoice-template" element={<InvoiceTemplatePage />} />
+            <Route path="/commercial-invoice-template" element={<CommercialInvoiceTemplatePage />} />
             <Route path="/purchase-requisition-template" element={<PurchaseRequisitionTemplatePage />} />
             <Route path="/tools" element={<FreeToolsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />

@@ -50,6 +50,8 @@ import { rmaFormFaqs } from '../content/rmaForm';
 import { creditMemoFaqs } from '../content/creditMemo';
 import { quoteFaqs } from '../content/quoteTemplate';
 import { lineSheetFaqs } from '../content/lineSheet';
+import { invoiceFaqs } from '../content/invoiceTemplate';
+import { commercialInvoiceFaqs } from '../content/commercialInvoice';
 import { requisitionFaqs } from '../content/purchaseRequisition';
 import { systemFaqs } from '../content/perpetualPeriodic';
 import { costingFaqs } from '../content/fifoLifo';
@@ -1601,6 +1603,44 @@ export const routeMeta: RouteMeta[] = [
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       buildFaqPageSchema(`${SITE_URL}/line-sheet-template/#faq`, lineSheetFaqs),
+    ],
+  },
+  {
+    path: '/invoice-template',
+    title: 'Free Invoice Template (Excel, PDF) | Spark',
+    description:
+      'Free invoice template: add lines, discounts, tax and shipping, pick Net 30 or other terms for the due date, and credit deposits. Print as a PDF or download Excel.',
+    lastModified: '2026-12-31',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/invoice-template/#template`,
+        name: 'Invoice Template',
+        url: `${SITE_URL}/templates/invoice-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/invoice-template/#faq`, invoiceFaqs),
+    ],
+  },
+  {
+    path: '/commercial-invoice-template',
+    title: 'Free Commercial Invoice Template (Excel, PDF) | Spark',
+    description:
+      'Free commercial invoice template for international shipping: HS codes, country of origin, Incoterms, freight, insurance and weights. Excel and PDF, plus what customs need.',
+    lastModified: '2026-12-31',
+    schema: [
+      {
+        '@type': 'DigitalDocument',
+        '@id': `${SITE_URL}/commercial-invoice-template/#template`,
+        name: 'Commercial Invoice Template',
+        url: `${SITE_URL}/templates/commercial-invoice-template.xlsx`,
+        encodingFormat: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        isAccessibleForFree: true,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      buildFaqPageSchema(`${SITE_URL}/commercial-invoice-template/#faq`, commercialInvoiceFaqs),
     ],
   },
   {
